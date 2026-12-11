@@ -142,7 +142,7 @@
             transform: translateY(0) scaleX(-1) rotate(8deg) scale(1);
         }
 
-        /* 1. Top Utility Bar (Clean - Language & Theme Only) */
+        /* 1. Top Utility Bar */
         .top-utility-bar {
             background: #142744;
             color: #FDF6E3;
@@ -653,8 +653,9 @@
         .hero-showcase-inner img {
             width: 100%;
             height: 100%;
-            object-fit: contain;
-            object-position: center;
+            object-fit: cover;
+            object-position: center 45%;
+            transform: scale(1.04);
         }
         .hero-corner-pill {
             position: absolute;
@@ -703,21 +704,7 @@
         .time-val { font-size: 1.45rem; font-weight: 900; color: #FDF6E3; line-height: 1.1; }
         .time-lbl { font-size: 0.7rem; color: #E8DEC8; font-weight: 600; margin-top: 2px; }
 
-        .family-banner {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-inline-start: 5px solid #E53322;
-            border-radius: var(--radius-lg);
-            padding: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 20px;
-            box-shadow: var(--card-shadow);
-        }
-
-        /* Product Cards & Catalog - Unified Image Aspect Ratio & Framing */
+        /* Product Cards & Catalog - Unified Arabic-Style Framing & Cropping */
         .catalog-layout { display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: start; }
         @media (max-width: 960px) { .catalog-layout { grid-template-columns: 1fr; } }
 
@@ -755,40 +742,44 @@
         }
         .product-card:hover { transform: translateY(-4px); box-shadow: var(--card-shadow-hover); border-color: rgba(229, 51, 34, 0.35); }
 
-        /* Unified 1:1 Cream Frame for All 6 Product Images */
+        /* Unified Frame Matching Arabic Style Proportions & Cropping Top Clipped Text */
         .product-thumb {
             position: relative;
-            aspect-ratio: 1 / 1;
+            aspect-ratio: 1 / 0.92;
             width: 100%;
             overflow: hidden;
             background: #FDF6E3;
             border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+        }
+        .product-thumb-zoom {
+            width: 100%;
+            height: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-        }
-        .product-thumb img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            object-position: center;
             transition: transform 0.35s ease;
         }
-        .product-card:hover .product-thumb img {
+        .product-card:hover .product-thumb-zoom {
             transform: scale(1.03);
         }
+        .product-thumb-zoom img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
 
-        .product-badges { position: absolute; top: 12px; right: 12px; display: flex; flex-direction: column; gap: 6px; z-index: 2; }
-        [dir="ltr"] .product-badges { right: auto; left: 12px; }
-        .p-badge { padding: 4px 10px; border-radius: 99px; font-size: 0.7rem; font-weight: 700; background: #142744; color: #FDF6E3; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+        .product-badges { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 5px; z-index: 2; }
+        [dir="ltr"] .product-badges { right: auto; left: 10px; }
+        .p-badge { padding: 3px 10px; border-radius: 99px; font-size: 0.68rem; font-weight: 700; background: #142744; color: #FDF6E3; box-shadow: 0 2px 8px rgba(0,0,0,0.18); }
         .p-badge.spice { background: #E53322; color: #FDF6E3; }
 
-        .card-hover-actions { position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; gap: 8px; z-index: 2; }
-        [dir="ltr"] .card-hover-actions { left: auto; right: 12px; }
+        .card-hover-actions { position: absolute; top: 10px; left: 10px; display: flex; flex-direction: column; gap: 6px; z-index: 2; }
+        [dir="ltr"] .card-hover-actions { left: auto; right: 10px; }
         .mini-circle-btn {
-            width: 36px;
-            height: 36px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
             background: var(--bg-secondary);
             color: var(--text-primary);
@@ -1125,7 +1116,7 @@
                     <div class="hero-visual">
                         <div class="hero-showcase-frame">
                             <div class="hero-showcase-inner">
-                                <img src="https://i.ibb.co/Swz0xV0k/Screenshot-2026-12-11-233901.png" alt="دجاجة كاملة بتتبيلة البري بري - ملذّة">
+                                <img src="https://i.ibb.co/XZPJw5kr/Screenshot-2026-12-11-234119.png" alt="دجاجة كاملة بالتتبيلة العربية - ملذّة">
                             </div>
                             <div class="hero-corner-pill">
                                 <i class="fa-solid fa-shield-halved"></i>
@@ -1168,21 +1159,6 @@
                     </button>
                 </div>
                 <div class="products-grid" id="homeFeaturedGrid"></div>
-            </section>
-
-            <!-- Family & Daily Meals Banner -->
-            <section class="container section-pad" style="padding-top: 10px;">
-                <div class="family-banner">
-                    <div style="max-width: 640px;">
-                        <span class="section-tag"><i class="fa-solid fa-house-chimney"></i> <span data-i18n="b2cTag">من المزرعة إلى مائدتك</span></span>
-                        <h3 style="font-size: 1.45rem; font-weight: 800; margin: 8px 0; color: var(--text-primary);" data-i18n="b2cTitle">دجاجة كاملة متبلة بتقطيعة الفراشة للشوي والفرن</h3>
-                        <p style="color: var(--text-secondary); font-size: 0.9rem;" data-i18n="b2cDesc">دجاج مُربى في مزارعنا ومُغذى على أعلاف نباتية، مُتبل بأجود الأعشاب والتوابل الطبيعية ليمنحك وجبة متكاملة غنية بالبروتين (22.5 جم لكل 100 جم) وقليلة الدهون (2.6 جم).</p>
-                    </div>
-                    <button class="btn btn-accent btn-lg btn-comb-peek" onclick="navigateTo('shop')">
-                        <svg class="peek-comb" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>
-                        <span data-i18n="b2cBtn">تسوق الآن</span>
-                    </button>
-                </div>
             </section>
         </div>
 
@@ -1242,7 +1218,7 @@
             </section>
         </div>
 
-        <!-- View 3: Cooking Timer (Tailored to the 6 Marinated Chicken Recipes) -->
+        <!-- View 3: Cooking Timer -->
         <div id="view-recipes" class="spa-view">
             <section class="container section-pad" style="padding-top: 28px;">
                 <div class="section-head" style="justify-content: center; text-align: center;">
@@ -1578,6 +1554,7 @@
                 airfryer: true,
                 bestseller: true,
                 image: 'https://i.ibb.co/Swz0xV0k/Screenshot-2026-12-11-233901.png',
+                imgStyle: 'object-position: 62% 52%; transform: scale(1.06);',
                 weightAr: 'دجاجة كاملة متبلة (فراشة)',
                 weightEn: 'Marinated Butterfly Whole Chicken',
                 energy: '180',
@@ -1602,6 +1579,7 @@
                 airfryer: true,
                 bestseller: true,
                 image: 'https://i.ibb.co/NgW7xYfM/Screenshot-2026-12-11-234414.png',
+                imgStyle: 'object-position: 50% 60%; transform: scale(1.13);',
                 weightAr: 'دجاجة كاملة متبلة (فراشة)',
                 weightEn: 'Marinated Butterfly Whole Chicken',
                 energy: '180',
@@ -1626,6 +1604,7 @@
                 airfryer: true,
                 bestseller: true,
                 image: 'https://i.ibb.co/93s1Hwg7/Screenshot-2026-12-11-234448.png',
+                imgStyle: 'object-position: 50% 62%; transform: scale(1.18);',
                 weightAr: 'دجاجة كاملة متبلة (فراشة)',
                 weightEn: 'Marinated Butterfly Whole Chicken',
                 energy: '180',
@@ -1650,6 +1629,7 @@
                 airfryer: true,
                 bestseller: false,
                 image: 'https://i.ibb.co/5g9zD9BG/Screenshot-2026-12-11-234056.png',
+                imgStyle: 'object-position: 50% 62%; transform: scale(1.18);',
                 weightAr: 'دجاجة كاملة متبلة (فراشة)',
                 weightEn: 'Marinated Butterfly Whole Chicken',
                 energy: '180',
@@ -1674,6 +1654,7 @@
                 airfryer: true,
                 bestseller: true,
                 image: 'https://i.ibb.co/XZPJw5kr/Screenshot-2026-12-11-234119.png',
+                imgStyle: 'object-position: 50% 58%; transform: scale(1.11);',
                 weightAr: 'دجاجة كاملة متبلة (فراشة)',
                 weightEn: 'Marinated Butterfly Whole Chicken',
                 energy: '180',
@@ -1698,6 +1679,7 @@
                 airfryer: true,
                 bestseller: true,
                 image: 'https://i.ibb.co/GvkzBrbV/Screenshot-2026-12-11-234139.png',
+                imgStyle: 'object-position: 50% 62%; transform: scale(1.19);',
                 weightAr: 'دجاجة كاملة متبلة (فراشة)',
                 weightEn: 'Marinated Butterfly Whole Chicken',
                 energy: '180',
@@ -1740,9 +1722,6 @@
                 hours: 'ساعة', mins: 'دقيقة', secs: 'ثانية', grabDeal: 'اطلب الآن',
                 featuredTag: 'منيو ملذّة الكامل', featuredTitle: 'دجاج ملذّة الكامل المتبل (6 تتبيلات)',
                 viewAllProducts: 'عرض وتصفية المنيو (6)',
-                b2cTag: 'من المزرعة إلى مائدتك', b2cTitle: 'دجاجة كاملة متبلة بتقطيعة الفراشة للشوي والفرن',
-                b2cDesc: 'دجاج مُربى في مزارعنا ومُغذى على أعلاف نباتية، مُتبل بأجود الأعشاب والتوابل الطبيعية ليمنحك وجبة متكاملة غنية بالبروتين (22.5 جم لكل 100 جم) وقليلة الدهون (2.6 جم).',
-                b2cBtn: 'تسوق الآن',
                 shopTag: 'المنيو الكامل', shopTitle: 'تسوق تتبيلات دجاج ملذّة الكامل',
                 sortDef: 'الترتيب: المميز', sortLow: 'السعر: الأقل للأعلى', sortHigh: 'السعر: الأعلى للأقل',
                 filtersTitle: 'تصفية التتبيلات', resetFilters: 'إعادة ضبط', filterCat: 'نوع التتبيلة',
@@ -1807,9 +1786,6 @@
                 hours: 'Hours', mins: 'Mins', secs: 'Secs', grabDeal: 'Order Now',
                 featuredTag: 'Full Malazza Menu', featuredTitle: 'Malazza Marinated Whole Chicken (6 Recipes)',
                 viewAllProducts: 'Filter & View Menu (6)',
-                b2cTag: 'From Farm to Table', b2cTitle: 'Marinated Butterfly Whole Chicken for Oven & Grill',
-                b2cDesc: 'Farm-raised poultry fed on vegetarian feed, marinated with natural spices for a wholesome meal packed with 22.5g protein and only 2.6g fat per 100g.',
-                b2cBtn: 'Shop Now',
                 shopTag: 'Full Menu', shopTitle: 'Shop Malazza Marinated Whole Chicken',
                 sortDef: 'Sort: Featured', sortLow: 'Price: Low to High', sortHigh: 'Price: High to Low',
                 filtersTitle: 'Filter Marinades', resetFilters: 'Reset', filterCat: 'Marinade Style',
@@ -2056,7 +2032,9 @@
             return `
                 <article class="product-card">
                     <div class="product-thumb" onclick="openQuickView(${p.id})">
-                        <img src="${p.image}" alt="${name}" loading="lazy">
+                        <div class="product-thumb-zoom">
+                            <img src="${p.image}" alt="${name}" style="${p.imgStyle || ''}" loading="lazy">
+                        </div>
                         <div class="product-badges">
                             ${badge ? `<span class="p-badge">${badge}</span>` : ''}
                             ${p.spice === 'spicy' ? `<span class="p-badge spice"><i class="fa-solid fa-pepper-hot"></i> ${isAr ? 'حار' : 'Spicy'}</span>` : ''}
@@ -2173,8 +2151,8 @@
             document.getElementById('quickViewContent').innerHTML = `
                 <button class="icon-btn" onclick="closeQuickView()" style="position: absolute; top: 16px; ${isAr ? 'left: 16px;' : 'right: 16px;'} z-index: 5;"><i class="fa-solid fa-xmark"></i></button>
                 <div class="quickview-grid">
-                    <div style="width: 100%; border-radius: 16px; aspect-ratio: 1/1; background: #FDF6E3; border: 1px solid var(--border-color); overflow: hidden; display: flex; align-items: center; justify-content: center;">
-                        <img src="${p.image}" alt="${name}" style="width: 100%; height: 100%; object-fit: contain;">
+                    <div style="width: 100%; border-radius: 16px; aspect-ratio: 1/0.92; background: #FDF6E3; border: 1px solid var(--border-color); overflow: hidden;">
+                        <img src="${p.image}" alt="${name}" style="width: 100%; height: 100%; object-fit: cover; ${p.imgStyle || ''}">
                     </div>
                     <div>
                         <span class="section-tag">${isAr ? p.weightAr : p.weightEn}</span>
@@ -2267,10 +2245,11 @@
             listEl.innerHTML = state.cart.map(item => {
                 const prod = productsData.find(p => p.id === item.id);
                 const imgUrl = item.image || (prod ? prod.image : '');
+                const imgStyle = prod ? prod.imgStyle : '';
                 return `
                 <div style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-color);">
-                    <div style="width: 52px; height: 52px; border-radius: 10px; background: #FDF6E3; border: 1px solid var(--border-color); overflow: hidden; flex-shrink: 0;">
-                        ${imgUrl ? `<img src="${imgUrl}" alt="" style="width: 100%; height: 100%; object-fit: contain;">` : ''}
+                    <div style="width: 54px; height: 50px; border-radius: 10px; background: #FDF6E3; border: 1px solid var(--border-color); overflow: hidden; flex-shrink: 0;">
+                        ${imgUrl ? `<img src="${imgUrl}" alt="" style="width: 100%; height: 100%; object-fit: cover; ${imgStyle}">` : ''}
                     </div>
                     <div style="flex: 1; min-width: 0;">
                         <div style="font-weight: 700; font-size: 0.86rem;">${isAr ? item.nameAr : item.nameEn}</div>
@@ -2454,8 +2433,8 @@ ${discount > 0 ? `الخصم (${state.coupon}): -${discount} ج.م\n` : ''}ال�
             const isAr = state.lang === 'ar';
             box.innerHTML = items.length ? items.map(p => `
                 <div style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-color);">
-                    <div style="width: 52px; height: 52px; border-radius: 10px; background: #FDF6E3; border: 1px solid var(--border-color); overflow: hidden; flex-shrink: 0;">
-                        <img src="${p.image}" alt="" style="width: 100%; height: 100%; object-fit: contain;">
+                    <div style="width: 54px; height: 50px; border-radius: 10px; background: #FDF6E3; border: 1px solid var(--border-color); overflow: hidden; flex-shrink: 0;">
+                        <img src="${p.image}" alt="" style="width: 100%; height: 100%; object-fit: cover; ${p.imgStyle || ''}">
                     </div>
                     <div style="flex: 1; min-width: 0;">
                         <div style="font-weight: 700; font-size: 0.86rem;">${isAr ? p.nameAr : p.nameEn}</div>
@@ -2523,8 +2502,8 @@ ${discount > 0 ? `الخصم (${state.coupon}): -${discount} ج.م\n` : ''}ال�
             const isAr = state.lang === 'ar';
             searchDropdown.innerHTML = matches.length ? matches.map(p => `
                 <div class="search-result-row" onclick="openQuickView(${p.id}); searchDropdown.classList.remove('open');">
-                    <div style="width: 40px; height: 40px; border-radius: 8px; background: #FDF6E3; border: 1px solid var(--border-color); overflow: hidden; flex-shrink: 0;">
-                        <img src="${p.image}" alt="" style="width: 100%; height: 100%; object-fit: contain;">
+                    <div style="width: 42px; height: 39px; border-radius: 8px; background: #FDF6E3; border: 1px solid var(--border-color); overflow: hidden; flex-shrink: 0;">
+                        <img src="${p.image}" alt="" style="width: 100%; height: 100%; object-fit: cover; ${p.imgStyle || ''}">
                     </div>
                     <div style="flex: 1;">
                         <div style="font-weight: 700; font-size: 0.83rem;">${isAr ? p.nameAr : p.nameEn}</div>
