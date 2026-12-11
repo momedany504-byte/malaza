@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#142744" id="metaThemeColor">
     <title>ملذّة - Malzza | دجاج مقلي مجمد مقرمش</title>
-    <!-- 5. Favicon: عرف الفرخة مدمج كأيقونة للمتصفح -->
+    <!-- Favicon: عرف الفرخة مدمج كأيقونة للمتصفح -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cpath d='M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z' fill='%23E53322'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Lalezar&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&family=Lalezar&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root,
@@ -17,21 +17,23 @@
             --bg-primary: #FDF6E3;
             --bg-secondary: #FFFFFF;
             --bg-tertiary: #F5ECD5;
+            --header-bg: rgba(255, 255, 255, 0.9);
             --text-primary: #142744;
             --text-secondary: #334663;
             --text-muted: #64748B;
             --accent-primary: #142744;
             --accent-hover: #0D1B30;
-            --accent-light: rgba(20, 39, 68, 0.08);
+            --accent-light: rgba(20, 39, 68, 0.06);
             --accent-secondary: #E53322;
-            --accent-secondary-light: rgba(229, 51, 34, 0.09);
-            --accent-glow: rgba(20, 39, 68, 0.22);
-            --border-color: #E6DEC8;
-            --card-shadow: 0 4px 20px rgba(20, 39, 68, 0.06);
-            --card-shadow-hover: 0 12px 30px rgba(20, 39, 68, 0.14);
+            --accent-secondary-hover: #C92616;
+            --accent-secondary-light: rgba(229, 51, 34, 0.08);
+            --accent-glow: rgba(20, 39, 68, 0.16);
+            --border-color: rgba(20, 39, 68, 0.1);
+            --card-shadow: 0 4px 24px rgba(20, 39, 68, 0.05);
+            --card-shadow-hover: 0 14px 32px rgba(20, 39, 68, 0.12);
             --radius-sm: 10px;
             --radius-md: 16px;
-            --radius-lg: 22px;
+            --radius-lg: 24px;
             --transition-fast: 0.2s ease;
             --transition-normal: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
         }
@@ -40,31 +42,34 @@
             --bg-primary: #0B1526;
             --bg-secondary: #13223B;
             --bg-tertiary: #1B2E4D;
+            --header-bg: rgba(19, 34, 59, 0.92);
             --text-primary: #FDF6E3;
-            --text-secondary: #DCE3EE;
-            --text-muted: #94A3B8;
-            --accent-primary: #60A5FA;
-            --accent-hover: #3B82F6;
-            --accent-light: rgba(96, 165, 250, 0.14);
-            --accent-secondary: #F87171;
-            --accent-secondary-light: rgba(248, 113, 113, 0.14);
-            --accent-glow: rgba(229, 51, 34, 0.3);
-            --border-color: #24395B;
-            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-            --card-shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.5);
+            --text-secondary: #E6DEC8;
+            --text-muted: #A3B1C6;
+            --accent-primary: #FDF6E3;
+            --accent-hover: #F5ECD5;
+            --accent-light: rgba(253, 246, 227, 0.08);
+            --accent-secondary: #E53322;
+            --accent-secondary-hover: #F04332;
+            --accent-secondary-light: rgba(229, 51, 34, 0.16);
+            --accent-glow: rgba(229, 51, 34, 0.28);
+            --border-color: rgba(253, 246, 227, 0.11);
+            --card-shadow: 0 6px 24px rgba(0, 0, 0, 0.32);
+            --card-shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.48);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; background-color: var(--bg-primary); }
         body {
-            font-family: 'Cairo', sans-serif;
+            font-family: 'Alexandria', sans-serif;
             background-color: var(--bg-primary);
             color: var(--text-primary);
-            line-height: 1.65;
+            line-height: 1.7;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
             transition: background-color var(--transition-normal), color var(--transition-normal);
         }
         @media (max-width: 768px) { body { padding-bottom: 72px; } }
@@ -72,23 +77,18 @@
         a { color: inherit; text-decoration: none; }
         button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
         img { max-width: 100%; display: block; }
-        .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 20px; }
-        @media (max-width: 480px) { .container { padding: 0 14px; } }
+        .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 22px; }
+        @media (max-width: 480px) { .container { padding: 0 15px; } }
 
-        /* Lalezar Display Font for Main Headlines */
-        .font-display,
+        /* Lalezar Display Font ONLY for Hero Headline & Promo Numbers */
         .hero-h1,
-        .section-title,
-        .flash-banner h3,
-        .family-banner h3,
-        .mega-promo-card h4,
-        .timer-card h3 {
-            font-family: 'Lalezar', 'Cairo', sans-serif;
-            letter-spacing: 0.3px;
+        .promo-display {
+            font-family: 'Lalezar', 'Alexandria', sans-serif;
             font-weight: 400;
+            letter-spacing: 0.3px;
         }
 
-        /* 1. Typography Crown (Comb on Golden Word) */
+        /* Typography Crown (Comb on Golden Word) */
         .comb-word-wrap {
             position: relative;
             display: inline-block;
@@ -101,7 +101,7 @@
             height: 24px;
             transform: rotate(-14deg);
             pointer-events: none;
-            filter: drop-shadow(0 2px 4px rgba(229, 51, 34, 0.25));
+            filter: drop-shadow(0 2px 5px rgba(229, 51, 34, 0.25));
         }
         [dir="ltr"] .comb-crown-svg {
             left: auto;
@@ -116,7 +116,7 @@
             }
         }
 
-        /* 2. Button Peek Hover Effect */
+        /* Button Peek Hover Effect */
         .btn-comb-peek {
             position: relative;
             overflow: visible;
@@ -150,34 +150,36 @@
         .top-utility-bar {
             background: #142744;
             color: #FDF6E3;
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             padding: 7px 0;
             border-bottom: 2px solid #E53322;
         }
         .utility-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-        .promo-ticker { display: flex; align-items: center; gap: 8px; font-weight: 700; min-width: 0; }
+        .promo-ticker { display: flex; align-items: center; gap: 8px; font-weight: 600; min-width: 0; }
         .promo-ticker span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .promo-ticker i { color: #E53322; flex-shrink: 0; }
-        .utility-links { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+        .utility-links { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
         .utility-link {
             display: inline-flex;
             align-items: center;
             gap: 5px;
             font-weight: 700;
-            padding: 3px 8px;
+            padding: 3px 9px;
             border-radius: 6px;
             transition: background var(--transition-fast);
         }
         .utility-link:hover { background: rgba(253, 246, 227, 0.14); }
 
-        /* 2. Main Header & Mega Menu */
+        /* 2. Main Header & Mega Menu (Frosted Glass) */
         .main-header {
             position: sticky;
             top: 0;
             z-index: 1000;
-            background: var(--bg-secondary);
+            background: var(--header-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border-color);
-            box-shadow: var(--card-shadow);
+            box-shadow: 0 2px 18px rgba(20, 39, 68, 0.04);
         }
         .header-inner {
             display: flex;
@@ -210,19 +212,19 @@
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            padding: 10px 14px;
+            padding: 9px 14px;
             border-radius: var(--radius-sm);
-            font-weight: 700;
-            font-size: 0.92rem;
+            font-weight: 600;
+            font-size: 0.88rem;
             color: var(--text-secondary);
             transition: all var(--transition-fast);
         }
-        .nav-btn:hover, .nav-btn.active { background: var(--accent-light); color: var(--accent-primary); }
+        .nav-btn:hover, .nav-btn.active { background: var(--accent-light); color: var(--accent-primary); font-weight: 700; }
         .nav-btn.active i:first-child { color: #E53322; }
 
         .mega-menu {
             position: absolute;
-            top: calc(100% + 10px);
+            top: calc(100% + 12px);
             right: 0;
             width: 680px;
             background: var(--bg-secondary);
@@ -265,17 +267,19 @@
             justify-content: center;
             flex-shrink: 0;
         }
+        /* Clean Solid Navy Card with Red Accent */
         .mega-promo-card {
-            background: linear-gradient(145deg, #142744, #E53322);
+            background: #142744;
             color: #FDF6E3;
             border-radius: var(--radius-md);
-            padding: 18px;
+            padding: 20px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            border-top: 4px solid #E53322;
         }
 
-        .header-search { position: relative; flex: 1; max-width: 280px; }
+        .header-search { position: relative; flex: 1; max-width: 270px; }
         .header-search input {
             width: 100%;
             padding: 9px 38px 9px 14px;
@@ -284,23 +288,23 @@
             background: var(--bg-tertiary);
             color: var(--text-primary);
             font-family: inherit;
-            font-size: 0.86rem;
+            font-size: 0.82rem;
             transition: all var(--transition-fast);
         }
         [dir="ltr"] .header-search input { padding: 9px 14px 9px 38px; }
         .header-search input:focus {
             outline: none;
-            border-color: var(--accent-primary);
+            border-color: #E53322;
             background: var(--bg-secondary);
-            box-shadow: 0 0 0 3px var(--accent-glow);
+            box-shadow: 0 0 0 3px var(--accent-secondary-light);
         }
         .header-search .search-ico {
             position: absolute;
             top: 50%;
             right: 14px;
             transform: translateY(-50%);
-            color: var(--accent-primary);
-            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-size: 0.82rem;
         }
         [dir="ltr"] .header-search .search-ico { right: auto; left: 14px; }
         .search-results-dropdown {
@@ -344,7 +348,7 @@
             flex-shrink: 0;
             transition: all var(--transition-fast);
         }
-        .icon-btn:hover { border-color: var(--accent-primary); color: var(--accent-primary); transform: translateY(-1px); }
+        .icon-btn:hover { border-color: #E53322; color: #E53322; transform: translateY(-1px); }
         .badge-count {
             position: absolute;
             top: -5px;
@@ -355,7 +359,7 @@
             border-radius: 99px;
             background: #E53322;
             color: #FDF6E3;
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 800;
             display: flex;
             align-items: center;
@@ -385,7 +389,7 @@
             width: 100%;
             padding: 10px 12px;
             border-radius: var(--radius-sm);
-            font-size: 0.9rem;
+            font-size: 0.86rem;
             font-weight: 600;
             color: var(--text-secondary);
             text-align: start;
@@ -410,7 +414,7 @@
             justify-content: space-around;
             align-items: center;
             padding: 0 6px;
-            box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
         }
         @media (max-width: 768px) { .mobile-bottom-nav { display: flex; } }
         .bottom-nav-item {
@@ -419,13 +423,13 @@
             align-items: center;
             justify-content: center;
             gap: 3px;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 700;
             color: var(--text-muted);
             padding: 6px 8px;
             border-radius: 10px;
         }
-        .bottom-nav-item i { font-size: 1.15rem; }
+        .bottom-nav-item i { font-size: 1.12rem; }
         .bottom-nav-item.active { color: var(--accent-primary); }
         .bottom-nav-item.active i { color: #E53322; }
 
@@ -469,18 +473,46 @@
             padding: 11px 22px;
             border-radius: var(--radius-md);
             font-weight: 700;
-            font-size: 0.93rem;
+            font-size: 0.88rem;
             transition: all var(--transition-fast);
             cursor: pointer;
         }
-        .btn-primary { background: var(--accent-primary); color: #FDF6E3; box-shadow: 0 4px 14px var(--accent-glow); }
-        [data-theme="dark"] .btn-primary { background: #E53322; color: #FDF6E3; }
-        .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
-        [data-theme="dark"] .btn-primary:hover { background: #C82617; }
-        .btn-secondary { background: var(--bg-secondary); color: var(--accent-primary); border: 1.5px solid var(--accent-primary); }
-        .btn-secondary:hover { background: var(--accent-light); }
-        .btn-sm { padding: 7px 14px; font-size: 0.83rem; border-radius: var(--radius-sm); }
-        .btn-lg { padding: 14px 28px; font-size: 1.02rem; }
+        .btn-primary {
+            background: #142744;
+            color: #FDF6E3;
+            box-shadow: 0 4px 14px var(--accent-glow);
+        }
+        .btn-primary:hover {
+            background: #0D1B30;
+            transform: translateY(-2px);
+        }
+        [data-theme="dark"] .btn-primary {
+            background: #E53322;
+            color: #FDF6E3;
+        }
+        [data-theme="dark"] .btn-primary:hover {
+            background: #F04332;
+        }
+        .btn-accent {
+            background: #E53322;
+            color: #FDF6E3;
+            box-shadow: 0 6px 18px rgba(229, 51, 34, 0.25);
+        }
+        .btn-accent:hover {
+            background: #C92616;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--accent-primary);
+            border: 1.5px solid var(--border-color);
+        }
+        .btn-secondary:hover {
+            border-color: var(--accent-primary);
+            background: var(--accent-light);
+        }
+        .btn-sm { padding: 7px 14px; font-size: 0.8rem; border-radius: var(--radius-sm); }
+        .btn-lg { padding: 14px 28px; font-size: 0.96rem; }
 
         /* Location Pin Button beside Address */
         .address-input-row { display: flex; gap: 8px; align-items: stretch; }
@@ -496,18 +528,18 @@
             gap: 7px;
             padding: 0 15px;
             border-radius: var(--radius-sm);
-            background: linear-gradient(135deg, #142744, #E53322);
+            background: #142744;
             color: #FDF6E3;
-            font-weight: 800;
-            font-size: 0.84rem;
+            font-weight: 700;
+            font-size: 0.82rem;
             white-space: nowrap;
             box-shadow: 0 4px 12px var(--accent-glow);
             transition: all var(--transition-fast);
             flex-shrink: 0;
         }
-        .btn-location:hover { transform: translateY(-1px); opacity: 0.95; }
+        .btn-location:hover { background: #E53322; transform: translateY(-1px); }
         .btn-location.pinned {
-            background: linear-gradient(135deg, #16A34A, #15803D);
+            background: #16A34A;
             color: #FFFFFF;
             box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
         }
@@ -516,8 +548,8 @@
             padding: 10px 12px;
             border-radius: var(--radius-sm);
             background: var(--accent-light);
-            border: 1px solid var(--accent-primary);
-            font-size: 0.82rem;
+            border: 1px solid var(--border-color);
+            font-size: 0.8rem;
             display: flex;
             flex-direction: column;
             gap: 8px;
@@ -531,29 +563,29 @@
             flex-wrap: wrap;
         }
 
-        .section-pad { padding: 52px 0; }
-        @media (max-width: 768px) { .section-pad { padding: 34px 0; } }
+        .section-pad { padding: 54px 0; }
+        @media (max-width: 768px) { .section-pad { padding: 36px 0; } }
         .section-head {
             display: flex;
             align-items: flex-end;
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 14px;
-            margin-bottom: 28px;
+            margin-bottom: 30px;
         }
         .section-tag {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
             padding: 5px 14px;
-            background: var(--accent-light);
-            color: var(--accent-primary);
+            background: var(--accent-secondary-light);
+            color: #E53322;
             border-radius: 99px;
-            font-size: 0.8rem;
-            font-weight: 800;
-            margin-bottom: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 10px;
         }
-        .section-title { font-size: clamp(1.7rem, 3.2vw, 2.5rem); line-height: 1.25; }
+        .section-title { font-size: clamp(1.45rem, 2.8vw, 2.05rem); font-weight: 800; line-height: 1.3; letter-spacing: -0.3px; }
 
         .spa-view { display: none; animation: viewFadeIn 0.35s ease; }
         .spa-view.active { display: block; }
@@ -565,62 +597,118 @@
         /* Hero Section */
         .hero-section {
             padding: 52px 0 60px;
-            background: radial-gradient(circle at 15% 20%, var(--accent-light) 0%, transparent 50%),
-                        radial-gradient(circle at 85% 80%, var(--accent-secondary-light) 0%, transparent 45%);
+            background: radial-gradient(circle at 18% 20%, rgba(229, 51, 34, 0.05) 0%, transparent 48%),
+                        radial-gradient(circle at 82% 80%, rgba(20, 39, 68, 0.05) 0%, transparent 48%);
         }
         @media (max-width: 768px) { .hero-section { padding: 32px 0 40px; } }
-        .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
-        @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 28px; } }
-        .hero-h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.2; margin-bottom: 16px; }
+        .hero-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 44px; align-items: center; }
+        @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 30px; } }
+        .hero-h1 { font-size: clamp(2.3rem, 4.8vw, 3.75rem); line-height: 1.18; margin-bottom: 16px; }
         .hero-h1 .highlight-red { color: #E53322; }
-        .hero-p { font-size: 1.05rem; color: var(--text-secondary); margin-bottom: 24px; max-width: 540px; }
-        @media (max-width: 960px) { .hero-p { margin-inline: auto; font-size: 0.98rem; } }
+        .hero-p { font-size: 1rem; color: var(--text-secondary); margin-bottom: 26px; max-width: 530px; font-weight: 500; }
+        @media (max-width: 960px) { .hero-p { margin-inline: auto; font-size: 0.95rem; } }
         .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
         @media (max-width: 960px) { .hero-btns { justify-content: center; } }
-        .hero-empty-frame {
+
+        /* Balanced Hero Stats Bar */
+        .hero-stats-bar {
+            display: inline-flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 30px;
+            padding: 14px 22px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            box-shadow: var(--card-shadow);
+            flex-wrap: wrap;
+        }
+        @media (max-width: 960px) { .hero-stats-bar { justify-content: center; } }
+        .hero-stat-item { text-align: start; }
+        @media (max-width: 960px) { .hero-stat-item { text-align: center; } }
+        .hero-stat-val { font-size: 1.35rem; font-weight: 900; color: var(--accent-primary); line-height: 1.2; }
+        .hero-stat-val.red { color: #E53322; }
+        .hero-stat-lbl { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+        .hero-stat-divider { width: 1px; height: 32px; background: var(--border-color); }
+        @media (max-width: 480px) { .hero-stat-divider { display: none; } }
+
+        /* Refined Product Showcase Frame */
+        .hero-showcase-frame {
+            position: relative;
             border-radius: var(--radius-lg);
             width: 100%;
             aspect-ratio: 4/3;
-            background: linear-gradient(135deg, var(--bg-tertiary), var(--accent-light));
-            border: 2px dashed var(--border-color);
-            box-shadow: var(--card-shadow);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow-hover);
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
+        .hero-showcase-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: calc(var(--radius-lg) - 8px);
+            background: linear-gradient(145deg, var(--bg-tertiary), var(--bg-primary));
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-corner-pill {
+            position: absolute;
+            bottom: 22px;
+            right: 22px;
+            background: #142744;
+            color: #FDF6E3;
+            padding: 7px 14px;
+            border-radius: 99px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 6px 16px rgba(20, 39, 68, 0.25);
+        }
+        [dir="ltr"] .hero-corner-pill { right: auto; left: 22px; }
+        .hero-corner-pill i { color: #E53322; }
 
-        /* Flash Sale & Family Banners */
+        /* Flash Sale Banner (Clean Solid Navy + Crisp Red Accent) */
         .flash-banner {
-            background: linear-gradient(120deg, #142744 62%, #E53322);
+            background: #142744;
             color: #FDF6E3;
             border-radius: var(--radius-lg);
-            padding: 28px 32px;
+            padding: 30px 34px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 20px;
+            gap: 22px;
             box-shadow: var(--card-shadow-hover);
+            border-inline-start: 6px solid #E53322;
         }
-        .flash-banner h3 { font-size: clamp(1.5rem, 3.2vw, 1.95rem); margin: 10px 0 6px; line-height: 1.25; }
         @media (max-width: 640px) {
-            .flash-banner { padding: 22px 20px; text-align: center; justify-content: center; }
+            .flash-banner { padding: 24px 20px; text-align: center; justify-content: center; border-inline-start: none; border-top: 6px solid #E53322; }
         }
         .countdown-boxes { display: flex; gap: 10px; justify-content: center; }
         .time-box {
-            background: rgba(253, 246, 227, 0.14);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(253, 246, 227, 0.3);
+            background: rgba(253, 246, 227, 0.08);
+            border: 1px solid rgba(253, 246, 227, 0.18);
             border-radius: 12px;
-            padding: 10px 14px;
+            padding: 10px 15px;
             text-align: center;
-            min-width: 64px;
+            min-width: 66px;
         }
-        .time-val { font-size: 1.4rem; font-weight: 900; color: #FDF6E3; line-height: 1.1; }
-        .time-lbl { font-size: 0.72rem; color: #E8DEC8; }
+        .time-val { font-size: 1.45rem; font-weight: 900; color: #FDF6E3; line-height: 1.1; }
+        .time-lbl { font-size: 0.7rem; color: #E8DEC8; font-weight: 600; margin-top: 2px; }
 
+        /* Family & Daily Meals Banner */
         .family-banner {
-            background: linear-gradient(135deg, var(--accent-light), var(--bg-secondary));
-            border: 1.5px solid var(--accent-primary);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-inline-start: 5px solid #E53322;
             border-radius: var(--radius-lg);
-            padding: 28px;
+            padding: 30px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -628,7 +716,6 @@
             gap: 20px;
             box-shadow: var(--card-shadow);
         }
-        .family-banner h3 { font-size: clamp(1.55rem, 3vw, 1.9rem); margin: 10px 0; color: var(--text-primary); line-height: 1.25; }
 
         /* Product Cards & Catalog */
         .catalog-layout { display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: start; }
@@ -641,15 +728,16 @@
             padding: 20px;
             position: sticky;
             top: 94px;
+            box-shadow: var(--card-shadow);
         }
         @media (max-width: 960px) { .filter-sidebar { position: static; } }
         .filter-block { padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--border-color); }
         .filter-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-        .filter-title { font-weight: 800; font-size: 0.95rem; margin-bottom: 10px; display: flex; justify-content: space-between; }
-        .filter-option { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 0.9rem; color: var(--text-secondary); cursor: pointer; }
+        .filter-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 10px; display: flex; justify-content: space-between; }
+        .filter-option { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 0.85rem; color: var(--text-secondary); cursor: pointer; }
         .filter-option input[type="checkbox"], .filter-option input[type="radio"] { accent-color: #E53322; width: 16px; height: 16px; flex-shrink: 0; }
 
-        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 20px; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; }
         .products-grid.list-view { grid-template-columns: 1fr; }
         .products-grid.list-view .product-card { display: grid; grid-template-columns: 220px 1fr; }
         @media (max-width: 600px) { .products-grid.list-view .product-card { grid-template-columns: 1fr; } }
@@ -659,17 +747,18 @@
             border: 1px solid var(--border-color);
             border-radius: var(--radius-lg);
             overflow: hidden;
+            box-shadow: var(--card-shadow);
             transition: all var(--transition-normal);
             display: flex;
             flex-direction: column;
             min-width: 0;
         }
-        .product-card:hover { transform: translateY(-4px); box-shadow: var(--card-shadow-hover); border-color: #E53322; }
+        .product-card:hover { transform: translateY(-4px); box-shadow: var(--card-shadow-hover); border-color: rgba(229, 51, 34, 0.35); }
         .product-thumb { position: relative; aspect-ratio: 4/3; overflow: hidden; background: var(--bg-tertiary); border-bottom: 1px solid var(--border-color); }
-        .empty-media-slot { width: 100%; height: 100%; background: linear-gradient(145deg, var(--bg-tertiary), var(--accent-light)); }
+        .empty-media-slot { width: 100%; height: 100%; background: linear-gradient(145deg, var(--bg-tertiary), var(--bg-primary)); }
         .product-badges { position: absolute; top: 12px; right: 12px; display: flex; flex-direction: column; gap: 6px; }
         [dir="ltr"] .product-badges { right: auto; left: 12px; }
-        .p-badge { padding: 4px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 800; background: #142744; color: #FDF6E3; }
+        .p-badge { padding: 4px 10px; border-radius: 99px; font-size: 0.7rem; font-weight: 700; background: #142744; color: #FDF6E3; }
         .p-badge.spice { background: #E53322; color: #FDF6E3; }
 
         .card-hover-actions { position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; gap: 8px; }
@@ -691,13 +780,13 @@
         .mini-circle-btn.active { background: #E53322; color: #FDF6E3; border-color: #E53322; }
 
         .product-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
-        .product-meta-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--accent-primary); font-weight: 800; margin-bottom: 6px; }
-        .product-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; cursor: pointer; }
+        .product-meta-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; color: var(--accent-primary); font-weight: 700; margin-bottom: 6px; }
+        .product-title { font-size: 1rem; font-weight: 800; margin-bottom: 6px; cursor: pointer; line-height: 1.4; }
         .product-title:hover { color: #E53322; }
-        .product-excerpt { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px; flex: 1; }
+        .product-excerpt { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px; flex: 1; line-height: 1.6; }
         .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid var(--border-color); }
-        .price-box .now { font-size: 1.18rem; font-weight: 900; color: var(--accent-primary); }
-        .price-box .old { font-size: 0.82rem; color: var(--text-muted); text-decoration: line-through; margin-inline-start: 6px; }
+        .price-box .now { font-size: 1.12rem; font-weight: 900; color: var(--accent-primary); }
+        .price-box .old { font-size: 0.78rem; color: var(--text-muted); text-decoration: line-through; margin-inline-start: 6px; }
 
         /* Responsive Grids */
         .split-grid {
@@ -731,22 +820,22 @@
         }
 
         .timer-card {
-            background: linear-gradient(135deg, var(--bg-secondary), var(--accent-light));
-            border: 2px solid var(--accent-primary);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-top: 5px solid #E53322;
             border-radius: var(--radius-lg);
-            padding: 28px;
+            padding: 30px;
             max-width: 580px;
             margin: 0 auto;
             box-shadow: var(--card-shadow);
         }
-        .timer-card h3 { font-size: 1.55rem; }
         .timer-display { font-size: clamp(2.6rem, 8vw, 3.4rem); font-weight: 900; font-variant-numeric: tabular-nums; color: #E53322; text-align: center; margin: 16px 0; }
         .timer-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
         .timer-actions .btn { flex: 1; min-width: 120px; }
 
         /* Forms & Payment Boxes */
         .form-group { margin-bottom: 14px; }
-        .form-label { display: block; font-weight: 700; font-size: 0.86rem; margin-bottom: 6px; }
+        .form-label { display: block; font-weight: 700; font-size: 0.83rem; margin-bottom: 6px; }
         .form-control {
             width: 100%;
             padding: 10px 13px;
@@ -754,13 +843,14 @@
             border: 1px solid var(--border-color);
             border-radius: var(--radius-sm);
             color: var(--text-primary);
-            font-size: 0.9rem;
+            font-family: inherit;
+            font-size: 0.88rem;
         }
-        .form-control:focus { outline: none; border-color: var(--accent-primary); }
+        .form-control:focus { outline: none; border-color: #E53322; }
 
         .payment-details-box {
             background: var(--accent-light);
-            border: 1.5px solid var(--accent-primary);
+            border: 1px solid var(--border-color);
             border-radius: var(--radius-md);
             padding: 16px;
             margin-bottom: 16px;
@@ -818,8 +908,8 @@
             padding: 16px;
             margin-bottom: 12px;
         }
-        .legal-section-item h4 { color: var(--accent-primary); margin-bottom: 6px; font-size: 1rem; }
-        .legal-section-item p { color: var(--text-secondary); font-size: 0.9rem; }
+        .legal-section-item h4 { color: var(--accent-primary); margin-bottom: 6px; font-size: 0.96rem; }
+        .legal-section-item p { color: var(--text-secondary); font-size: 0.86rem; }
 
         /* Toast & Footer */
         .toast-stack { position: fixed; bottom: 80px; right: 16px; left: 16px; z-index: 1400; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none; }
@@ -835,7 +925,7 @@
             align-items: center;
             gap: 10px;
             font-weight: 600;
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             max-width: 100%;
             pointer-events: auto;
         }
@@ -848,7 +938,7 @@
         .footer-legal-btn {
             color: var(--text-secondary);
             font-weight: 700;
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             transition: color var(--transition-fast);
             display: inline-flex;
             align-items: center;
@@ -902,13 +992,13 @@
                     <button class="nav-btn" data-route="shop" onclick="navigateTo('shop')">
                         <i class="fa-solid fa-store"></i>
                         <span data-i18n="navShop">المتجر والمنتجات</span>
-                        <i class="fa-solid fa-chevron-down" style="font-size: 0.72rem;"></i>
+                        <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i>
                     </button>
                     <div class="mega-menu">
                         <div>
-                            <div style="font-weight: 800; font-size: 0.85rem; color: var(--accent-primary); margin-bottom: 12px;" data-i18n="megaCatsTitle">تصفح حسب الوزن والكمية</div>
+                            <div style="font-weight: 800; font-size: 0.84rem; color: var(--accent-primary); margin-bottom: 12px;" data-i18n="megaCatsTitle">تصفح حسب الوزن والكمية</div>
                             <div class="mega-cats-grid" id="megaCatsList"></div>
-                            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-color); display: flex; gap: 14px;">
+                            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-color); display: flex; gap: 10px;">
                                 <button class="btn btn-sm btn-secondary" onclick="filterAndGoShop('all', 'bestseller')">
                                     <i class="fa-solid fa-star" style="color: #E53322;"></i> <span data-i18n="bestSellers">الأكثر مبيعاً</span>
                                 </button>
@@ -919,9 +1009,9 @@
                         </div>
                         <div class="mega-promo-card">
                             <div>
-                                <span style="background: rgba(253,246,227,0.2); padding: 4px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 800;" data-i18n="megaOfferTag">عرض العائلة</span>
-                                <h4 style="font-size: 1.45rem; margin: 12px 0 8px;" data-i18n="megaOfferTitle">عبوة الوليمة 5 كجم</h4>
-                                <p style="font-size: 0.85rem; opacity: 0.95;" data-i18n="megaOfferDesc">دجاج مقلي مقرمش بعبوة عائلية اقتصادية بخصم 25%.</p>
+                                <span style="background: #E53322; color: #FDF6E3; padding: 4px 11px; border-radius: 99px; font-size: 0.7rem; font-weight: 700;" data-i18n="megaOfferTag">عرض العائلة</span>
+                                <h4 class="promo-display" style="font-size: 1.65rem; margin: 12px 0 6px; line-height: 1.2;" data-i18n="megaOfferTitle">عبوة الوليمة 5 كجم</h4>
+                                <p style="font-size: 0.82rem; color: #E8DEC8;" data-i18n="megaOfferDesc">دجاج مقلي مقرمش بعبوة عائلية اقتصادية بخصم 25%.</p>
                             </div>
                             <button class="btn btn-sm" style="background: #FDF6E3; color: #142744; width: 100%; margin-top: 16px;" onclick="filterAndGoShop('large', 'all')">
                                 <span data-i18n="shopPacks">اكتشف العبوات الكبيرة</span>
@@ -963,8 +1053,8 @@
                     </button>
                     <div class="user-dropdown" id="userDropdown">
                         <div style="padding: 10px 12px; border-bottom: 1px solid var(--border-color); margin-bottom: 6px;">
-                            <div style="font-weight: 800; font-size: 0.92rem;" data-i18n="guestWelcome">مرحباً بك في ملذّة</div>
-                            <div style="font-size: 0.78rem; color: #E53322; font-weight: 700;" data-i18n="memberTier">توصيل مبرد حتى باب البيت</div>
+                            <div style="font-weight: 800; font-size: 0.88rem;" data-i18n="guestWelcome">مرحباً بك في ملذّة</div>
+                            <div style="font-size: 0.75rem; color: #E53322; font-weight: 700;" data-i18n="memberTier">توصيل مبرد حتى باب البيت</div>
                         </div>
                         <button class="dropdown-item" onclick="navigateTo('about'); closeUserMenu();">
                             <i class="fa-solid fa-headset"></i> <span data-i18n="supportCenter">خدمة العملاء والتواصل</span>
@@ -992,7 +1082,7 @@
                         <h1 class="hero-h1" data-i18n="heroHeading">قرمشة المطاعم <span class="comb-word-wrap">الذهبية<svg class="comb-crown-svg" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg></span> <span class="highlight-red">في مطبخك خلال دقائق</span></h1>
                         <p class="hero-p" data-i18n="heroSub">دجاج ملذّة المقلي المجمد مُتبل بخلطتنا السرية من التوابل الطبيعية ومُجهز للقلي العميق أو القلاية الهوائية بدون أي مواد حافظة.</p>
                         <div class="hero-btns">
-                            <button class="btn btn-primary btn-lg btn-comb-peek" onclick="navigateTo('shop')">
+                            <button class="btn btn-accent btn-lg btn-comb-peek" onclick="navigateTo('shop')">
                                 <svg class="peek-comb" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>
                                 <i class="fa-solid fa-bag-shopping"></i> <span data-i18n="ctaShop">شوف منتجاتنا</span>
                             </button>
@@ -1000,14 +1090,35 @@
                                 <i class="fa-solid fa-clock"></i> <span data-i18n="ctaTimer">مؤقت الطهي</span>
                             </button>
                         </div>
-                        <div style="display: flex; gap: 24px; margin-top: 28px; flex-wrap: wrap; justify-content: inherit;">
-                            <div><strong style="font-size: 1.45rem; color: var(--accent-primary);">10</strong><div style="font-size: 0.82rem; color: var(--text-muted);" data-i18n="stat1">أوزان وكميات متنوعة</div></div>
-                            <div><strong style="font-size: 1.45rem; color: #E53322;">-18°C</strong><div style="font-size: 0.82rem; color: var(--text-muted);" data-i18n="stat2">توصيل مبرد مضمون</div></div>
-                            <div><strong style="font-size: 1.45rem; color: var(--accent-primary);">100%</strong><div style="font-size: 0.82rem; color: var(--text-muted);" data-i18n="stat3">حلال وطبيعي</div></div>
+
+                        <div class="hero-stats-bar">
+                            <div class="hero-stat-item">
+                                <div class="hero-stat-val">10</div>
+                                <div class="hero-stat-lbl" data-i18n="stat1">أوزان وكميات متنوعة</div>
+                            </div>
+                            <div class="hero-stat-divider"></div>
+                            <div class="hero-stat-item">
+                                <div class="hero-stat-val red" dir="ltr">-18°C</div>
+                                <div class="hero-stat-lbl" data-i18n="stat2">توصيل مبرد مضمون</div>
+                            </div>
+                            <div class="hero-stat-divider"></div>
+                            <div class="hero-stat-item">
+                                <div class="hero-stat-val" dir="ltr">100%</div>
+                                <div class="hero-stat-lbl" data-i18n="stat3">حلال وطبيعي</div>
+                            </div>
                         </div>
                     </div>
+
                     <div class="hero-visual">
-                        <div class="hero-empty-frame"></div>
+                        <div class="hero-showcase-frame">
+                            <div class="hero-showcase-inner">
+                                <!-- ضع صورة المنتج الرئيسي هنا مستقبلاً -->
+                            </div>
+                            <div class="hero-corner-pill">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                <span data-i18n="heroBadgePill">حلال 100% • بدون مواد حافظة</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -1016,9 +1127,9 @@
             <section class="container" style="margin-bottom: 44px;">
                 <div class="flash-banner">
                     <div>
-                        <span style="background: #E53322; color: #FDF6E3; padding: 4px 12px; border-radius: 99px; font-size: 0.78rem; font-weight: 800;" data-i18n="flashTag">عروض نهاية الأسبوع</span>
-                        <h3 data-i18n="flashTitle">خصم يصل إلى 25% على العبوات العائلية</h3>
-                        <p style="color: #E8DEC8; font-size: 0.9rem;" data-i18n="flashSub">اطلب الآن واحصل على توصيل مبرد مجاني عند استخدام كود FREE50</p>
+                        <span style="background: #E53322; color: #FDF6E3; padding: 4px 12px; border-radius: 99px; font-size: 0.74rem; font-weight: 700;" data-i18n="flashTag">عروض نهاية الأسبوع</span>
+                        <h3 class="promo-display" style="font-size: clamp(1.6rem, 3.2vw, 2.2rem); margin: 10px 0 4px; line-height: 1.2;" data-i18n="flashTitle">خصم يصل إلى 25% على العبوات العائلية</h3>
+                        <p style="color: #E8DEC8; font-size: 0.86rem;" data-i18n="flashSub">اطلب الآن واحصل على توصيل مبرد مجاني عند استخدام كود FREE50</p>
                     </div>
                     <div class="countdown-boxes" id="flashCountdown">
                         <div class="time-box"><div class="time-val" id="cdHours">14</div><div class="time-lbl" data-i18n="hours">ساعة</div></div>
@@ -1036,7 +1147,7 @@
             <section class="container section-pad" style="padding-top: 10px;">
                 <div class="section-head">
                     <div>
-                        <span class="section-tag"><i class="fa-solid fa-fire" style="color: #E53322;"></i> <span data-i18n="featuredTag">الأكثر طلباً</span></span>
+                        <span class="section-tag"><i class="fa-solid fa-fire"></i> <span data-i18n="featuredTag">الأكثر طلباً</span></span>
                         <h2 class="section-title" data-i18n="featuredTitle">أوزان دجاج ملذّة المميزة</h2>
                     </div>
                     <button class="btn btn-secondary" onclick="navigateTo('shop')">
@@ -1051,10 +1162,10 @@
                 <div class="family-banner">
                     <div style="max-width: 640px;">
                         <span class="section-tag"><i class="fa-solid fa-house-chimney"></i> <span data-i18n="b2cTag">للأفراد والعائلات</span></span>
-                        <h3 data-i18n="b2cTitle">وجبات سريعة وشهية لكل يوم</h3>
-                        <p style="color: var(--text-secondary);" data-i18n="b2cDesc">عبوات متنوعة من 500 جم حتى 10 كجم تناسب العزومات، لانش بوكس المدارس، والوجبات السريعة مع توصيل مبرد يحافظ على جودة المنتج حتى باب بيتك.</p>
+                        <h3 style="font-size: 1.45rem; font-weight: 800; margin: 8px 0; color: var(--text-primary);" data-i18n="b2cTitle">وجبات سريعة وشهية لكل يوم</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;" data-i18n="b2cDesc">عبوات متنوعة من 500 جم حتى 10 كجم تناسب العزومات، لانش بوكس المدارس، والوجبات السريعة مع توصيل مبرد يحافظ على جودة المنتج حتى باب بيتك.</p>
                     </div>
-                    <button class="btn btn-primary btn-lg btn-comb-peek" onclick="navigateTo('shop')">
+                    <button class="btn btn-accent btn-lg btn-comb-peek" onclick="navigateTo('shop')">
                         <svg class="peek-comb" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>
                         <span data-i18n="b2cBtn">تسوق الآن</span>
                     </button>
@@ -1085,8 +1196,8 @@
                 <div class="catalog-layout">
                     <aside class="filter-sidebar">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-                            <h3 style="font-size: 1.05rem;"><i class="fa-solid fa-sliders" style="color: #E53322;"></i> <span data-i18n="filtersTitle">تصفية متقدمة</span></h3>
-                            <button style="color: #E53322; font-size: 0.82rem; font-weight: 700;" onclick="resetCatalogFilters()" data-i18n="resetFilters">إعادة ضبط</button>
+                            <h3 style="font-size: 0.98rem; font-weight: 800;"><i class="fa-solid fa-sliders" style="color: #E53322;"></i> <span data-i18n="filtersTitle">تصفية متقدمة</span></h3>
+                            <button style="color: #E53322; font-size: 0.8rem; font-weight: 700;" onclick="resetCatalogFilters()" data-i18n="resetFilters">إعادة ضبط</button>
                         </div>
 
                         <div class="filter-block">
@@ -1113,7 +1224,7 @@
                     </aside>
 
                     <div style="min-width: 0;">
-                        <div style="margin-bottom: 14px; font-size: 0.9rem; color: var(--text-muted);" id="catalogResultsCount"></div>
+                        <div style="margin-bottom: 14px; font-size: 0.86rem; color: var(--text-muted);" id="catalogResultsCount"></div>
                         <div class="products-grid" id="shopProductsGrid"></div>
                     </div>
                 </div>
@@ -1131,8 +1242,8 @@
                 </div>
 
                 <div class="timer-card">
-                    <h3 style="margin-bottom: 10px; text-align: center;"><i class="fa-solid fa-stopwatch" style="color: #E53322;"></i> <span data-i18n="timerTitle">مؤقت القرمشة المثالية</span></h3>
-                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 16px; text-align: center;" data-i18n="timerDesc">اختر العبوة وجهاز الطهي وسنضبط لك درجة الحرارة والوقت بدقة:</p>
+                    <h3 style="margin-bottom: 10px; font-size: 1.25rem; font-weight: 800; text-align: center;"><i class="fa-solid fa-stopwatch" style="color: #E53322;"></i> <span data-i18n="timerTitle">مؤقت القرمشة المثالية</span></h3>
+                    <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px; text-align: center;" data-i18n="timerDesc">اختر العبوة وجهاز الطهي وسنضبط لك درجة الحرارة والوقت بدقة:</p>
                     <div class="form-group">
                         <select id="timerPresetSelect" class="form-control" style="white-space: normal; height: auto; line-height: 1.5;" onchange="setTimerPreset()">
                             <option value="600|200°C" data-i18n="preset1">دجاج مقلي 500 جم - 1 كجم • قلاية هوائية (10 دقائق • 200°C)</option>
@@ -1141,10 +1252,10 @@
                             <option value="900|210°C" data-i18n="preset4">عبوة عائلية • الفرن الساخن (15 دقيقة • 210°C)</option>
                         </select>
                     </div>
-                    <div style="text-align: center; font-weight: 700; color: var(--accent-primary); font-size: 0.95rem;" id="timerTempLabel"></div>
+                    <div style="text-align: center; font-weight: 700; color: var(--accent-primary); font-size: 0.9rem;" id="timerTempLabel"></div>
                     <div class="timer-display" id="timerClock">10:00</div>
                     <div class="timer-actions">
-                        <button class="btn btn-primary btn-comb-peek" id="timerStartBtn" onclick="toggleCookTimer()">
+                        <button class="btn btn-accent btn-comb-peek" id="timerStartBtn" onclick="toggleCookTimer()">
                             <svg class="peek-comb" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>
                             <i class="fa-solid fa-play"></i> <span data-i18n="startTimer">ابدأ المؤقت</span>
                         </button>
@@ -1165,49 +1276,49 @@
                 </div>
 
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 36px;">
-                    <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px; text-align: center;">
-                        <i class="fa-solid fa-leaf" style="font-size: 2.1rem; color: var(--accent-primary); margin-bottom: 10px;"></i>
-                        <h4 data-i18n="cert1Title">بدون مواد حافظة 100%</h4>
-                        <p style="font-size: 0.85rem; color: var(--text-muted);" data-i18n="cert1Desc">تتبيلة طبيعية ودجاج طازج يوم بيوم بدون أي إضافات صناعية.</p>
+                    <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px; text-align: center; box-shadow: var(--card-shadow);">
+                        <i class="fa-solid fa-leaf" style="font-size: 2rem; color: var(--accent-primary); margin-bottom: 10px;"></i>
+                        <h4 style="font-size: 0.98rem; margin-bottom: 6px;" data-i18n="cert1Title">بدون مواد حافظة 100%</h4>
+                        <p style="font-size: 0.82rem; color: var(--text-muted);" data-i18n="cert1Desc">تتبيلة طبيعية ودجاج طازج يوم بيوم بدون أي إضافات صناعية.</p>
                     </div>
-                    <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px; text-align: center;">
-                        <i class="fa-solid fa-mosque" style="font-size: 2.1rem; color: #E53322; margin-bottom: 10px;"></i>
-                        <h4 data-i18n="cert2Title">حلال 100%</h4>
-                        <p style="font-size: 0.85rem; color: var(--text-muted);" data-i18n="cert2Desc">ذبح حلال من مجازر معتمدة وتحت إشراف بيطري كامل.</p>
+                    <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px; text-align: center; box-shadow: var(--card-shadow);">
+                        <i class="fa-solid fa-mosque" style="font-size: 2rem; color: #E53322; margin-bottom: 10px;"></i>
+                        <h4 style="font-size: 0.98rem; margin-bottom: 6px;" data-i18n="cert2Title">حلال 100%</h4>
+                        <p style="font-size: 0.82rem; color: var(--text-muted);" data-i18n="cert2Desc">ذبح حلال من مجازر معتمدة وتحت إشراف بيطري كامل.</p>
                     </div>
-                    <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px; text-align: center;">
-                        <i class="fa-solid fa-temperature-arrow-down" style="font-size: 2.1rem; color: var(--accent-primary); margin-bottom: 10px;"></i>
-                        <h4 data-i18n="cert3Title">توصيل مبرد -18°C</h4>
-                        <p style="font-size: 0.85rem; color: var(--text-muted);" data-i18n="cert3Desc">تجميد سريع ونقل مبرد يضمن وصول العبوة مجمدة بالكامل.</p>
+                    <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px; text-align: center; box-shadow: var(--card-shadow);">
+                        <i class="fa-solid fa-temperature-arrow-down" style="font-size: 2rem; color: var(--accent-primary); margin-bottom: 10px;"></i>
+                        <h4 style="font-size: 0.98rem; margin-bottom: 6px;" data-i18n="cert3Title">توصيل مبرد -18°C</h4>
+                        <p style="font-size: 0.82rem; color: var(--text-muted);" data-i18n="cert3Desc">تجميد سريع ونقل مبرد يضمن وصول العبوة مجمدة بالكامل.</p>
                     </div>
-                    <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px; text-align: center;">
-                        <i class="fa-solid fa-award" style="font-size: 2.1rem; color: #E53322; margin-bottom: 10px;"></i>
-                        <h4 data-i18n="cert4Title">ضمان ملذّة الذهبي</h4>
-                        <p style="font-size: 0.85rem; color: var(--text-muted);" data-i18n="cert4Desc">استبدال فوري لأي عبوة لو وصلت بحالة غير سليمة.</p>
+                    <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px; text-align: center; box-shadow: var(--card-shadow);">
+                        <i class="fa-solid fa-award" style="font-size: 2rem; color: #E53322; margin-bottom: 10px;"></i>
+                        <h4 style="font-size: 0.98rem; margin-bottom: 6px;" data-i18n="cert4Title">ضمان ملذّة الذهبي</h4>
+                        <p style="font-size: 0.82rem; color: var(--text-muted);" data-i18n="cert4Desc">استبدال فوري لأي عبوة لو وصلت بحالة غير سليمة.</p>
                     </div>
                 </div>
 
                 <div class="split-grid">
-                    <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px;">
-                        <h3 class="font-display" style="font-size: 1.5rem; margin-bottom: 16px;" data-i18n="branchesTitle">نطاق التوصيل وخدمة العملاء</h3>
+                    <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--card-shadow);">
+                        <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 16px;" data-i18n="branchesTitle">نطاق التوصيل وخدمة العملاء</h3>
                         <div style="display: grid; gap: 12px;">
                             <div style="padding: 14px; background: var(--accent-light); border-radius: 12px;">
-                                <strong><i class="fa-solid fa-truck-fast" style="color: #E53322;"></i> <span data-i18n="br1Title">التوصيل المبرد السريع</span></strong>
-                                <div style="font-size: 0.85rem; color: var(--text-secondary);" data-i18n="br1Desc">توصيل مبرد لباب البيت مع الحفاظ على درجة التجميد الكاملة.</div>
+                                <strong style="font-size: 0.9rem;"><i class="fa-solid fa-truck-fast" style="color: #E53322;"></i> <span data-i18n="br1Title">التوصيل المبرد السريع</span></strong>
+                                <div style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 3px;" data-i18n="br1Desc">توصيل مبرد لباب البيت مع الحفاظ على درجة التجميد الكاملة.</div>
                             </div>
                             <div style="padding: 14px; background: var(--accent-light); border-radius: 12px;">
-                                <strong><i class="fa-solid fa-clock" style="color: #E53322;"></i> <span data-i18n="br2Title">مواعيد استقبال الطلبات</span></strong>
-                                <div style="font-size: 0.85rem; color: var(--text-secondary);" data-i18n="br2Desc">يومياً من الساعة 10 صباحاً حتى 11 مساءً طوال أيام الأسبوع.</div>
+                                <strong style="font-size: 0.9rem;"><i class="fa-solid fa-clock" style="color: #E53322;"></i> <span data-i18n="br2Title">مواعيد استقبال الطلبات</span></strong>
+                                <div style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 3px;" data-i18n="br2Desc">يومياً من الساعة 10 صباحاً حتى 11 مساءً طوال أيام الأسبوع.</div>
                             </div>
                             <div style="padding: 14px; background: var(--accent-light); border-radius: 12px;">
-                                <strong><i class="fa-brands fa-whatsapp" style="color: #16A34A;"></i> <span data-i18n="br3Title">التواصل المباشر عبر واتساب</span></strong>
-                                <div style="font-size: 0.85rem; color: var(--text-secondary);" data-i18n="br3Desc">فريقنا جاهز للرد على استفساراتكم وتأكيد الطلبات فوراً.</div>
+                                <strong style="font-size: 0.9rem;"><i class="fa-brands fa-whatsapp" style="color: #16A34A;"></i> <span data-i18n="br3Title">التواصل المباشر عبر واتساب</span></strong>
+                                <div style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 3px;" data-i18n="br3Desc">فريقنا جاهز للرد على استفساراتكم وتأكيد الطلبات فوراً.</div>
                             </div>
                         </div>
                     </div>
 
-                    <form id="contactUsForm" style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px;">
-                        <h3 class="font-display" style="font-size: 1.5rem; margin-bottom: 16px;" data-i18n="contactFormTitle">أرسل استفسارك</h3>
+                    <form id="contactUsForm" style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--card-shadow);">
+                        <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 16px;" data-i18n="contactFormTitle">أرسل استفسارك</h3>
                         <div class="form-group">
                             <label class="form-label" data-i18n="fullName">الاسم بالكامل *</label>
                             <input type="text" class="form-control" required>
@@ -1220,7 +1331,7 @@
                             <label class="form-label" data-i18n="msgBody">الرسالة *</label>
                             <textarea class="form-control" rows="3" required></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-comb-peek" style="width: 100%;">
+                        <button type="submit" class="btn btn-accent btn-comb-peek" style="width: 100%;">
                             <svg class="peek-comb" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>
                             <span data-i18n="sendBtn">إرسال الرسالة</span>
                         </button>
@@ -1244,19 +1355,19 @@
                     </a>
                     <!-- ========================================================================= -->
 
-                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 16px;" data-i18n="footerBio">نقدم دجاجاً مقلياً مجمداً بتتبيلة طبيعية وقرمشة ذهبية جاهزة في دقائق بدون مواد حافظة.</p>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;" data-i18n="footerBio">نقدم دجاجاً مقلياً مجمداً بتتبيلة طبيعية وقرمشة ذهبية جاهزة في دقائق بدون مواد حافظة.</p>
                 </div>
                 <div>
-                    <h4 style="margin-bottom: 12px; color: var(--accent-primary);" data-i18n="footerPages">صفحات الموقع</h4>
-                    <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; color: var(--text-secondary);">
+                    <h4 style="margin-bottom: 12px; color: var(--accent-primary); font-size: 0.95rem;" data-i18n="footerPages">صفحات الموقع</h4>
+                    <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; color: var(--text-secondary);">
                         <button style="text-align: start;" onclick="navigateTo('home')" data-i18n="navHome">الرئيسية</button>
                         <button style="text-align: start;" onclick="navigateTo('shop')" data-i18n="navShop">المتجر والمنتجات</button>
                         <button style="text-align: start;" onclick="navigateTo('recipes')" data-i18n="navRecipes">الوصفات والتحضير</button>
                     </div>
                 </div>
                 <div>
-                    <h4 style="margin-bottom: 12px; color: var(--accent-primary);" data-i18n="footerHelp">خدمات العملاء</h4>
-                    <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; color: var(--text-secondary);">
+                    <h4 style="margin-bottom: 12px; color: var(--accent-primary); font-size: 0.95rem;" data-i18n="footerHelp">خدمات العملاء</h4>
+                    <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; color: var(--text-secondary);">
                         <button style="text-align: start;" onclick="navigateTo('about')" data-i18n="navAbout">الجودة وتواصل</button>
                         <button style="text-align: start;" onclick="openWishlistDrawer()" data-i18n="myWishlist">المفضلة</button>
                         <button style="text-align: start;" onclick="openCartDrawer()" data-i18n="cartTitle">سلة التسوق</button>
@@ -1265,15 +1376,15 @@
                     </div>
                 </div>
                 <div>
-                    <h4 style="margin-bottom: 12px; color: var(--accent-primary);" data-i18n="footerPromo">كود خصم ترحيبي</h4>
-                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;" data-i18n="footerPromoDesc">استخدم <strong style="color: #E53322;">MALAZZA10</strong> في السلة لخصم 10% فوري.</p>
-                    <a href="https://wa.me/201000000000" target="_blank" rel="noopener" style="font-weight: 800; color: var(--accent-primary); display: inline-flex; align-items: center; gap: 6px;">
+                    <h4 style="margin-bottom: 12px; color: var(--accent-primary); font-size: 0.95rem;" data-i18n="footerPromo">كود خصم ترحيبي</h4>
+                    <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px;" data-i18n="footerPromoDesc">استخدم <strong style="color: #E53322;">MALAZZA10</strong> في السلة لخصم 10% فوري.</p>
+                    <a href="https://wa.me/201000000000" target="_blank" rel="noopener" style="font-weight: 700; font-size: 0.86rem; color: var(--accent-primary); display: inline-flex; align-items: center; gap: 6px;">
                         <i class="fa-brands fa-whatsapp" style="color: #16A34A; font-size: 1.1rem;"></i>
                         <span data-i18n="hotlineText">تواصل واتساب مباشر</span>
                     </a>
                 </div>
             </div>
-            <div style="border-top: 1px solid var(--border-color); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.84rem; color: var(--text-muted);">
+            <div style="border-top: 1px solid var(--border-color); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: var(--text-muted);">
                 <span data-i18n="copyrightText">© 2026 ملذّة (Malzza). جميع الحقوق محفوظة.</span>
                 <div class="footer-legal-links">
                     <button class="footer-legal-btn" onclick="openLegalModal('privacy')">
@@ -1320,7 +1431,7 @@
     <div class="mobile-drawer-overlay" id="mobileDrawerOverlay" onclick="closeMobileDrawer()"></div>
     <aside class="mobile-drawer" id="mobileDrawer">
         <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 14px;">
-            <strong style="font-size: 1.2rem; color: var(--accent-primary);" data-i18n="drawerMenuTitle">قائمة ملذّة</strong>
+            <strong style="font-size: 1.15rem; color: var(--accent-primary);" data-i18n="drawerMenuTitle">قائمة ملذّة</strong>
             <button class="icon-btn" onclick="closeMobileDrawer()"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div style="display: flex; flex-direction: column; gap: 6px;">
@@ -1338,12 +1449,12 @@
     <div class="drawer-overlay" id="cartOverlay" onclick="closeCartDrawer()"></div>
     <aside class="side-drawer" id="cartDrawer" aria-label="سلة التسوق">
         <div style="padding: 18px 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="font-size: 1.15rem;"><i class="fa-solid fa-cart-shopping" style="color: var(--accent-primary);"></i> <span data-i18n="cartTitle">سلة التسوق</span></h3>
+            <h3 style="font-size: 1.1rem;"><i class="fa-solid fa-cart-shopping" style="color: var(--accent-primary);"></i> <span data-i18n="cartTitle">سلة التسوق</span></h3>
             <button class="icon-btn" onclick="closeCartDrawer()"><i class="fa-solid fa-xmark"></i></button>
         </div>
 
         <div style="padding: 12px 20px; background: var(--accent-light); border-bottom: 1px solid var(--border-color);">
-            <div style="font-size: 0.82rem; font-weight: 700; margin-bottom: 6px;" id="freeShipText"></div>
+            <div style="font-size: 0.8rem; font-weight: 700; margin-bottom: 6px;" id="freeShipText"></div>
             <div style="height: 7px; background: var(--border-color); border-radius: 99px; overflow: hidden;">
                 <div id="freeShipBar" style="height: 100%; width: 0%; background: #E53322; transition: width 0.3s ease;"></div>
             </div>
@@ -1353,11 +1464,11 @@
 
         <div style="padding: 16px 20px; border-top: 1px solid var(--border-color); background: var(--bg-tertiary);">
             <div style="display: flex; gap: 8px; margin-bottom: 12px;">
-                <input type="text" id="couponInput" class="form-control" data-i18n-placeholder="couponHint" placeholder="كود الخصم (MALAZZA10 أو FREE50)" style="padding: 8px 12px; font-size: 0.85rem;">
+                <input type="text" id="couponInput" class="form-control" data-i18n-placeholder="couponHint" placeholder="كود الخصم (MALAZZA10 أو FREE50)" style="padding: 8px 12px; font-size: 0.82rem;">
                 <button class="btn btn-secondary btn-sm" onclick="applyCouponCode()" data-i18n="applyCoupon">تطبيق</button>
             </div>
-            <div id="cartTotalsBox" style="font-size: 0.9rem; margin-bottom: 12px;"></div>
-            <button class="btn btn-primary btn-comb-peek" id="openCheckoutBtn" style="width: 100%;" onclick="openCheckoutModal()" disabled>
+            <div id="cartTotalsBox" style="font-size: 0.86rem; margin-bottom: 12px;"></div>
+            <button class="btn btn-accent btn-comb-peek" id="openCheckoutBtn" style="width: 100%;" onclick="openCheckoutModal()" disabled>
                 <svg class="peek-comb" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>
                 <span data-i18n="proceedCheckout">إتمام الطلب والدفع</span>
             </button>
@@ -1368,7 +1479,7 @@
     <div class="drawer-overlay" id="wishOverlay" onclick="closeWishlistDrawer()"></div>
     <aside class="side-drawer" id="wishDrawer" aria-label="المفضلة">
         <div style="padding: 18px 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="font-size: 1.15rem;"><i class="fa-solid fa-heart" style="color: #E53322;"></i> <span data-i18n="myWishlist">قائمة المفضلة</span></h3>
+            <h3 style="font-size: 1.1rem;"><i class="fa-solid fa-heart" style="color: #E53322;"></i> <span data-i18n="myWishlist">قائمة المفضلة</span></h3>
             <button class="icon-btn" onclick="closeWishlistDrawer()"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div id="wishlistItemsList" style="flex: 1; overflow-y: auto; padding: 16px;"></div>
@@ -1388,7 +1499,7 @@
     <div class="modal-backdrop" id="checkoutModal" onclick="if(event.target===this) closeCheckoutModal()">
         <div class="modal-box" style="max-width: 560px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color);">
-                <h3 style="font-size: 1.15rem;" data-i18n="checkoutTitle">إتمام الطلب والتوصيل المبرد</h3>
+                <h3 style="font-size: 1.1rem;" data-i18n="checkoutTitle">إتمام الطلب والتوصيل المبرد</h3>
                 <button class="icon-btn" onclick="closeCheckoutModal()"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <form id="finalCheckoutForm">
@@ -1429,7 +1540,7 @@
                 <div id="dynamicPaymentContainer"></div>
 
                 <div id="checkoutFinalSummary" style="background: var(--bg-tertiary); padding: 14px; border-radius: 12px; margin-bottom: 16px;"></div>
-                <button type="submit" class="btn btn-primary" style="width: 100%; background: #16A34A; color: #FFFFFF; box-shadow: 0 4px 14px rgba(22,163,74,0.3);">
+                <button type="submit" class="btn" style="width: 100%; background: #16A34A; color: #FFFFFF; box-shadow: 0 4px 14px rgba(22,163,74,0.3);">
                     <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i>
                     <span data-i18n="confirmOrderBtn">تأكيد الطلب وإرساله واتساب</span>
                 </button>
@@ -1480,6 +1591,7 @@
                 heroTag: 'تجميد سريع يحفظ الطزاجة 100%',
                 heroHeading: `قرمشة المطاعم <span class="comb-word-wrap">الذهبية${CROWN_SVG_HTML}</span> <span class="highlight-red">في مطبخك خلال دقائق</span>`,
                 heroSub: 'دجاج ملذّة المقلي المجمد مُتبل بخلطتنا السرية من التوابل الطبيعية ومُجهز للقلي العميق أو القلاية الهوائية بدون أي مواد حافظة.',
+                heroBadgePill: 'حلال 100% • بدون مواد حافظة',
                 ctaShop: 'شوف منتجاتنا', ctaTimer: 'مؤقت الطهي',
                 stat1: 'أوزان وكميات متنوعة', stat2: 'توصيل مبرد مضمون', stat3: 'حلال وطبيعي',
                 flashTag: 'عروض نهاية الأسبوع', flashTitle: 'خصم يصل إلى 25% على العبوات العائلية',
@@ -1545,6 +1657,7 @@
                 heroTag: 'Flash-Freezing Tech - 100% Fresh',
                 heroHeading: `<span class="comb-word-wrap">Golden${CROWN_SVG_HTML}</span> Restaurant Crunch <span class="highlight-red">In Your Kitchen in Minutes</span>`,
                 heroSub: 'Malzza frozen fried chicken is marinated with secret natural spices, ready for air fryer or deep frying with zero preservatives.',
+                heroBadgePill: '100% Halal • Zero Preservatives',
                 ctaShop: 'See Our Products', ctaTimer: 'Cooking Timer',
                 stat1: 'Different Pack Weights', stat2: 'Guaranteed Cold Delivery', stat3: 'Halal & Natural',
                 flashTag: 'Weekend Flash Deals', flashTitle: 'Up to 25% OFF on Family Packs',
@@ -1599,7 +1712,7 @@
 
         let state = {
             lang: localStorage.getItem('malzza_lang') || 'ar',
-            theme: localStorage.getItem('malzza_theme_v2') || 'light',
+            theme: localStorage.getItem('malzza_theme_v3') || 'light',
             route: 'home',
             cart: JSON.parse(localStorage.getItem('malzza_cart')) || [],
             wishlist: JSON.parse(localStorage.getItem('malzza_wishlist')) || [],
@@ -1665,7 +1778,7 @@
                                     <i class="fa-solid fa-circle-check"></i>
                                     ${isAr ? 'تم حفظ رابط موقعك بدقة لإرساله مع الطلب!' : 'Your exact Google Maps link is saved for delivery!'}
                                 </span>
-                                <a href="${mapsUrl}" target="_blank" rel="noopener" class="btn btn-sm btn-secondary" style="padding: 4px 10px; font-size: 0.78rem;">
+                                <a href="${mapsUrl}" target="_blank" rel="noopener" class="btn btn-sm btn-secondary" style="padding: 4px 10px; font-size: 0.76rem;">
                                     <i class="fa-solid fa-map-location-dot"></i>
                                     ${isAr ? 'معاينة / تعديل على خرائط جوجل' : 'View / Adjust on Google Maps'}
                                 </a>
@@ -1724,7 +1837,7 @@
                     <button class="icon-btn" onclick="closeLegalModal()" style="position: absolute; top: 18px; ${isAr ? 'left: 18px;' : 'right: 18px;'}"><i class="fa-solid fa-xmark"></i></button>
                     <div style="margin-bottom: 18px;">
                         <span class="section-tag"><i class="fa-solid fa-user-shield"></i> ${isAr ? 'حماية بياناتك' : 'Data Protection'}</span>
-                        <h3 style="font-size: 1.35rem;">${isAr ? 'سياسة الخصوصية - ملذّة (Malzza)' : 'Privacy Policy - Malzza'}</h3>
+                        <h3 style="font-size: 1.3rem;">${isAr ? 'سياسة الخصوصية - ملذّة (Malzza)' : 'Privacy Policy - Malzza'}</h3>
                     </div>
                     <div class="legal-section-item">
                         <h4>${isAr ? '1. البيانات التي نجمعها' : '1. Information We Collect'}</h4>
@@ -1744,7 +1857,7 @@
                     <button class="icon-btn" onclick="closeLegalModal()" style="position: absolute; top: 18px; ${isAr ? 'left: 18px;' : 'right: 18px;'}"><i class="fa-solid fa-xmark"></i></button>
                     <div style="margin-bottom: 18px;">
                         <span class="section-tag"><i class="fa-solid fa-file-contract"></i> ${isAr ? 'اتفاقية الاستخدام' : 'Service Agreement'}</span>
-                        <h3 style="font-size: 1.35rem;">${isAr ? 'الشروط والأحكام - ملذّة (Malzza)' : 'Terms & Conditions - Malzza'}</h3>
+                        <h3 style="font-size: 1.3rem;">${isAr ? 'الشروط والأحكام - ملذّة (Malzza)' : 'Terms & Conditions - Malzza'}</h3>
                     </div>
                     <div class="legal-section-item">
                         <h4>${isAr ? '1. الطلبات والتوصيل المبرد (-18°C)' : '1. Orders & Cold-Chain Delivery (-18°C)'}</h4>
@@ -1916,18 +2029,18 @@
             document.getElementById('quickViewContent').innerHTML = `
                 <button class="icon-btn" onclick="closeQuickView()" style="position: absolute; top: 16px; ${isAr ? 'left: 16px;' : 'right: 16px;'}"><i class="fa-solid fa-xmark"></i></button>
                 <div class="quickview-grid">
-                    <div style="width: 100%; border-radius: 16px; aspect-ratio: 1/1; background: linear-gradient(145deg, var(--bg-tertiary), var(--accent-light)); border: 1px solid var(--border-color);"></div>
+                    <div style="width: 100%; border-radius: 16px; aspect-ratio: 1/1; background: linear-gradient(145deg, var(--bg-tertiary), var(--bg-primary)); border: 1px solid var(--border-color);"></div>
                     <div>
                         <span class="section-tag">${isAr ? p.weightAr : p.weightEn} • <i class="fa-solid fa-star"></i> ${p.rating}</span>
-                        <h3 style="font-size: 1.35rem; margin: 10px 0;">${isAr ? p.nameAr : p.nameEn}</h3>
-                        <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 16px;">${isAr ? p.descAr : p.descEn}</p>
-                        <div style="background: var(--accent-light); padding: 14px; border-radius: 12px; margin-bottom: 18px; font-size: 0.85rem;">
+                        <h3 style="font-size: 1.25rem; font-weight: 800; margin: 10px 0;">${isAr ? p.nameAr : p.nameEn}</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 16px;">${isAr ? p.descAr : p.descEn}</p>
+                        <div style="background: var(--accent-light); padding: 14px; border-radius: 12px; margin-bottom: 18px; font-size: 0.83rem;">
                             <div style="margin-bottom: 6px;"><strong><i class="fa-solid fa-fire-flame-curved" style="color: #E53322;"></i> ${isAr ? 'القيمة الغذائية:' : 'Nutrition:'}</strong> ${isAr ? p.caloriesAr : p.caloriesEn} • ${isAr ? 'بروتين 19 جم' : '19g Protein'}</div>
                             <div><strong><i class="fa-solid fa-clock" style="color: var(--accent-primary);"></i> ${isAr ? 'طريقة التحضير:' : 'Cooking:'}</strong> ${isAr ? p.cookTimeAr : p.cookTimeEn} ${isAr ? 'بدون إذابة مسبقة' : 'without thawing'}</div>
                         </div>
                         <div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;">
-                            <div style="font-size: 1.45rem; font-weight: 900; color: var(--accent-primary);">${formatMoney(p.price)}</div>
-                            <button class="btn btn-primary btn-comb-peek" onclick="addToCart(${p.id}); closeQuickView();">
+                            <div style="font-size: 1.35rem; font-weight: 900; color: var(--accent-primary);">${formatMoney(p.price)}</div>
+                            <button class="btn btn-accent btn-comb-peek" onclick="addToCart(${p.id}); closeQuickView();">
                                 ${COMB_SVG_HTML}
                                 <i class="fa-solid fa-cart-plus"></i> ${isAr ? 'أضف إلى السلة' : 'Add to Cart'}
                             </button>
@@ -1997,7 +2110,7 @@
                 : (isAr ? `أضف منتجات بقيمة ${formatMoney(500 - subtotal)} للحصول على شحن مجاني!` : `Add ${formatMoney(500 - subtotal)} more for FREE cold shipping!`);
 
             if (!state.cart.length) {
-                listEl.innerHTML = `<div style="text-align: center; padding: 50px 10px; color: var(--text-muted);"><i class="fa-solid fa-basket-shopping" style="font-size: 2.5rem; margin-bottom: 10px; color: var(--accent-primary);"></i><p>${isAr ? 'سلة التسوق فارغة حالياً' : 'Your cart is currently empty'}</p></div>`;
+                listEl.innerHTML = `<div style="text-align: center; padding: 50px 10px; color: var(--text-muted);"><i class="fa-solid fa-basket-shopping" style="font-size: 2.4rem; margin-bottom: 10px; color: var(--accent-primary);"></i><p>${isAr ? 'سلة التسوق فارغة حالياً' : 'Your cart is currently empty'}</p></div>`;
                 totalsEl.innerHTML = '';
                 checkoutBtn.disabled = true;
                 return;
@@ -2008,8 +2121,8 @@
                 <div style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-color);">
                     <div style="width: 48px; height: 48px; border-radius: 10px; background: var(--accent-light); flex-shrink: 0;"></div>
                     <div style="flex: 1; min-width: 0;">
-                        <div style="font-weight: 700; font-size: 0.9rem;">${isAr ? item.nameAr : item.nameEn}</div>
-                        <div style="color: var(--accent-primary); font-weight: 800; font-size: 0.85rem;">${formatMoney(item.price)}</div>
+                        <div style="font-weight: 700; font-size: 0.86rem;">${isAr ? item.nameAr : item.nameEn}</div>
+                        <div style="color: var(--accent-primary); font-weight: 800; font-size: 0.82rem;">${formatMoney(item.price)}</div>
                     </div>
                     <div style="display: flex; align-items: center; gap: 6px; background: var(--accent-light); padding: 4px 8px; border-radius: 8px; flex-shrink: 0;">
                         <button onclick="changeQty(${item.id}, -1)" style="color: var(--accent-primary); font-weight: 800;">-</button>
@@ -2023,7 +2136,7 @@
                 <div style="display: flex; justify-content: space-between; margin-bottom: 4px;"><span>${isAr ? 'المجموع الفرعي:' : 'Subtotal:'}</span><strong>${formatMoney(subtotal)}</strong></div>
                 ${discount > 0 ? `<div style="display: flex; justify-content: space-between; margin-bottom: 4px; color: #E53322;"><span>${isAr ? 'الخصم' : 'Discount'} (${state.coupon}):</span><strong>-${formatMoney(discount)}</strong></div>` : ''}
                 <div style="display: flex; justify-content: space-between; margin-bottom: 6px;"><span>${isAr ? 'التوصيل المبرد:' : 'Cold Delivery:'}</span><strong>${shipping === 0 ? (isAr ? 'مجاني' : 'FREE') : formatMoney(shipping)}</strong></div>
-                <div style="display: flex; justify-content: space-between; font-size: 1.12rem; border-top: 1px solid var(--border-color); padding-top: 8px;"><strong>${isAr ? 'الإجمالي النهائي:' : 'Total:'}</strong><strong style="color: var(--accent-primary);">${formatMoney(total)}</strong></div>
+                <div style="display: flex; justify-content: space-between; font-size: 1.05rem; border-top: 1px solid var(--border-color); padding-top: 8px;"><strong>${isAr ? 'الإجمالي النهائي:' : 'Total:'}</strong><strong style="color: var(--accent-primary);">${formatMoney(total)}</strong></div>
             `;
         }
 
@@ -2044,7 +2157,7 @@
             if (method === 'card') {
                 container.innerHTML = `
                     <div class="payment-details-box">
-                        <div style="font-weight: 800; color: var(--accent-primary); margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+                        <div style="font-weight: 800; color: var(--accent-primary); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; font-size: 0.88rem;">
                             <i class="fa-regular fa-credit-card"></i>
                             <span>${isAr ? 'بيانات البطاقة البنكية (Visa / Mastercard)' : 'Card Details (Visa / Mastercard)'}</span>
                         </div>
@@ -2071,15 +2184,15 @@
             } else if (method === 'instapay') {
                 container.innerHTML = `
                     <div class="payment-details-box">
-                        <div style="font-weight: 800; color: var(--accent-primary); margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+                        <div style="font-weight: 800; color: var(--accent-primary); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; font-size: 0.88rem;">
                             <i class="fa-solid fa-money-bill-transfer"></i>
                             <span>${isAr ? 'بيانات التحويل عبر InstaPay' : 'InstaPay Transfer Details'}</span>
                         </div>
-                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 10px;">
+                        <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 10px;">
                             ${isAr ? 'يرجى تحويل الإجمالي إلى عنوان InstaPay التالي وإرفاق صورة التحويل في رسالة الواتساب:' : 'Please transfer the total to the following InstaPay address and attach the screenshot on WhatsApp:'}
                         </p>
                         <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: var(--bg-secondary); padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border-color); margin-bottom: 10px;">
-                            <strong style="color: #E53322; font-size: 1rem;" dir="ltr">${INSTAPAY_ADDRESS}</strong>
+                            <strong style="color: #E53322; font-size: 0.96rem;" dir="ltr">${INSTAPAY_ADDRESS}</strong>
                             <button type="button" class="btn btn-sm btn-secondary" onclick="copyInstaPayAddress()">
                                 <i class="fa-regular fa-copy"></i> ${isAr ? 'نسخ' : 'Copy'}
                             </button>
@@ -2101,7 +2214,7 @@
             const isAr = state.lang === 'ar';
             const count = state.cart.reduce((s, i) => s + i.qty, 0);
             document.getElementById('checkoutFinalSummary').innerHTML = `
-                <div style="display: flex; justify-content: space-between; font-weight: 800; flex-wrap: wrap; gap: 8px;">
+                <div style="display: flex; justify-content: space-between; font-weight: 800; flex-wrap: wrap; gap: 8px; font-size: 0.9rem;">
                     <span>${isAr ? 'عدد العبوات:' : 'Total Packs:'} ${count}</span>
                     <span style="color: var(--accent-primary);">${isAr ? 'الإجمالي المستحق:' : 'Total Due:'} ${formatMoney(total)}</span>
                 </div>
@@ -2191,8 +2304,8 @@ ${discount > 0 ? `الخصم (${state.coupon}): -${discount} ج.م\n` : ''}ال�
                 <div style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-color);">
                     <div style="width: 48px; height: 48px; border-radius: 10px; background: var(--accent-light); flex-shrink: 0;"></div>
                     <div style="flex: 1; min-width: 0;">
-                        <div style="font-weight: 700; font-size: 0.9rem;">${isAr ? p.nameAr : p.nameEn}</div>
-                        <div style="color: var(--accent-primary); font-weight: 800;">${formatMoney(p.price)}</div>
+                        <div style="font-weight: 700; font-size: 0.86rem;">${isAr ? p.nameAr : p.nameEn}</div>
+                        <div style="color: var(--accent-primary); font-weight: 800; font-size: 0.82rem;">${formatMoney(p.price)}</div>
                     </div>
                     <button class="btn btn-primary btn-sm" onclick="addToCart(${p.id})">${isAr ? 'أضف' : 'Add'}</button>
                     <button class="icon-btn" style="color: #E53322;" onclick="toggleWishlist(${p.id})"><i class="fa-solid fa-trash"></i></button>
@@ -2253,11 +2366,11 @@ ${discount > 0 ? `الخصم (${state.coupon}): -${discount} ج.م\n` : ''}ال�
                 <div class="search-result-row" onclick="openQuickView(${p.id}); searchDropdown.classList.remove('open');">
                     <div style="width: 36px; height: 36px; border-radius: 8px; background: var(--accent-light); flex-shrink: 0;"></div>
                     <div style="flex: 1;">
-                        <div style="font-weight: 700; font-size: 0.85rem;">${isAr ? p.nameAr : p.nameEn}</div>
-                        <div style="color: var(--accent-primary); font-weight: 800; font-size: 0.8rem;">${formatMoney(p.price)}</div>
+                        <div style="font-weight: 700; font-size: 0.83rem;">${isAr ? p.nameAr : p.nameEn}</div>
+                        <div style="color: var(--accent-primary); font-weight: 800; font-size: 0.78rem;">${formatMoney(p.price)}</div>
                     </div>
                 </div>
-            `).join('') : `<div style="padding: 14px; text-align: center; font-size: 0.85rem; color: var(--text-muted);">${isAr ? 'لا توجد نتائج' : 'No results found'}</div>`;
+            `).join('') : `<div style="padding: 14px; text-align: center; font-size: 0.82rem; color: var(--text-muted);">${isAr ? 'لا توجد نتائج' : 'No results found'}</div>`;
             searchDropdown.classList.add('open');
         });
         document.addEventListener('click', (e) => {
@@ -2300,8 +2413,8 @@ ${discount > 0 ? `الخصم (${state.coupon}): -${discount} ج.م\n` : ''}ال�
                 <button class="mega-cat-item" onclick="filterAndGoShop('${c.id}', 'all')">
                     <div class="mega-cat-icon"><i class="fa-solid ${c.icon}"></i></div>
                     <div>
-                        <div style="font-weight: 800; font-size: 0.9rem;">${lang === 'ar' ? c.nameAr : c.nameEn}</div>
-                        <div style="font-size: 0.76rem; color: var(--text-muted);">${c.count} ${lang === 'ar' ? 'أوزان' : 'weights'}</div>
+                        <div style="font-weight: 700; font-size: 0.86rem;">${lang === 'ar' ? c.nameAr : c.nameEn}</div>
+                        <div style="font-size: 0.74rem; color: var(--text-muted);">${c.count} ${lang === 'ar' ? 'أوزان' : 'weights'}</div>
                     </div>
                 </button>
             `).join('');
@@ -2319,7 +2432,7 @@ ${discount > 0 ? `الخصم (${state.coupon}): -${discount} ج.م\n` : ''}ال�
 
         function applyTheme(theme) {
             state.theme = theme;
-            localStorage.setItem('malzza_theme_v2', theme);
+            localStorage.setItem('malzza_theme_v3', theme);
             document.documentElement.setAttribute('data-theme', theme);
             document.getElementById('themeIcon').className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
         }
