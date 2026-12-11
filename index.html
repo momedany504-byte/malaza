@@ -86,40 +86,40 @@
             letter-spacing: 0.3px;
         }
 
-        /* Rooster Comb replacing the two dots on شهيه and above 'e' in Signature */
+        /* Rooster Comb sitting directly in place of the two dots on شهيه and above 'e' */
         .comb-letter-wrap {
             position: relative;
             display: inline-block;
         }
         .comb-dots-svg {
             position: absolute;
-            top: -13px;
-            left: 50%;
-            width: 30px;
-            height: 19px;
-            transform: translateX(-50%) rotate(-8deg);
+            top: 3px;
+            left: 52%;
+            width: 32px;
+            height: 21px;
+            transform: translateX(-50%) rotate(-6deg);
             pointer-events: none;
-            filter: drop-shadow(0 2px 4px rgba(229, 51, 34, 0.25));
+            filter: drop-shadow(0 2px 4px rgba(229, 51, 34, 0.22));
         }
         .comb-e-svg {
             position: absolute;
-            top: -13px;
-            left: 50%;
+            top: 5px;
+            left: 52%;
             width: 28px;
             height: 18px;
-            transform: translateX(-50%) scaleX(-1) rotate(-8deg);
+            transform: translateX(-50%) rotate(-6deg);
             pointer-events: none;
-            filter: drop-shadow(0 2px 4px rgba(229, 51, 34, 0.25));
+            filter: drop-shadow(0 2px 4px rgba(229, 51, 34, 0.22));
         }
         @media (max-width: 640px) {
             .comb-dots-svg {
-                top: -10px;
+                top: 2px;
                 width: 24px;
-                height: 15px;
+                height: 16px;
             }
             .comb-e-svg {
-                top: -10px;
-                width: 22px;
+                top: 3px;
+                width: 21px;
                 height: 14px;
             }
         }
