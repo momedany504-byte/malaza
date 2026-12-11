@@ -2,119 +2,112 @@
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <meta name="color-scheme" content="light dark">
-    <title>ملذّة | Malzza - دجاج مقلي مقرمش مجمد</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="only light" id="metaColorScheme">
+    <meta name="theme-color" content="#142744" id="metaThemeColor">
+    <title>ملذّة - Malzza | دجاج مقلي مجمد مقرمش</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        :root {
-            color-scheme: light;
-            --bg-primary: #FAF7F0;
+        :root,
+        [data-theme="light"] {
+            color-scheme: only light;
+            --bg-primary: #FDF6E3;
             --bg-secondary: #FFFFFF;
-            --bg-tertiary: #F3EDE0;
+            --bg-tertiary: #F5ECD5;
             --text-primary: #142744;
-            --text-secondary: #2E4365;
-            --text-muted: #5F728F;
+            --text-secondary: #334663;
+            --text-muted: #64748B;
             --accent-primary: #142744;
             --accent-hover: #0D1B30;
             --accent-light: rgba(20, 39, 68, 0.08);
-            --accent-glow: rgba(20, 39, 68, 0.2);
+            --accent-secondary: #E53322;
             --accent-secondary-light: rgba(229, 51, 34, 0.09);
-            --brand-red: #E53322;
-            --brand-cream: #FDF6E3;
-            --border-color: #E3DBC6;
-            --card-shadow: 0 6px 22px rgba(20, 39, 68, 0.07);
-            --card-shadow-hover: 0 14px 32px rgba(20, 39, 68, 0.14);
+            --accent-glow: rgba(20, 39, 68, 0.22);
+            --border-color: #E6DEC8;
+            --card-shadow: 0 4px 20px rgba(20, 39, 68, 0.06);
+            --card-shadow-hover: 0 12px 30px rgba(20, 39, 68, 0.14);
             --radius-sm: 10px;
-            --radius-md: 14px;
-            --radius-lg: 20px;
+            --radius-md: 16px;
+            --radius-lg: 22px;
             --transition-fast: 0.2s ease;
-            --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-normal: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         [data-theme="dark"] {
             color-scheme: dark;
-            --bg-primary: #0F1F38;
-            --bg-secondary: #162B4D;
-            --bg-tertiary: #1E3863;
+            --bg-primary: #0B1526;
+            --bg-secondary: #13223B;
+            --bg-tertiary: #1B2E4D;
             --text-primary: #FDF6E3;
-            --text-secondary: #EAE0CA;
-            --text-muted: #A9BAD4;
-            --accent-primary: #FDF6E3;
-            --accent-hover: #F2E5C6;
-            --accent-light: rgba(253, 246, 227, 0.11);
-            --accent-glow: rgba(229, 51, 34, 0.26);
-            --accent-secondary-light: rgba(229, 51, 34, 0.18);
-            --border-color: #2B4878;
-            --card-shadow: 0 8px 24px rgba(7, 15, 28, 0.35);
-            --card-shadow-hover: 0 16px 36px rgba(7, 15, 28, 0.5);
+            --text-secondary: #DCE3EE;
+            --text-muted: #94A3B8;
+            --accent-primary: #60A5FA;
+            --accent-hover: #3B82F6;
+            --accent-light: rgba(96, 165, 250, 0.14);
+            --accent-secondary: #F87171;
+            --accent-secondary-light: rgba(248, 113, 113, 0.14);
+            --accent-glow: rgba(229, 51, 34, 0.3);
+            --border-color: #24395B;
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+            --card-shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.5);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        html, body {
-            max-width: 100%;
-            overflow-x: hidden;
-        }
+        html { scroll-behavior: smooth; background-color: var(--bg-primary); }
         body {
-            font-family: 'Cairo', 'Poppins', sans-serif;
-            background: var(--bg-primary);
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-primary);
             color: var(--text-primary);
             line-height: 1.65;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            transition: background var(--transition-normal), color var(--transition-normal);
+            overflow-x: hidden;
+            transition: background-color var(--transition-normal), color var(--transition-normal);
         }
-        [dir="ltr"] body { font-family: 'Poppins', 'Cairo', sans-serif; }
-        @media (max-width: 768px) {
-            body { padding-bottom: 74px; }
-        }
-        a { text-decoration: none; color: inherit; }
-        button { font-family: inherit; border: none; background: none; cursor: pointer; color: inherit; }
-        input, select, textarea { font-family: inherit; max-width: 100%; }
+        @media (max-width: 768px) { body { padding-bottom: 72px; } }
 
-        .container { width: 100%; max-width: 1260px; margin: 0 auto; padding: 0 18px; }
+        a { color: inherit; text-decoration: none; }
+        button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+        .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+        @media (max-width: 480px) { .container { padding: 0 14px; } }
 
-        /* Top Utility Bar */
+        /* 1. Top Utility Bar */
         .top-utility-bar {
             background: #142744;
             color: #FDF6E3;
             font-size: 0.82rem;
-            padding: 8px 0;
+            padding: 7px 0;
             border-bottom: 2px solid #E53322;
         }
-        .utility-inner { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-        .promo-ticker { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.8rem; line-height: 1.4; }
+        .utility-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        .promo-ticker { display: flex; align-items: center; gap: 8px; font-weight: 700; min-width: 0; }
+        .promo-ticker span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .promo-ticker i { color: #E53322; flex-shrink: 0; }
-        .utility-links { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+        .utility-links { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
         .utility-link {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             font-weight: 700;
-            color: #FDF6E3;
-            padding: 4px 8px;
+            padding: 3px 8px;
             border-radius: 6px;
             transition: background var(--transition-fast);
         }
         .utility-link:hover { background: rgba(253, 246, 227, 0.14); }
-        .utility-divider { width: 1px; height: 14px; background: rgba(253, 246, 227, 0.25); }
-        @media (max-width: 720px) {
-            .hide-mobile { display: none; }
-            .promo-ticker { font-size: 0.74rem; }
-        }
 
-        /* Main Header & Logo */
+        /* 2. Main Header & Mega Menu */
         .main-header {
-            background: var(--bg-secondary);
-            border-bottom: 1px solid var(--border-color);
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 4px 18px rgba(20, 39, 68, 0.06);
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
         }
         .header-inner {
             display: flex;
@@ -123,56 +116,58 @@
             gap: 14px;
             height: 76px;
         }
-        .logo { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 900;
+            font-size: 1.35rem;
+            color: var(--accent-primary);
+            flex-shrink: 0;
+        }
         .brand-logo-img {
-            height: 54px;
-            width: 54px;
-            border-radius: 13px;
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
             object-fit: cover;
             border: 2px solid #E53322;
-            box-shadow: 0 4px 12px rgba(20, 39, 68, 0.2);
-            transition: transform var(--transition-fast);
+            background: var(--bg-tertiary);
         }
-        .logo:hover .brand-logo-img { transform: scale(1.04); }
 
-        .primary-nav { display: flex; align-items: center; gap: 6px; }
+        .primary-nav { display: flex; align-items: center; gap: 4px; }
         .nav-item { position: relative; }
         .nav-btn {
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            padding: 9px 14px;
+            padding: 10px 14px;
             border-radius: var(--radius-sm);
             font-weight: 700;
             font-size: 0.92rem;
             color: var(--text-secondary);
             transition: all var(--transition-fast);
         }
-        .nav-btn:hover, .nav-btn.active {
-            background: var(--accent-light);
-            color: var(--accent-primary);
-        }
-        .nav-btn.active i { color: #E53322; }
+        .nav-btn:hover, .nav-btn.active { background: var(--accent-light); color: var(--accent-primary); }
+        .nav-btn.active i:first-child { color: #E53322; }
 
-        /* Mega Menu */
         .mega-menu {
             position: absolute;
             top: calc(100% + 10px);
             right: 0;
-            width: 660px;
+            width: 680px;
             background: var(--bg-secondary);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-lg);
             box-shadow: var(--card-shadow-hover);
             padding: 22px;
             display: grid;
-            grid-template-columns: 1.4fr 1fr;
+            grid-template-columns: 1.35fr 0.85fr;
             gap: 20px;
             opacity: 0;
             visibility: hidden;
             transform: translateY(8px);
             transition: all var(--transition-fast);
-            z-index: 1030;
+            z-index: 1050;
         }
         [dir="ltr"] .mega-menu { right: auto; left: 0; }
         .nav-item:hover .mega-menu { opacity: 1; visibility: visible; transform: translateY(0); }
@@ -181,43 +176,45 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 10px;
-            border-radius: var(--radius-md);
-            transition: background var(--transition-fast);
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-tertiary);
             text-align: start;
+            transition: all var(--transition-fast);
         }
-        .mega-cat-item:hover { background: var(--accent-light); }
+        .mega-cat-item:hover { background: var(--accent-light); transform: translateX(-3px); }
+        [dir="ltr"] .mega-cat-item:hover { transform: translateX(3px); }
         .mega-cat-icon {
-            width: 42px;
-            height: 42px;
+            width: 38px;
+            height: 38px;
             border-radius: 10px;
-            background: var(--accent-light);
-            color: var(--accent-primary);
+            background: #142744;
+            color: #FDF6E3;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.1rem;
             flex-shrink: 0;
         }
         .mega-promo-card {
-            background: linear-gradient(145deg, #142744 55%, #E53322);
+            background: linear-gradient(145deg, #142744, #E53322);
             color: #FDF6E3;
             border-radius: var(--radius-md);
-            padding: 20px;
+            padding: 18px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
         }
 
-        .header-search { position: relative; flex: 1; max-width: 290px; }
+        .header-search { position: relative; flex: 1; max-width: 280px; }
         .header-search input {
             width: 100%;
             padding: 9px 38px 9px 14px;
-            background: var(--bg-tertiary);
-            border: 1px solid var(--border-color);
             border-radius: 99px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-tertiary);
             color: var(--text-primary);
-            font-size: 0.88rem;
+            font-family: inherit;
+            font-size: 0.86rem;
             transition: all var(--transition-fast);
         }
         [dir="ltr"] .header-search input { padding: 9px 14px 9px 38px; }
@@ -343,7 +340,7 @@
             justify-content: space-around;
             align-items: center;
             padding: 0 6px;
-            box-shadow: 0 -4px 20px rgba(0,0,0,0.12);
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
         }
         @media (max-width: 768px) { .mobile-bottom-nav { display: flex; } }
         .bottom-nav-item {
@@ -630,16 +627,10 @@
         .price-box .now { font-size: 1.18rem; font-weight: 900; color: var(--accent-primary); }
         .price-box .old { font-size: 0.82rem; color: var(--text-muted); text-decoration: line-through; margin-inline-start: 6px; }
 
-        /* Recipes & Interactive Timer (Responsive Fix) */
+        /* Responsive Grids */
         .split-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 24px;
-            align-items: start;
-        }
-        .recipes-layout-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.35fr;
             gap: 24px;
             align-items: start;
         }
@@ -656,7 +647,6 @@
         }
         @media (max-width: 860px) {
             .split-grid,
-            .recipes-layout-grid,
             .quickview-grid {
                 grid-template-columns: 1fr;
             }
@@ -672,17 +662,12 @@
             background: linear-gradient(135deg, var(--bg-secondary), var(--accent-light));
             border: 2px solid var(--accent-primary);
             border-radius: var(--radius-lg);
-            padding: 24px;
-            min-width: 0;
+            padding: 28px;
+            max-width: 580px;
+            margin: 0 auto;
+            box-shadow: var(--card-shadow);
         }
-        .recipe-info-card {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            padding: 22px;
-            min-width: 0;
-        }
-        .timer-display { font-size: clamp(2.5rem, 8vw, 3.2rem); font-weight: 900; font-variant-numeric: tabular-nums; color: #E53322; text-align: center; margin: 14px 0; }
+        .timer-display { font-size: clamp(2.6rem, 8vw, 3.4rem); font-weight: 900; font-variant-numeric: tabular-nums; color: #E53322; text-align: center; margin: 16px 0; }
         .timer-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
         .timer-actions .btn { flex: 1; min-width: 120px; }
 
@@ -809,11 +794,6 @@
                 <span data-i18n="topPromo">شحن مبرد مجاني للطلبات فوق 500 ج.م | استخدم كود MALAZZA10 لخصم 10%</span>
             </div>
             <div class="utility-links">
-                <a href="https://wa.me/201000000000" target="_blank" rel="noopener" class="utility-link hide-mobile">
-                    <i class="fa-brands fa-whatsapp" style="color: #4ADE80;"></i>
-                    <span data-i18n="topWhatsapp">اطلب عبر واتساب</span>
-                </a>
-                <span class="utility-divider hide-mobile"></span>
                 <button class="utility-link" id="langSwitchBtn" aria-label="تبديل اللغة">
                     <i class="fa-solid fa-globe"></i>
                     <span id="langBadge">EN</span>
@@ -913,9 +893,6 @@
                             <div style="font-weight: 800; font-size: 0.92rem;" data-i18n="guestWelcome">مرحباً بك في ملذّة</div>
                             <div style="font-size: 0.78rem; color: #E53322; font-weight: 700;" data-i18n="memberTier">توصيل مبرد حتى باب البيت</div>
                         </div>
-                        <button class="dropdown-item" onclick="openWishlistDrawer(); closeUserMenu();">
-                            <i class="fa-solid fa-heart"></i> <span data-i18n="myWishlist">قائمة المفضلة</span>
-                        </button>
                         <button class="dropdown-item" onclick="navigateTo('about'); closeUserMenu();">
                             <i class="fa-solid fa-headset"></i> <span data-i18n="supportCenter">خدمة العملاء والتواصل</span>
                         </button>
@@ -1065,50 +1042,32 @@
             </section>
         </div>
 
-        <!-- View 3: Recipes & Cooking Guide -->
+        <!-- View 3: Cooking Timer -->
         <div id="view-recipes" class="spa-view">
             <section class="container section-pad" style="padding-top: 28px;">
-                <div class="section-head">
+                <div class="section-head" style="justify-content: center; text-align: center;">
                     <div>
                         <span class="section-tag"><i class="fa-solid fa-utensils"></i> <span data-i18n="recTag">مطبخ ملذّة</span></span>
                         <h2 class="section-title" data-i18n="recTitle">دليل التحضير ومؤقت الطهي</h2>
                     </div>
                 </div>
 
-                <div class="recipes-layout-grid">
-                    <div class="timer-card">
-                        <h3 style="margin-bottom: 10px; font-size: 1.2rem;"><i class="fa-solid fa-stopwatch" style="color: #E53322;"></i> <span data-i18n="timerTitle">مؤقت القرمشة المثالية</span></h3>
-                        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 14px;" data-i18n="timerDesc">اختر العبوة وجهاز الطهي وسنضبط لك درجة الحرارة والوقت بدقة:</p>
-                        <div class="form-group">
-                            <select id="timerPresetSelect" class="form-control" style="white-space: normal; height: auto; line-height: 1.5;" onchange="setTimerPreset()">
-                                <option value="600|200°C" data-i18n="preset1">دجاج مقلي 500 جم - 1 كجم • قلاية هوائية (10 دقائق • 200°C)</option>
-                                <option value="720|180°C" data-i18n="preset2">دجاج مقلي مقرمش • قلي عميق (12 دقيقة • 180°C)</option>
-                                <option value="840|195°C" data-i18n="preset3">دجاج مقلي حار • قلاية هوائية (14 دقيقة • 195°C)</option>
-                                <option value="900|210°C" data-i18n="preset4">عبوة عائلية • الفرن الساخن (15 دقيقة • 210°C)</option>
-                            </select>
-                        </div>
-                        <div style="text-align: center; font-weight: 700; color: var(--accent-primary); font-size: 0.92rem;" id="timerTempLabel"></div>
-                        <div class="timer-display" id="timerClock">10:00</div>
-                        <div class="timer-actions">
-                            <button class="btn btn-primary" id="timerStartBtn" onclick="toggleCookTimer()"><i class="fa-solid fa-play"></i> <span data-i18n="startTimer">ابدأ المؤقت</span></button>
-                            <button class="btn btn-secondary" onclick="resetCookTimer()"><i class="fa-solid fa-rotate-right"></i> <span data-i18n="resetTimer">إعادة</span></button>
-                        </div>
+                <div class="timer-card">
+                    <h3 style="margin-bottom: 10px; font-size: 1.25rem; text-align: center;"><i class="fa-solid fa-stopwatch" style="color: #E53322;"></i> <span data-i18n="timerTitle">مؤقت القرمشة المثالية</span></h3>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 16px; text-align: center;" data-i18n="timerDesc">اختر العبوة وجهاز الطهي وسنضبط لك درجة الحرارة والوقت بدقة:</p>
+                    <div class="form-group">
+                        <select id="timerPresetSelect" class="form-control" style="white-space: normal; height: auto; line-height: 1.5;" onchange="setTimerPreset()">
+                            <option value="600|200°C" data-i18n="preset1">دجاج مقلي 500 جم - 1 كجم • قلاية هوائية (10 دقائق • 200°C)</option>
+                            <option value="720|180°C" data-i18n="preset2">دجاج مقلي مقرمش • قلي عميق (12 دقيقة • 180°C)</option>
+                            <option value="840|195°C" data-i18n="preset3">دجاج مقلي حار • قلاية هوائية (14 دقيقة • 195°C)</option>
+                            <option value="900|210°C" data-i18n="preset4">عبوة عائلية • الفرن الساخن (15 دقيقة • 210°C)</option>
+                        </select>
                     </div>
-
-                    <div style="display: grid; gap: 18px; min-width: 0;">
-                        <div class="recipe-info-card">
-                            <span class="section-tag" data-i18n="rec1Tag">12 دقيقة • قلاية هوائية</span>
-                            <h4 style="font-size: 1.15rem; margin-bottom: 8px;" data-i18n="rec1Title">دجاج ملذّة المقرمش بدون نقطة زيت</h4>
-                            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 14px;" data-i18n="rec1Desc">ضع قطع الدجاج المجمدة مباشرة في سلة القلاية الهوائية على حرارة 200°C لمدة 10-12 دقيقة مع التقليب في المنتصف لقرمشة ذهبية مثالية.</p>
-                            <button class="btn btn-sm btn-primary" onclick="addToCart(3)" data-i18n="rec1Btn">أضف عبوة 1 كجم للسلة</button>
-                        </div>
-
-                        <div class="recipe-info-card">
-                            <span class="section-tag" data-i18n="rec2Tag">10 دقائق • قلي عميق</span>
-                            <h4 style="font-size: 1.15rem; margin-bottom: 8px;" data-i18n="rec2Title">الطريقة الكلاسيكية لقرمشة المطاعم</h4>
-                            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 14px;" data-i18n="rec2Desc">سخّن الزيت الغزير عند 180°C، وأنزل قطع دجاج ملذّة المجمدة مباشرة دون إذابة مسبقة لمدة 10 دقائق حتى تكتسب اللون الذهبي.</p>
-                            <button class="btn btn-sm btn-primary" onclick="addToCart(4)" data-i18n="rec2Btn">أضف عبوة 1 كجم حار للسلة</button>
-                        </div>
+                    <div style="text-align: center; font-weight: 700; color: var(--accent-primary); font-size: 0.95rem;" id="timerTempLabel"></div>
+                    <div class="timer-display" id="timerClock">10:00</div>
+                    <div class="timer-actions">
+                        <button class="btn btn-primary" id="timerStartBtn" onclick="toggleCookTimer()"><i class="fa-solid fa-play"></i> <span data-i18n="startTimer">ابدأ المؤقت</span></button>
+                        <button class="btn btn-secondary" onclick="resetCookTimer()"><i class="fa-solid fa-rotate-right"></i> <span data-i18n="resetTimer">إعادة</span></button>
                     </div>
                 </div>
             </section>
@@ -1420,7 +1379,6 @@
             ar: {
                 brand: 'ملذّة', brandTag: 'MALZZA',
                 topPromo: 'شحن مبرد مجاني للطلبات فوق 500 ج.م | استخدم كود MALAZZA10 لخصم 10%',
-                topWhatsapp: 'اطلب عبر واتساب',
                 navHome: 'الرئيسية', navShop: 'المتجر والمنتجات', navShopShort: 'المتجر',
                 navRecipes: 'الوصفات والتحضير', recipesShort: 'الوصفات',
                 navAbout: 'الجودة وتواصل', navAboutShort: 'الجودة', moreMenu: 'المزيد', drawerMenuTitle: 'قائمة ملذّة',
@@ -1456,12 +1414,6 @@
                 preset3: 'دجاج مقلي حار • قلاية هوائية (14 دقيقة • 195°C)',
                 preset4: 'عبوة عائلية • الفرن الساخن (15 دقيقة • 210°C)',
                 startTimer: 'ابدأ المؤقت', resetTimer: 'إعادة',
-                rec1Tag: '12 دقيقة • قلاية هوائية', rec1Title: 'دجاج ملذّة المقرمش بدون نقطة زيت',
-                rec1Desc: 'ضع قطع الدجاج المجمدة مباشرة في سلة القلاية الهوائية على حرارة 200°C لمدة 10-12 دقيقة مع التقليب في المنتصف لقرمشة ذهبية مثالية.',
-                rec1Btn: 'أضف عبوة 1 كجم للسلة',
-                rec2Tag: '10 دقائق • قلي عميق', rec2Title: 'الطريقة الكلاسيكية لقرمشة المطاعم',
-                rec2Desc: 'سخّن الزيت الغزير عند 180°C، وأنزل قطع دجاج ملذّة المجمدة مباشرة دون إذابة مسبقة لمدة 10 دقائق حتى تكتسب اللون الذهبي.',
-                rec2Btn: 'أضف عبوة 1 كجم حار للسلة',
                 qualTag: 'التزامنا بالجودة', qualTitle: 'عن ملذّة، معايير الجودة والتواصل',
                 cert1Title: 'بدون مواد حافظة 100%', cert1Desc: 'تتبيلة طبيعية ودجاج طازج يوم بيوم بدون أي إضافات صناعية.',
                 cert2Title: 'حلال 100%', cert2Desc: 'ذبح حلال من مجازر معتمدة وتحت إشراف بيطري كامل.',
@@ -1492,7 +1444,6 @@
             en: {
                 brand: 'Malzza', brandTag: 'MALZZA',
                 topPromo: 'Free cold shipping over 500 EGP | Use code MALAZZA10 for 10% OFF',
-                topWhatsapp: 'Order via WhatsApp',
                 navHome: 'Home', navShop: 'Shop & Products', navShopShort: 'Shop',
                 navRecipes: 'Recipes & Cooking', recipesShort: 'Recipes',
                 navAbout: 'Quality & Contact', navAboutShort: 'Quality', moreMenu: 'More', drawerMenuTitle: 'Malzza Menu',
@@ -1528,12 +1479,6 @@
                 preset3: 'Spicy Fried Chicken • Air Fryer (14 mins • 195°C)',
                 preset4: 'Family Pack • Hot Oven (15 mins • 210°C)',
                 startTimer: 'Start Timer', resetTimer: 'Reset',
-                rec1Tag: '12 Mins • Air Fryer', rec1Title: 'Oil-Free Crispy Malzza Chicken',
-                rec1Desc: 'Place frozen chicken pieces directly into the air fryer basket at 200°C for 10-12 minutes, shaking halfway for a golden crunch.',
-                rec1Btn: 'Add 1kg Box to Cart',
-                rec2Tag: '10 Mins • Deep Fry', rec2Title: 'Classic Restaurant Deep-Fry Method',
-                rec2Desc: 'Heat oil to 180°C and fry frozen Malzza chicken pieces directly without thawing for 10 minutes until golden brown.',
-                rec2Btn: 'Add 1kg Spicy Box to Cart',
                 qualTag: 'Our Quality Promise', qualTitle: 'About Malzza, Quality & Contact',
                 cert1Title: '100% Preservative-Free', cert1Desc: 'Natural spices and fresh daily chicken with zero artificial additives.',
                 cert2Title: '100% Halal', cert2Desc: 'Halal poultry from licensed slaughterhouses under full veterinary supervision.',
@@ -1594,7 +1539,6 @@
             showToast(state.lang === 'ar' ? `تم نسخ عنوان InstaPay (${INSTAPAY_ADDRESS}) بنجاح!` : `Copied InstaPay address (${INSTAPAY_ADDRESS})!`);
         }
 
-        /* Google Maps Location Detection & Link Sync */
         function detectUserLocation() {
             const isAr = state.lang === 'ar';
             const btn = document.getElementById('pinLocationBtn');
@@ -1682,7 +1626,6 @@
             }
         }
 
-        /* Legal Modal (Privacy Policy & Terms and Conditions) */
         function openLegalModal(type) {
             const isAr = state.lang === 'ar';
             const contentEl = document.getElementById('legalModalContent');
@@ -2287,6 +2230,12 @@ ${discount > 0 ? `الخصم (${state.coupon}): -${discount} ج.م\n` : ''}ال�
             state.theme = theme;
             localStorage.setItem('malzza_theme', theme);
             document.documentElement.setAttribute('data-theme', theme);
+
+            const schemeValue = theme === 'dark' ? 'dark' : 'only light';
+            document.documentElement.style.colorScheme = schemeValue;
+            const metaScheme = document.getElementById('metaColorScheme');
+            if (metaScheme) metaScheme.setAttribute('content', schemeValue);
+
             document.getElementById('themeIcon').className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
         }
         document.getElementById('themeSwitchBtn').addEventListener('click', () => {
