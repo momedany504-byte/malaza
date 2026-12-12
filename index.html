@@ -326,290 +326,364 @@
         .time-lbl { font-size: 0.7rem; color: #E8DEC8; font-weight: 600; margin-top: 2px; }
 
         /* =====================================================================
-           CUSTOM EDITORIAL & TACTILE CRAFT DESIGN FOR QUALITY & CONTACT VIEW
-           (Bespoke Layout: Heritage Factory Stamp + Split Ledger + Direct Desk)
+           QUALITY & CONTACT VIEW
+           Open headline + route line + pack-back label + kitchen ticket
            ===================================================================== */
-        .quality-editorial-hero {
-            position: relative;
-            background: #142744;
-            color: #FDF6E3;
-            border-radius: 26px;
-            padding: 40px 44px;
-            margin-bottom: 34px;
-            overflow: hidden;
-            border: 1.5px solid rgba(253, 246, 227, 0.14);
-            box-shadow: 0 18px 44px rgba(20, 39, 68, 0.18);
+        .mz-opener {
             display: grid;
-            grid-template-columns: 1.35fr 0.65fr;
-            gap: 28px;
-            align-items: center;
+            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+            gap: 32px;
+            align-items: end;
+            padding-bottom: 34px;
+            border-bottom: 3px solid var(--text-primary);
+            margin-bottom: 44px;
         }
-        [data-theme="dark"] .quality-editorial-hero {
-            background: #0F1C33;
-            border-color: rgba(253, 246, 227, 0.16);
-        }
-        .quality-editorial-hero::before {
-            content: '';
-            position: absolute;
-            inset: 10px;
-            border: 1px dashed rgba(253, 246, 227, 0.22);
-            border-radius: 18px;
-            pointer-events: none;
-        }
-        @media (max-width: 860px) {
-            .quality-editorial-hero {
-                grid-template-columns: 1fr;
-                padding: 30px 22px;
-                text-align: center;
-            }
-        }
-        .quality-kicker {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.78rem;
+        .mz-opener-over {
+            font-size: 0.86rem;
             font-weight: 800;
-            color: #FDF6E3;
-            background: #E53322;
-            padding: 4px 14px;
-            border-radius: 6px;
-            margin-bottom: 14px;
-            letter-spacing: 0.3px;
-        }
-        .quality-hero-title {
-            font-family: 'Lalezar', 'Cairo', sans-serif;
-            font-size: clamp(1.85rem, 4.2vw, 2.75rem);
-            line-height: 1.25;
-            color: #FDF6E3;
-            margin-bottom: 12px;
-        }
-        .quality-hero-lead {
-            font-size: 0.94rem;
-            color: #E2D9C5;
-            line-height: 1.75;
-            max-width: 600px;
-        }
-        @media (max-width: 860px) { .quality-hero-lead { margin-inline: auto; } }
-
-        /* Tactile Butcher / Factory Guarantee Seal */
-        .factory-seal-wrap {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            z-index: 2;
-        }
-        .factory-seal-ring {
-            width: 168px;
-            height: 168px;
-            border-radius: 50%;
-            border: 3px solid #E53322;
-            background: rgba(253, 246, 227, 0.05);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            text-align: center;
-            position: relative;
-            transform: rotate(-4deg);
-            box-shadow: inset 0 0 0 5px #142744, inset 0 0 0 6.5px rgba(253, 246, 227, 0.35);
-        }
-        .factory-seal-ring .seal-temp {
-            font-family: 'Lalezar', 'Cairo', sans-serif;
-            font-size: 2.2rem;
-            line-height: 1;
             color: #E53322;
-            margin: 4px 0;
+            margin-bottom: 10px;
         }
-        .factory-seal-ring .seal-top {
-            font-size: 0.68rem;
-            font-weight: 800;
-            letter-spacing: 0.8px;
-            color: #FDF6E3;
-            opacity: 0.85;
+        .mz-opener-title {
+            font-family: 'Lalezar', 'Cairo', sans-serif;
+            font-weight: 400;
+            font-size: clamp(2.3rem, 6.2vw, 4.6rem);
+            line-height: 1.12;
+            color: var(--text-primary);
+            margin-bottom: 18px;
+            text-wrap: balance;
         }
-        .factory-seal-ring .seal-bottom {
-            font-size: 0.72rem;
-            font-weight: 800;
-            color: #FDF6E3;
-            border-top: 1px solid rgba(253, 246, 227, 0.25);
-            padding-top: 4px;
-            margin-top: 4px;
+        .mz-opener-lead {
+            font-size: 0.98rem;
+            line-height: 1.9;
+            color: var(--text-secondary);
+            max-width: 46ch;
         }
-
-        /* Editorial 2-Column Manifesto + Craft Specs Ledger */
-        .craft-ledger-grid {
-            display: grid;
-            grid-template-columns: 1.05fr 0.95fr;
-            gap: 28px;
-            margin-bottom: 38px;
-            align-items: stretch;
+        .mz-temp { text-align: end; min-width: 0; }
+        .mz-temp-num {
+            font-family: 'Lalezar', 'Cairo', sans-serif;
+            font-size: clamp(5.5rem, 15vw, 11rem);
+            line-height: 0.82;
+            color: var(--text-primary);
+            letter-spacing: -2px;
+            unicode-bidi: isolate;
         }
-        @media (max-width: 900px) { .craft-ledger-grid { grid-template-columns: 1fr; } }
-
-        .craft-story-panel {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 22px;
-            padding: 30px;
-            box-shadow: var(--card-shadow);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .craft-story-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-bottom: 16px;
-            margin-bottom: 20px;
-            border-bottom: 2px solid var(--accent-primary);
-        }
-        .craft-story-header h3 {
-            font-size: 1.22rem;
+        .mz-temp-num b { color: #E53322; font-weight: 400; }
+        .mz-temp-cap {
+            font-size: 1rem;
             font-weight: 900;
             color: var(--text-primary);
+            margin-top: 14px;
         }
-        .craft-spec-rows {
-            display: flex;
-            flex-direction: column;
+        .mz-temp-sub { font-size: 0.84rem; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
+        @media (max-width: 860px) {
+            .mz-opener { grid-template-columns: 1fr; gap: 26px; padding-bottom: 26px; margin-bottom: 34px; }
+            .mz-temp { text-align: start; }
         }
-        .craft-spec-row {
-            display: grid;
-            grid-template-columns: 44px 1fr;
-            gap: 14px;
-            padding: 16px 0;
-            border-bottom: 1px dashed var(--border-color);
-            align-items: start;
-        }
-        .craft-spec-row:last-child { border-bottom: none; padding-bottom: 0; }
-        .craft-spec-row:first-child { padding-top: 0; }
-        .craft-spec-num {
+
+        /* The route: one dashed line, three stops */
+        .mz-journey { margin-bottom: 56px; }
+        .mz-journey-head {
             font-family: 'Lalezar', 'Cairo', sans-serif;
-            font-size: 1.45rem;
-            line-height: 1.1;
-            color: #E53322;
-            background: var(--accent-secondary-light);
-            height: 40px;
-            width: 44px;
-            border-radius: 10px;
+            font-weight: 400;
+            font-size: 1.7rem;
+            color: var(--text-primary);
+            margin-bottom: 26px;
+        }
+        .mz-route {
+            list-style: none;
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 36px;
+        }
+        .mz-route::before {
+            content: '';
+            position: absolute;
+            top: 23px;
+            inset-inline: 0;
+            border-top: 2px dashed var(--route-line, var(--text-muted));
+            opacity: 0.55;
+        }
+        .mz-stop { position: relative; min-width: 0; }
+        .mz-stop-mark {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--route-bg, var(--bg-primary));
+            border: 2px solid var(--route-ink, var(--text-primary));
             display: flex;
             align-items: center;
             justify-content: center;
+            margin-bottom: 18px;
+            box-shadow: 0 0 0 8px var(--route-bg, var(--bg-primary));
         }
-        .craft-spec-content h4 {
-            font-size: 0.98rem;
-            font-weight: 800;
-            color: var(--text-primary);
-            margin-bottom: 4px;
-        }
-        .craft-spec-content p {
-            font-size: 0.84rem;
-            color: var(--text-secondary);
-            line-height: 1.65;
+        .mz-stop-mark svg { width: 26px; height: 18px; }
+        .mz-stop h4 { font-size: 1.08rem; font-weight: 900; color: var(--route-ink, var(--text-primary)); line-height: 1.5; margin-bottom: 6px; }
+        .mz-stop p { font-size: 0.88rem; line-height: 1.8; color: var(--route-soft, var(--text-secondary)); max-width: 36ch; }
+        @media (max-width: 760px) {
+            .mz-route { grid-template-columns: 1fr; gap: 28px; }
+            .mz-route::before { top: 0; bottom: 0; inset-inline: 23px auto; border-top: none; border-inline-start: 2px dashed var(--route-line, var(--text-muted)); }
+            .mz-stop { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 18px; }
+            .mz-stop-mark { grid-row: span 2; margin-bottom: 0; }
+            .mz-stop h4 { align-self: end; }
         }
 
-        /* Factory Origin & Cold-Chain Ticket Panel */
-        .origin-ticket-panel {
-            background: var(--bg-tertiary);
-            border: 1.5px solid var(--border-color);
-            border-radius: 22px;
-            padding: 30px;
+        /* Pack-back label (printed paper: same colours in light and dark) */
+        .mz-label-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+            gap: 48px;
+            align-items: center;
+            margin-bottom: 70px;
+        }
+        .mz-pack-label {
             position: relative;
+            background: #FFFDF7;
+            color: #142744;
+            border: 3px solid #142744;
+            padding: 22px 24px 16px;
+            transform: rotate(-1.1deg);
+            box-shadow: 6px 8px 0 rgba(20, 39, 68, 0.12);
+        }
+        [data-theme="dark"] .mz-pack-label { box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.35); }
+        .mz-pack-title { font-size: 1.5rem; font-weight: 900; line-height: 1.25; padding-inline-end: 96px; }
+        .mz-pack-sub { font-size: 0.8rem; font-weight: 600; color: #3B4D6B; margin-top: 2px; padding-bottom: 12px; border-bottom: 8px solid #142744; }
+        .mz-pack-rows > div {
             display: flex;
-            flex-direction: column;
             justify-content: space-between;
-            gap: 20px;
+            align-items: baseline;
+            gap: 18px;
+            padding: 10px 0;
+            border-bottom: 1px solid #142744;
+            font-size: 0.9rem;
         }
-        .origin-badge-strip {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            background: var(--bg-secondary);
-            padding: 12px 16px;
-            border-radius: 14px;
-            border: 1px solid var(--border-color);
+        .mz-pack-rows > div:last-child { border-bottom: 4px solid #142744; }
+        .mz-pack-rows dt { font-weight: 600; color: #3B4D6B; flex-shrink: 0; }
+        .mz-pack-rows dd { font-weight: 900; text-align: end; min-width: 0; }
+        .mz-stamp {
+            position: absolute;
+            top: 14px;
+            inset-inline-end: 16px;
+            transform: rotate(-9deg);
+            font-family: 'Lalezar', 'Cairo', sans-serif;
+            font-size: 1.25rem;
+            line-height: 1.3;
+            color: #E53322;
+            border: 2.5px solid #E53322;
+            border-radius: 5px;
+            padding: 1px 14px;
+            outline: 1px solid #E53322;
+            outline-offset: 2px;
+            opacity: 0.88;
         }
-        .origin-fact-list {
-            display: grid;
-            gap: 12px;
+        .mz-aside-q {
+            font-family: 'Lalezar', 'Cairo', sans-serif;
+            font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+            line-height: 1.25;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            text-wrap: balance;
         }
-        .origin-fact-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 12px 14px;
-            background: var(--bg-secondary);
-            border-radius: 12px;
-            border-inline-start: 4px solid #142744;
-            font-size: 0.85rem;
+        @media (max-width: 860px) {
+            .mz-label-row { grid-template-columns: 1fr; gap: 34px; margin-bottom: 60px; }
+            .mz-pack-rows > div { flex-direction: column; gap: 2px; }
+            .mz-pack-rows dd { text-align: start; }
         }
-        [data-theme="dark"] .origin-fact-item { border-inline-start-color: #E53322; }
-        .origin-fact-item span:first-child { color: var(--text-muted); font-weight: 700; }
-        .origin-fact-item strong { color: var(--text-primary); font-weight: 800; text-align: end; }
 
-        /* Direct Concierge Contact Desk */
-        .contact-desk-wrapper {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 24px;
-            box-shadow: var(--card-shadow-hover);
-            overflow: hidden;
-            display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
-        }
-        @media (max-width: 860px) { .contact-desk-wrapper { grid-template-columns: 1fr; } }
-
-        .contact-desk-info {
+        /* Counter + kitchen ticket */
+        .mz-counter {
             background: #142744;
             color: #FDF6E3;
-            padding: 34px 30px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 24px;
-        }
-        .desk-channel-list {
+            border-radius: 4px;
             display: grid;
-            gap: 16px;
+            grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+            gap: 44px;
+            padding: 0 44px;
+            margin: 26px 0;
         }
-        .desk-channel-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 14px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid rgba(253, 246, 227, 0.12);
+        [data-theme="dark"] .mz-counter { background: #12213A; box-shadow: inset 0 0 0 1px rgba(253, 246, 227, 0.12); }
+        .mz-counter-side { padding: 50px 0; align-self: center; }
+        .mz-counter-kicker { font-size: 0.84rem; font-weight: 800; color: #F2A093; margin-bottom: 8px; }
+        .mz-counter-title {
+            font-family: 'Lalezar', 'Cairo', sans-serif;
+            font-weight: 400;
+            font-size: clamp(2.2rem, 4.6vw, 3.4rem);
+            line-height: 1.15;
+            margin-bottom: 14px;
         }
-        .desk-channel-item:last-child { border-bottom: none; padding-bottom: 0; }
-        .desk-channel-ico {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: rgba(253, 246, 227, 0.1);
-            color: #E53322;
+        .mz-counter-side > p:last-child { font-size: 0.92rem; line-height: 1.9; color: #D4DCE8; max-width: 38ch; }
+
+        .mz-ticket-wrap {
+            margin: -26px 0;
+            transform: rotate(0.5deg);
+            filter: drop-shadow(0 10px 14px rgba(11, 21, 38, 0.22));
+            min-width: 0;
+        }
+        .mz-ticket {
+            --zig: 9px;
+            background: #FDF6E3;
+            color: #142744;
+            padding: 40px 30px 36px;
+            -webkit-mask:
+                conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--zig)) 51% repeat-x,
+                conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--zig)) 51% repeat-x;
+            mask:
+                conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--zig)) 51% repeat-x,
+                conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--zig)) 51% repeat-x;
+        }
+        .mz-ticket-head {
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 1rem;
-            flex-shrink: 0;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            border-bottom: 2px solid #142744;
         }
-        .desk-channel-ico.wa { background: rgba(22, 163, 74, 0.2); color: #4ADE80; }
-        .contact-desk-form {
-            padding: 34px 32px;
+        .mz-ticket-head h3 { font-size: 1.12rem; font-weight: 900; }
+        .mz-ticket-head svg { width: 30px; height: 20px; flex-shrink: 0; }
+        .mz-chips-lbl { font-size: 0.78rem; font-weight: 700; color: #3B4D6B; margin-bottom: 8px; }
+        .mz-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+        .mz-chip {
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: #142744;
+            border: 1.5px dashed #142744;
+            border-radius: 4px;
+            padding: 5px 12px;
+            transition: background var(--transition-fast), color var(--transition-fast);
         }
-        @media (max-width: 520px) {
-            .contact-desk-info, .contact-desk-form { padding: 24px 20px; }
+        .mz-chip:hover, .mz-chip:focus-visible { background: #142744; color: #FDF6E3; border-style: solid; outline: none; }
+        .mz-sentence { font-size: 1.12rem; font-weight: 700; line-height: 2.5; }
+        .mz-blank {
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #E53322;
+            background: transparent;
+            border: none;
+            border-bottom: 2px dashed #142744;
+            border-radius: 0;
+            padding: 0 6px;
+            margin: 0 4px;
+            width: 15ch;
+            max-width: 100%;
+            line-height: 1.6;
+            outline: none;
         }
-        .desk-input-row {
+        .mz-blank::placeholder { color: #6C7C96; font-weight: 600; opacity: 0.75; }
+        .mz-blank:focus { border-bottom: 2px solid #E53322; background-color: rgba(229, 51, 34, 0.06); }
+        .mz-blank-wide { width: 20ch; }
+        .mz-blank-area {
+            display: block;
+            width: 100%;
+            margin: 0 0 20px;
+            padding: 0 6px;
+            border-bottom: none;
+            resize: vertical;
+            line-height: 2.2rem;
+            min-height: 6.6rem;
+            background-image: repeating-linear-gradient(transparent, transparent calc(2.2rem - 2px), rgba(20, 39, 68, 0.45) calc(2.2rem - 2px), rgba(20, 39, 68, 0.45) 2.2rem);
+            background-attachment: local;
+        }
+        .mz-blank-area:focus { border-bottom: none; }
+        .mz-ticket-foot {
+            list-style: none;
+            margin-top: 20px;
+            padding-top: 14px;
+            border-top: 1.5px dashed #142744;
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
+            gap: 6px;
+            font-size: 0.8rem;
+            line-height: 1.7;
+            color: #3B4D6B;
         }
-        @media (max-width: 560px) { .desk-input-row { grid-template-columns: 1fr; gap: 0; } }
+        .mz-ticket-foot strong { color: #142744; font-weight: 900; }
+        @media (max-width: 860px) {
+            .mz-counter { grid-template-columns: 1fr; gap: 0; padding: 0 18px; margin-bottom: 44px; }
+            .mz-counter-side { padding: 34px 4px 26px; }
+            .mz-ticket-wrap { margin: 0 0 -26px; transform: none; }
+            .mz-ticket { padding: 36px 20px 34px; }
+            .mz-blank, .mz-blank-wide { width: 100%; margin: 0; display: block; }
+            .mz-sentence { line-height: 2.2; }
+        }
+
+        /* Home: the route band under the hero */
+        .mz-home-band {
+            --route-bg: #142744;
+            --route-ink: #FDF6E3;
+            --route-soft: #D4DCE8;
+            --route-line: #FDF6E3;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            background: var(--route-bg);
+            color: #FDF6E3;
+            padding: 64px 0 70px;
+            margin-top: 18px;
+        }
+        [data-theme="dark"] .mz-home-band { --route-bg: #12213A; border-top: 1px solid rgba(253, 246, 227, 0.12); }
+        .mz-home-band::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            inset-inline-start: 0;
+            width: min(240px, 40%);
+            height: 6px;
+            background: #E53322;
+        }
+        .mz-band-ghost {
+            position: absolute;
+            left: -12px;
+            bottom: -0.2em;
+            font-family: 'Lalezar', 'Cairo', sans-serif;
+            font-size: clamp(9rem, 26vw, 22rem);
+            line-height: 0.8;
+            color: transparent;
+            -webkit-text-stroke: 2px rgba(253, 246, 227, 0.1);
+            pointer-events: none;
+            user-select: none;
+            unicode-bidi: isolate;
+        }
+        [dir="ltr"] .mz-band-ghost { left: auto; right: -12px; }
+        .mz-band-inner { position: relative; }
+        .mz-band-top {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 44px;
+        }
+        .mz-band-title {
+            font-family: 'Lalezar', 'Cairo', sans-serif;
+            font-weight: 400;
+            font-size: clamp(2.1rem, 5.4vw, 3.9rem);
+            line-height: 1.12;
+            max-width: 15ch;
+            text-wrap: balance;
+        }
+        .mz-band-title em { font-style: normal; color: #E53322; }
+        .mz-band-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #FDF6E3;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #E53322;
+            transition: gap var(--transition-fast), color var(--transition-fast);
+        }
+        .mz-band-link:hover, .mz-band-link:focus-visible { gap: 16px; color: #F2A093; outline: none; }
+        [dir="ltr"] .mz-band-link i { transform: scaleX(-1); }
+        .mz-home-band .mz-stop h4 { font-size: 1.18rem; }
+        .mz-home-band .mz-stop p { font-size: 0.92rem; }
+        @media (max-width: 760px) {
+            .mz-home-band { padding: 46px 0 52px; }
+            .mz-band-top { margin-bottom: 32px; }
+        }
 
         /* Catalog & Product Cards */
         .catalog-layout { display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: start; }
@@ -789,7 +863,7 @@
     <!-- Main SPA Views -->
     <main style="flex: 1; width: 100%;">
 
-        <!-- View 1: Home (Hero + Flash Deal Only — 3-Step Section Removed) -->
+        <!-- View 1: Home (Hero) -->
         <div id="view-home" class="spa-view active">
             <section class="hero-section">
                 <div class="container hero-grid">
@@ -815,30 +889,31 @@
                 </div>
             </section>
 
-            <!-- Decorative Rooster Comb Divider -->
-            <div class="comb-section-divider" aria-hidden="true">
-                <svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/>
-                </svg>
-            </div>
-
-            <!-- Flash Sale Countdown -->
-            <section class="container" style="margin-bottom: 58px;">
-                <div class="flash-banner">
-                    <div>
-                        <span style="background: #E53322; color: #FDF6E3; padding: 4px 12px; border-radius: 99px; font-size: 0.74rem; font-weight: 700;" data-i18n="flashTag">عروض نهاية الأسبوع</span>
-                        <h3 class="promo-display" style="font-size: clamp(1.6rem, 3.2vw, 2.2rem); margin: 10px 0 4px; line-height: 1.2;" data-i18n="flashTitle">توصيل مبرد مجاني على الطلبات فوق 500 ج.م</h3>
-                        <p style="color: #E8DEC8; font-size: 0.86rem;" data-i18n="flashSub">اطلب الآن واستخدم كود MALAZZA10 لخصم 10% أو FREE50 للشحن المجاني</p>
+            <!-- The route band -->
+            <section class="mz-home-band" aria-labelledby="homeRouteTitle">
+                <div class="mz-band-ghost" dir="ltr" aria-hidden="true">-18°</div>
+                <div class="container mz-band-inner">
+                    <div class="mz-band-top">
+                        <h2 class="mz-band-title" id="homeRouteTitle" data-i18n="homeRouteTitle">رحلة كل دجاجة <em>قبل ما توصلك</em></h2>
+                        <button class="mz-band-link" onclick="navigateTo('about')"><span data-i18n="homeRouteLink">كل تفاصيل الجودة</span> <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
                     </div>
-                    <div class="countdown-boxes" id="flashCountdown">
-                        <div class="time-box"><div class="time-val" id="cdHours">14</div><div class="time-lbl" data-i18n="hours">ساعة</div></div>
-                        <div class="time-box"><div class="time-val" id="cdMins">42</div><div class="time-lbl" data-i18n="mins">دقيقة</div></div>
-                        <div class="time-box"><div class="time-val" id="cdSecs">19</div><div class="time-lbl" data-i18n="secs">ثانية</div></div>
-                    </div>
-                    <button class="btn btn-comb-peek" style="background: #FDF6E3; color: #142744;" onclick="navigateTo('shop')">
-                        <svg class="peek-comb" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>
-                        <span data-i18n="grabDeal">اطلب الآن</span> <i class="fa-solid fa-arrow-left"></i>
-                    </button>
+                    <ol class="mz-route">
+                        <li class="mz-stop">
+                            <span class="mz-stop-mark" aria-hidden="true"><svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg></span>
+                            <h4 data-i18n="cert1Title">تتبيلات طبيعية 100% بلا مواد حافظة</h4>
+                            <p data-i18n="cert1Desc">نستخدم الثوم والزنجبيل الطازج، دبس الرمان، العسل الطبيعي، والتوابل الكاملة دون أي ألوان صناعية أو مواد حافظة.</p>
+                        </li>
+                        <li class="mz-stop">
+                            <span class="mz-stop-mark" aria-hidden="true"><svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg></span>
+                            <h4 data-i18n="cert2Title">ذبح حلال 100% وأعلاف نباتية</h4>
+                            <p data-i18n="cert2Desc">دواجن مختارة بعناية من مزارعنا، مذبوحة وفق الشريعة الإسلامية ومغذاة على أعلاف نباتية خالصة.</p>
+                        </li>
+                        <li class="mz-stop">
+                            <span class="mz-stop-mark" aria-hidden="true"><svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg></span>
+                            <h4 data-i18n="cert3Title">تجميد سريع يحفظ العصارة والألياف</h4>
+                            <p data-i18n="cert3Desc">تُحفظ كل دجاجة متبلة عند درجة -18 تحت الصفر وتصلك في سيارة مبردة لتحافظ على طراوتها عند الطهي.</p>
+                        </li>
+                    </ol>
                 </div>
             </section>
         </div>
@@ -899,164 +974,112 @@
             </section>
         </div>
 
-        <!-- View 3: Bespoke Craft Quality & Concierge Contact (No Generic Template Cards) -->
+        <!-- View 3: Quality & Contact -->
         <div id="view-about" class="spa-view">
             <section class="container section-pad" style="padding-top: 28px;">
 
-                <!-- 1. Editorial Brand Quality Banner with Tactile Cold-Chain Seal -->
-                <div class="quality-editorial-hero">
-                    <div style="position: relative; z-index: 2;">
-                        <span class="quality-kicker" data-i18n="qualTag">ميثاق ملذّة للجودة والطزاجة</span>
-                        <h2 class="quality-hero-title" data-i18n="qualHeroTitle">من المزرعة للتتبيل الطبيعي.. ثم التجميد الفوري</h2>
-                        <p class="quality-hero-lead" data-i18n="qualHeroDesc">في ملذّة، نؤمن أن الطعم الأصيل لا يحتاج لمواد حافظة أو مكسبات صناعية. نختار دواجن طازجة مغذاة على أعلاف نباتية 100%، ونجهزها بخلطاتنا الطبيعية في مصنع وادي النيل وفق المواصفات القياسية المصرية.</p>
+                <!-- 1. Open headline + pack temperature -->
+                <header class="mz-opener">
+                    <div style="min-width: 0;">
+                        <p class="mz-opener-over" data-i18n="qualTag">ميثاق ملذّة للجودة والطزاجة</p>
+                        <h2 class="mz-opener-title" data-i18n="qualHeroTitle">من المزرعة للتتبيل الطبيعي.. ثم التجميد الفوري</h2>
+                        <p class="mz-opener-lead" data-i18n="qualHeroDesc">في ملذّة، نؤمن أن الطعم الأصيل لا يحتاج لمواد حافظة أو مكسبات صناعية. نختار دواجن طازجة مغذاة على أعلاف نباتية 100%، ونجهزها بخلطاتنا الطبيعية في مصنع وادي النيل وفق المواصفات القياسية المصرية.</p>
                     </div>
-                    <div class="factory-seal-wrap">
-                        <div class="factory-seal-ring">
-                            <span class="seal-top" data-i18n="sealTop">سلسلة تبريد متكاملة</span>
-                            <div class="seal-temp" dir="ltr">-18°C</div>
-                            <span class="seal-bottom" data-i18n="sealBot">حلال 100% • بدون إضافات</span>
-                        </div>
+                    <div class="mz-temp">
+                        <div class="mz-temp-num" dir="ltr">-18<b>°</b></div>
+                        <div class="mz-temp-cap" data-i18n="sealTop">سلسلة تبريد متكاملة</div>
+                        <div class="mz-temp-sub" data-i18n="sealBot">حلال 100% • بدون إضافات</div>
+                    </div>
+                </header>
+
+                <!-- 2. The route -->
+                <div class="mz-journey">
+                    <h3 class="mz-journey-head" data-i18n="ledgerHeading">معايير التجهيز والتعبئة</h3>
+                    <ol class="mz-route">
+                        <li class="mz-stop">
+                            <span class="mz-stop-mark" aria-hidden="true"><svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg></span>
+                            <h4 data-i18n="cert1Title">تتبيلات طبيعية 100% بلا مواد حافظة</h4>
+                            <p data-i18n="cert1Desc">نستخدم الثوم والزنجبيل الطازج، دبس الرمان، العسل الطبيعي، والتوابل الكاملة دون أي ألوان صناعية أو مواد حافظة.</p>
+                        </li>
+                        <li class="mz-stop">
+                            <span class="mz-stop-mark" aria-hidden="true"><svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg></span>
+                            <h4 data-i18n="cert2Title">ذبح حلال 100% وأعلاف نباتية</h4>
+                            <p data-i18n="cert2Desc">دواجن مختارة بعناية من مزارعنا، مذبوحة وفق الشريعة الإسلامية ومغذاة على أعلاف نباتية خالصة.</p>
+                        </li>
+                        <li class="mz-stop">
+                            <span class="mz-stop-mark" aria-hidden="true"><svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg></span>
+                            <h4 data-i18n="cert3Title">تجميد سريع يحفظ العصارة والألياف</h4>
+                            <p data-i18n="cert3Desc">تُحفظ كل دجاجة متبلة عند درجة -18 تحت الصفر وتصلك في سيارة مبردة لتحافظ على طراوتها عند الطهي.</p>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- 3. Pack-back label -->
+                <div class="mz-label-row">
+                    <div class="mz-pack-label">
+                        <span class="mz-stamp" data-i18n="verifiedTag">معتمد</span>
+                        <div class="mz-pack-title" data-i18n="originTitle">بطاقة المنشأ والتصنيع</div>
+                        <div class="mz-pack-sub" data-i18n="originSub">بيانات الجودة المعتمدة على العبوة</div>
+                        <dl class="mz-pack-rows">
+                            <div><dt data-i18n="fact1Lbl">جهة التصنيع</dt><dd data-i18n="fact1Val">مصنع وادي النيل للحوم والدواجن المصنعة</dd></div>
+                            <div><dt data-i18n="fact2Lbl">المواصفات القياسية</dt><dd data-i18n="fact2Val">مطابق للمواصفات القياسية المصرية</dd></div>
+                            <div><dt data-i18n="fact3Lbl">التقطيع والتجهيز</dt><dd data-i18n="fact3Val">دجاجة كاملة تقطيعة فراشة متبلة</dd></div>
+                            <div><dt data-i18n="fact4Lbl">درجة الحفظ والنقل</dt><dd dir="ltr">-18°C Frozen Cold-Chain</dd></div>
+                        </dl>
+                    </div>
+                    <div>
+                        <p class="mz-aside-q" data-i18n="readyTastePrompt">جاهز تجرب تتبيلاتنا في مطبخك؟</p>
+                        <button class="btn btn-accent btn-lg btn-comb-peek" onclick="navigateTo('shop')">
+                            <svg class="peek-comb" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>
+                            <span data-i18n="browse6Btn">تصفح الـ 6 تتبيلات</span>
+                        </button>
                     </div>
                 </div>
 
-                <!-- 2. Split Craft Ledger & Factory Origin Ticket -->
-                <div class="craft-ledger-grid">
-                    <!-- Left/Right: Numbered Craft Ledger (No Boxy 4-Column Grid) -->
-                    <div class="craft-story-panel">
-                        <div>
-                            <div class="craft-story-header">
-                                <h3 data-i18n="ledgerHeading">معايير التجهيز والتعبئة</h3>
-                                <svg width="26" height="18" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>
-                            </div>
-                            <div class="craft-spec-rows">
-                                <div class="craft-spec-row">
-                                    <div class="craft-spec-num">٠١</div>
-                                    <div class="craft-spec-content">
-                                        <h4 data-i18n="cert1Title">تتبيلات طبيعية 100% بلا مواد حافظة</h4>
-                                        <p data-i18n="cert1Desc">نستخدم الثوم والزنجبيل الطازج، دبس الرمان، العسل الطبيعي، والتوابل الكاملة دون أي ألوان صناعية أو مواد حافظة.</p>
-                                    </div>
-                                </div>
-                                <div class="craft-spec-row">
-                                    <div class="craft-spec-num">٠٢</div>
-                                    <div class="craft-spec-content">
-                                        <h4 data-i18n="cert2Title">ذبح حلال 100% وأعلاف نباتية</h4>
-                                        <p data-i18n="cert2Desc">دواجن مختارة بعناية من مزارعنا، مذبوحة وفق الشريعة الإسلامية ومغذاة على أعلاف نباتية خالصة.</p>
-                                    </div>
-                                </div>
-                                <div class="craft-spec-row">
-                                    <div class="craft-spec-num">٠٣</div>
-                                    <div class="craft-spec-content">
-                                        <h4 data-i18n="cert3Title">تجميد سريع يحفظ العصارة والألياف</h4>
-                                        <p data-i18n="cert3Desc">تُحفظ كل دجاجة متبلة عند درجة -18 تحت الصفر وتصلك في سيارة مبردة لتحافظ على طراوتها عند الطهي.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                <!-- 4. Counter + kitchen ticket -->
+                <div class="mz-counter">
+                    <div class="mz-counter-side">
+                        <p class="mz-counter-kicker" data-i18n="deskKicker">مكتب خدمة عملاء ملذّة</p>
+                        <h3 class="mz-counter-title" data-i18n="branchesTitle">تواصل معنا مباشرة</h3>
+                        <p data-i18n="deskIntro">سواء كنت تستفسر عن مكونات التتبيلات، مواعيد التوصيل المبرد لمنطقتك، أو طلبات العزومات والكميات، فريقنا معك خطوة بخطوة.</p>
                     </div>
 
-                    <!-- Origin & Production Fact Sheet -->
-                    <div class="origin-ticket-panel">
-                        <div>
-                            <div class="origin-badge-strip">
-                                <div style="display: flex; align-items: center; gap: 10px;">
-                                    <i class="fa-solid fa-industry" style="color: #E53322; font-size: 1.25rem;"></i>
-                                    <div>
-                                        <div style="font-weight: 800; font-size: 0.94rem;" data-i18n="originTitle">بطاقة المنشأ والتصنيع</div>
-                                        <div style="font-size: 0.76rem; color: var(--text-muted);" data-i18n="originSub">بيانات الجودة المعتمدة على العبوة</div>
-                                    </div>
-                                </div>
-                                <span style="background: #16A34A; color: #fff; font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 99px;" data-i18n="verifiedTag">معتمد</span>
-                            </div>
-
-                            <div class="origin-fact-list" style="margin-top: 16px;">
-                                <div class="origin-fact-item">
-                                    <span data-i18n="fact1Lbl">جهة التصنيع</span>
-                                    <strong data-i18n="fact1Val">مصنع وادي النيل للحوم والدواجن المصنعة</strong>
-                                </div>
-                                <div class="origin-fact-item">
-                                    <span data-i18n="fact2Lbl">المواصفات القياسية</span>
-                                    <strong data-i18n="fact2Val">مطابق للمواصفات القياسية المصرية</strong>
-                                </div>
-                                <div class="origin-fact-item">
-                                    <span data-i18n="fact3Lbl">التقطيع والتجهيز</span>
-                                    <strong data-i18n="fact3Val">دجاجة كاملة تقطيعة فراشة متبلة</strong>
-                                </div>
-                                <div class="origin-fact-item">
-                                    <span data-i18n="fact4Lbl">درجة الحفظ والنقل</span>
-                                    <strong dir="ltr">-18°C Frozen Cold-Chain</strong>
-                                </div>
-                            </div>
+                    <div class="mz-ticket-wrap">
+                    <form id="contactUsForm" class="mz-ticket">
+                        <div class="mz-ticket-head">
+                            <h3 data-i18n="contactFormTitle">أرسل استفسارك على واتساب</h3>
+                            <svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>
                         </div>
 
-                        <div style="padding-top: 12px; border-top: 1px dashed var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
-                            <span style="font-size: 0.82rem; font-weight: 700; color: var(--text-secondary);" data-i18n="readyTastePrompt">جاهز تجرب تتبيلاتنا في مطبخك؟</span>
-                            <button class="btn btn-accent btn-sm btn-comb-peek" onclick="navigateTo('shop')">
-                                <svg class="peek-comb" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>
-                                <span data-i18n="browse6Btn">تصفح الـ 6 تتبيلات</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 3. Unified Direct Concierge Contact Desk -->
-                <div class="contact-desk-wrapper">
-                    <div class="contact-desk-info">
-                        <div>
-                            <span style="display: inline-block; font-size: 0.76rem; font-weight: 800; color: #E53322; letter-spacing: 0.5px; margin-bottom: 8px;" data-i18n="deskKicker">مكتب خدمة عملاء ملذّة</span>
-                            <h3 style="font-family: 'Lalezar', 'Cairo', sans-serif; font-size: 1.85rem; line-height: 1.25; margin-bottom: 10px;" data-i18n="branchesTitle">تواصل معنا مباشرة</h3>
-                            <p style="font-size: 0.86rem; color: #D4DCE8; line-height: 1.7;" data-i18n="deskIntro">سواء كنت تستفسر عن مكونات التتبيلات، مواعيد التوصيل المبرد لمنطقتك، أو طلبات العزومات والكميات، فريقنا معك خطوة بخطوة.</p>
+                        <p class="mz-chips-lbl" data-i18n="topicsLbl">ابدأ بسرعة:</p>
+                        <div class="mz-chips">
+                            <button type="button" class="mz-chip" onclick="pickContactTopic('topic1Msg')" data-i18n="topic1">مكونات التتبيلات</button>
+                            <button type="button" class="mz-chip" onclick="pickContactTopic('topic2Msg')" data-i18n="topic2">التوصيل لمنطقتي</button>
+                            <button type="button" class="mz-chip" onclick="pickContactTopic('topic3Msg')" data-i18n="topic3">طلب عزومة</button>
                         </div>
 
-                        <div class="desk-channel-list">
-                            <div class="desk-channel-item">
-                                <div class="desk-channel-ico"><i class="fa-solid fa-truck-fast"></i></div>
-                                <div>
-                                    <strong style="display: block; font-size: 0.92rem; margin-bottom: 2px;" data-i18n="br1Title">التوصيل المبرد السريع</strong>
-                                    <span style="font-size: 0.81rem; color: #CBD5E1;" data-i18n="br1Desc">توصيل مبرد لباب البيت مع الحفاظ على درجة التجميد الكاملة (-18°C).</span>
-                                </div>
-                            </div>
-                            <div class="desk-channel-item">
-                                <div class="desk-channel-ico"><i class="fa-solid fa-clock"></i></div>
-                                <div>
-                                    <strong style="display: block; font-size: 0.92rem; margin-bottom: 2px;" data-i18n="br2Title">مواعيد استقبال الطلبات</strong>
-                                    <span style="font-size: 0.81rem; color: #CBD5E1;" data-i18n="br2Desc">يومياً من الساعة 10 صباحاً حتى 11 مساءً طوال أيام الأسبوع.</span>
-                                </div>
-                            </div>
-                            <div class="desk-channel-item">
-                                <div class="desk-channel-ico wa"><i class="fa-brands fa-whatsapp"></i></div>
-                                <div>
-                                    <strong style="display: block; font-size: 0.92rem; margin-bottom: 2px;" data-i18n="br3Title">رد فوري عبر واتساب</strong>
-                                    <span style="font-size: 0.81rem; color: #CBD5E1;" data-i18n="br3Desc">تأكيد الطلبات ومتابعة خط سير المندوب مباشرة على واتساب.</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                        <p class="mz-sentence">
+                            <label for="contactName" data-i18n="sayIam">أنا</label>
+                            <input type="text" id="contactName" class="mz-blank" required autocomplete="name" data-i18n-placeholder="phName" placeholder="اسمك">
+                            <label for="contactPhoneOrEmail" data-i18n="sayReach">، تقدروا توصلولي على</label>
+                            <input type="text" id="contactPhoneOrEmail" class="mz-blank mz-blank-wide" required dir="auto" data-i18n-placeholder="phReach" placeholder="موبايلك أو إيميلك">
+                            <label for="contactMsg" data-i18n="sayAsk">، وعايز أسأل عن</label>
+                        </p>
+                        <textarea id="contactMsg" class="mz-blank mz-blank-area" rows="3" required data-i18n-placeholder="phMsg" placeholder="اكتب سؤالك هنا…"></textarea>
 
-                    <form id="contactUsForm" class="contact-desk-form">
-                        <div style="margin-bottom: 20px;">
-                            <span class="eyebrow-label" data-i18n="directMsgTag">رسالة مباشرة</span>
-                            <h3 style="font-size: 1.28rem; font-weight: 800;" data-i18n="contactFormTitle">أرسل استفسارك على واتساب</h3>
-                        </div>
-                        <div class="desk-input-row">
-                            <div class="form-group">
-                                <label class="form-label" data-i18n="fullName">الاسم بالكامل *</label>
-                                <input type="text" id="contactName" class="form-control" required>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" data-i18n="emailAddr">رقم الهاتف أو البريد الإلكتروني *</label>
-                                <input type="text" id="contactPhoneOrEmail" class="form-control" required>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" data-i18n="msgBody">الرسالة أو الاستفسار *</label>
-                            <textarea id="contactMsg" class="form-control" rows="4" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-whatsapp btn-lg btn-comb-peek" style="width: 100%; margin-top: 6px;">
+                        <button type="submit" class="btn btn-whatsapp btn-lg btn-comb-peek" style="width: 100%;">
                             <svg class="peek-comb" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>
                             <i class="fa-brands fa-whatsapp" style="font-size: 1.25rem;"></i>
                             <span data-i18n="sendBtn">إرسال الرسالة عبر واتساب</span>
                         </button>
+
+                        <ul class="mz-ticket-foot">
+                            <li><strong data-i18n="br2Title">مواعيد استقبال الطلبات</strong>: <span data-i18n="br2Desc">يومياً من الساعة 10 صباحاً حتى 11 مساءً طوال أيام الأسبوع.</span></li>
+                            <li><strong data-i18n="br1Title">التوصيل المبرد السريع</strong>: <span data-i18n="br1Desc">توصيل مبرد لباب البيت مع الحفاظ على درجة التجميد الكاملة (-18°C).</span></li>
+                            <li><strong data-i18n="br3Title">رد فوري عبر واتساب</strong>: <span data-i18n="br3Desc">تأكيد الطلبات ومتابعة خط سير المندوب مباشرة على واتساب.</span></li>
+                        </ul>
                     </form>
+                    </div>
                 </div>
 
             </section>
@@ -1379,6 +1402,11 @@
                 br1Title: 'التوصيل المبرد السريع', br1Desc: 'توصيل مبرد لباب البيت مع الحفاظ على درجة التجميد الكاملة (-18°C).',
                 br2Title: 'مواعيد استقبال الطلبات', br2Desc: 'يومياً من الساعة 10 صباحاً حتى 11 مساءً طوال أيام الأسبوع.',
                 br3Title: 'رد فوري عبر واتساب', br3Desc: 'تأكيد الطلبات ومتابعة خط سير المندوب مباشرة على واتساب.',
+                topicsLbl: 'ابدأ بسرعة:', topic1: 'مكونات التتبيلات', topic2: 'التوصيل لمنطقتي', topic3: 'طلب عزومة',
+                topic1Msg: 'مكونات تتبيلة ', topic2Msg: 'التوصيل المبرد لمنطقة ', topic3Msg: 'طلب عزومة لعدد ',
+                sayIam: 'أنا', sayReach: '، تقدروا توصلولي على', sayAsk: '، وعايز أسأل عن',
+                phName: 'اسمك', phReach: 'موبايلك أو إيميلك', phMsg: 'اكتب سؤالك هنا…',
+                homeRouteTitle: 'رحلة كل دجاجة <em>قبل ما توصلك</em>', homeRouteLink: 'كل تفاصيل الجودة',
                 directMsgTag: 'رسالة مباشرة',
                 contactFormTitle: 'أرسل استفسارك على واتساب', fullName: 'الاسم بالكامل *',
                 emailAddr: 'رقم الهاتف أو البريد الإلكتروني *', msgBody: 'الرسالة أو الاستفسار *', sendBtn: 'إرسال الرسالة عبر واتساب',
@@ -1434,6 +1462,11 @@
                 br1Title: 'Fast Cold-Chain Delivery', br1Desc: 'Doorstep cold delivery maintaining optimal -18°C freezing temperature.',
                 br2Title: 'Order Reception Hours', br2Desc: 'Daily from 10:00 AM to 11:00 PM, 7 days a week.',
                 br3Title: 'Instant WhatsApp Support', br3Desc: 'Order confirmation and live courier coordination directly on WhatsApp.',
+                topicsLbl: 'Quick start:', topic1: 'Marinade ingredients', topic2: 'Delivery to my area', topic3: 'A big gathering order',
+                topic1Msg: 'the ingredients of the ', topic2Msg: 'cold delivery to ', topic3Msg: 'an order for a gathering of ',
+                sayIam: "I'm", sayReach: ', you can reach me on', sayAsk: ", and I'd like to ask about",
+                phName: 'your name', phReach: 'your phone or email', phMsg: 'Write your question here…',
+                homeRouteTitle: 'Every bird\'s journey <em>before it reaches you</em>', homeRouteLink: 'All the quality details',
                 directMsgTag: 'Direct Message',
                 contactFormTitle: 'Send Your Inquiry via WhatsApp', fullName: 'Full Name *',
                 emailAddr: 'Phone or Email Address *', msgBody: 'Message or Inquiry *', sendBtn: 'Send Message via WhatsApp',
@@ -1966,6 +1999,13 @@
         }
         document.getElementById('themeSwitchBtn').addEventListener('click', () => applyTheme(state.theme === 'light' ? 'dark' : 'light'));
 
+        function pickContactTopic(key) {
+            const box = document.getElementById('contactMsg');
+            box.value = i18n[state.lang][key] || '';
+            box.focus();
+            box.setSelectionRange(box.value.length, box.value.length);
+        }
+
         document.getElementById('contactUsForm').addEventListener('submit', (e) => {
             e.preventDefault();
             const isAr = state.lang === 'ar';
@@ -1975,15 +2015,6 @@
             e.target.reset();
         });
 
-        setInterval(() => {
-            let s = parseInt(document.getElementById('cdSecs').textContent);
-            let m = parseInt(document.getElementById('cdMins').textContent);
-            let h = parseInt(document.getElementById('cdHours').textContent);
-            if (s > 0) s--; else { s = 59; if (m > 0) m--; else { m = 59; h = h > 0 ? h - 1 : 23; } }
-            document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
-            document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
-            document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
-        }, 1000);
 
         window.addEventListener('DOMContentLoaded', () => {
             applyTheme(state.theme);
