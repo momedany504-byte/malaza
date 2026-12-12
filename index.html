@@ -209,15 +209,33 @@
         .nav-chevron { font-size: 0.65rem; opacity: 0.75; transition: transform 0.25s ease; }
         .nav-item:hover .nav-chevron { transform: rotate(180deg); color: #E53322; }
 
-        @media (max-width: 768px) {
-            .header-inner { height: 62px; gap: 6px; }
-            .brand-logo-img { width: 38px; height: 38px; border-radius: 10px; }
-            .primary-nav { gap: 13px; }
+        /* توسيط القوائم الثلاث العلوية على شاشات الهاتف */
+        @media (max-width: 960px) {
+            .header-inner {
+                position: relative;
+                justify-content: center;
+                height: 62px;
+                padding-inline: 52px 14px;
+            }
+            .header-inner .logo {
+                position: absolute;
+                inset-inline-start: 12px;
+            }
+            .brand-logo-img { width: 36px; height: 36px; border-radius: 10px; }
+            .primary-nav {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 100%;
+                gap: 14px;
+                margin-inline-start: 0;
+            }
             .nav-item { height: 62px; }
             .nav-btn { font-size: 0.8rem; }
             .nav-chevron { display: none; }
         }
-        @media (max-width: 370px) {
+        @media (max-width: 390px) {
+            .header-inner { padding-inline: 48px 10px; }
             .primary-nav { gap: 9px; }
             .nav-btn { font-size: 0.75rem; }
         }
@@ -307,6 +325,26 @@
            QUALITY & CONTACT VIEW
            Open headline + route line + pack-back label + kitchen ticket
            ===================================================================== */
+        @media (max-width: 768px) {
+            #view-about > .container {
+                padding-inline: 28px;
+                max-width: 440px;
+                margin-inline: auto;
+            }
+            #view-about .mz-opener,
+            #view-about .mz-temp,
+            #view-about .mz-journey-head {
+                text-align: center;
+            }
+            #view-about .mz-opener-lead {
+                margin-inline: auto;
+                padding-inline: 6px;
+            }
+            #view-about .mz-stop p {
+                padding-inline-end: 12px;
+            }
+        }
+
         .mz-opener {
             display: grid;
             grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
@@ -356,7 +394,6 @@
         .mz-temp-sub { font-size: 0.84rem; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
         @media (max-width: 860px) {
             .mz-opener { grid-template-columns: 1fr; gap: 26px; padding-bottom: 26px; margin-bottom: 34px; }
-            .mz-temp { text-align: start; }
         }
 
         /* The route: one dashed line, three stops */
@@ -697,8 +734,7 @@
         .product-meta-top { font-size: 0.76rem; color: var(--accent-primary); font-weight: 700; margin-bottom: 6px; }
         .product-title { font-size: 1rem; font-weight: 800; margin-bottom: 6px; cursor: pointer; line-height: 1.4; }
         .product-title:hover { color: #E53322; }
-        .product-excerpt { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px; flex: 1; line-height: 1.6; }
-        .product-bottom { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding-top: 12px; border-top: 1px solid var(--border-color); }
+        .product-excerpt { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0; flex: 1; line-height: 1.6; }
 
         /* Standardized Cooking Methods Box */
         .cooking-methods-list { display: grid; gap: 8px; margin-top: 6px; }
@@ -1399,11 +1435,6 @@
                         <div class="product-meta-top"><span>${weight}</span></div>
                         <h3 class="product-title" onclick="openQuickView(${p.id})">${name}</h3>
                         <p class="product-excerpt">${desc}</p>
-                        <div class="product-bottom">
-                            <button class="btn btn-primary btn-sm btn-comb-peek" onclick="openQuickView(${p.id})">
-                                ${COMB_SVG_HTML}<i class="fa-regular fa-eye"></i> <span>${isAr ? 'المكونات وطريقة الطهي' : 'Ingredients & Cooking'}</span>
-                            </button>
-                        </div>
                     </div>
                 </article>`;
         }
