@@ -122,22 +122,24 @@
         .comb-word-wrap { position: relative; display: inline-block; }
         .comb-dots-svg {
             position: absolute;
-            top: -0.03em;
+            top: 0.03em;
             left: 0.03em;
             transform: rotate(-6deg);
             width: 0.5em;
             height: auto;
             pointer-events: none;
         }
-        .comb-e-svg {
-            position: absolute;
-            top: -0.15em;
-            right: -0.04em;
-            transform: scaleX(-1) rotate(-8deg);
-            width: 0.5em;
-            height: auto;
-            pointer-events: none;
-        }
+      .comb-e-svg {
+    position: absolute;
+    top: 3px; /* نزّلها أو ارفعها حسب ارتفاع سطر Lalezar */
+    inset-inline-start: auto;
+    inset-inline-end: -4px; /* يضع العرف ناحية نهاية الكلمة فوق حرف e */
+    width: 28px;
+    height: 19px;
+    transform: rotate(10deg); /* نفس زاوية ميل العرف في العربي */
+    pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(229, 51, 34, 0.25));
+}
         .btn-comb-peek { position: relative; overflow: visible; }
         .btn-comb-peek .peek-comb {
             position: absolute; top: -15px; right: 14px; width: 26px; height: auto;
