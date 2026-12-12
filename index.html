@@ -238,7 +238,7 @@
         .mega-all-link:hover { gap: 11px; }
 
         /* Search */
-        .header-search { position: relative; flex: 1; max-width: 250px; }
+        .header-search { position: relative; flex: 1; max-width: 260px; }
         .header-search input { width: 100%; padding: 8px 36px 8px 14px; border-radius: 99px; border: 1px solid var(--border-color); background: var(--bg-tertiary); color: var(--text-primary); font-family: inherit; font-size: 0.8rem; transition: all var(--transition-fast); }
         [dir="ltr"] .header-search input { padding: 8px 14px 8px 36px; }
         .header-search input:focus { outline: none; border-color: #E53322; background: var(--bg-secondary); box-shadow: 0 0 0 3px var(--accent-secondary-light); }
@@ -250,13 +250,9 @@
         .search-result-row:hover { background: var(--accent-light); }
         @media (max-width: 960px) { .header-search { display: none; } }
 
-        /* Compact Header Action Icons */
-        .header-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+        /* Buttons */
         .icon-btn { width: 35px; height: 35px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: var(--bg-tertiary); border: 1px solid var(--border-color); color: var(--text-primary); font-size: 0.88rem; position: relative; flex-shrink: 0; transition: all var(--transition-fast); }
         .icon-btn:hover { border-color: #E53322; color: #E53322; transform: translateY(-1px); }
-        .badge-count { position: absolute; top: -4px; right: -4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px; background: #E53322; color: #FDF6E3; font-size: 0.62rem; font-weight: 800; display: flex; align-items: center; justify-content: center; line-height: 1; }
-
-        /* Buttons */
         .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border-radius: var(--radius-md); font-weight: 700; font-size: 0.88rem; transition: all var(--transition-fast); cursor: pointer; }
         .btn-primary { background: #142744; color: #FDF6E3; box-shadow: 0 4px 14px var(--accent-glow); }
         .btn-primary:hover { background: #0D1B30; transform: translateY(-2px); }
@@ -270,16 +266,6 @@
         .btn-secondary:hover { border-color: var(--accent-primary); background: var(--accent-light); }
         .btn-sm { padding: 7px 14px; font-size: 0.8rem; border-radius: var(--radius-sm); }
         .btn-lg { padding: 14px 30px; font-size: 0.98rem; }
-
-        /* Location Pin */
-        .address-input-row { display: flex; gap: 8px; align-items: stretch; }
-        .address-input-row .form-control { flex: 1; min-width: 0; }
-        @media (max-width: 480px) { .address-input-row { flex-direction: column; } .btn-location { padding: 10px 14px; } }
-        .btn-location { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 15px; border-radius: var(--radius-sm); background: #142744; color: #FDF6E3; font-weight: 700; font-size: 0.82rem; white-space: nowrap; box-shadow: 0 4px 12px var(--accent-glow); transition: all var(--transition-fast); flex-shrink: 0; }
-        .btn-location:hover { background: #E53322; transform: translateY(-1px); }
-        .btn-location.pinned { background: #16A34A; color: #FFFFFF; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28); }
-        .location-status-card { margin-top: 8px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--accent-light); border: 1px solid var(--border-color); font-size: 0.8rem; display: flex; flex-direction: column; gap: 8px; }
-        .location-status-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
         /* Section Eyebrows */
         .section-pad { padding: 54px 0; }
@@ -316,14 +302,6 @@
         .hero-showcase-frame { position: relative; border-radius: var(--radius-lg); width: 100%; aspect-ratio: 1 / 0.95; max-width: 460px; margin: 0 auto; background: var(--bg-secondary); border: 1px solid var(--border-color); box-shadow: var(--card-shadow-hover); padding: 12px; display: flex; align-items: center; justify-content: center; }
         .hero-showcase-inner { width: 100%; height: 100%; border-radius: calc(var(--radius-lg) - 8px); background: #FDF6E3; border: 1px solid var(--border-color); overflow: hidden; }
         .hero-showcase-inner img { width: 100%; height: 100%; object-fit: cover; }
-
-        /* Flash Sale Banner */
-        .flash-banner { background: #142744; color: #FDF6E3; border-radius: var(--radius-lg); padding: 30px 34px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 22px; box-shadow: var(--card-shadow-hover); border: 1px solid rgba(253, 246, 227, 0.14); }
-        @media (max-width: 640px) { .flash-banner { padding: 24px 20px; text-align: center; justify-content: center; } }
-        .countdown-boxes { display: flex; gap: 10px; justify-content: center; }
-        .time-box { background: rgba(253, 246, 227, 0.08); border: 1px solid rgba(253, 246, 227, 0.18); border-radius: 12px; padding: 10px 15px; text-align: center; min-width: 66px; }
-        .time-val { font-size: 1.45rem; font-weight: 900; color: #FDF6E3; line-height: 1.1; }
-        .time-lbl { font-size: 0.7rem; color: #E8DEC8; font-weight: 600; margin-top: 2px; }
 
         /* =====================================================================
            QUALITY & CONTACT VIEW
@@ -715,14 +693,12 @@
         [dir="ltr"] .card-hover-actions { left: auto; right: 10px; }
         .mini-circle-btn { width: 32px; height: 32px; border-radius: 50%; background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; box-shadow: var(--card-shadow); transition: all var(--transition-fast); }
         .mini-circle-btn:hover { background: #142744; color: #FDF6E3; border-color: #142744; }
-        .mini-circle-btn.active { background: #E53322; color: #FDF6E3; border-color: #E53322; }
         .product-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
         .product-meta-top { font-size: 0.76rem; color: var(--accent-primary); font-weight: 700; margin-bottom: 6px; }
         .product-title { font-size: 1rem; font-weight: 800; margin-bottom: 6px; cursor: pointer; line-height: 1.4; }
         .product-title:hover { color: #E53322; }
         .product-excerpt { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px; flex: 1; line-height: 1.6; }
-        .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid var(--border-color); }
-        .price-box .now { font-size: 1.15rem; font-weight: 900; color: var(--accent-primary); }
+        .product-bottom { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding-top: 12px; border-top: 1px solid var(--border-color); }
 
         /* Standardized Cooking Methods Box */
         .cooking-methods-list { display: grid; gap: 8px; margin-top: 6px; }
@@ -731,25 +707,15 @@
 
         /* Grids */
         .quickview-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; align-items: center; }
-        .checkout-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         @media (max-width: 860px) { .quickview-grid { grid-template-columns: 1fr; } }
-        @media (max-width: 520px) { .checkout-two-col { grid-template-columns: 1fr; gap: 0; } }
 
-        /* Forms & Payment */
-        .form-group { margin-bottom: 14px; }
-        .form-label { display: block; font-weight: 700; font-size: 0.83rem; margin-bottom: 6px; }
+        /* Forms */
         .form-control { width: 100%; padding: 10px 13px; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary); font-family: inherit; font-size: 0.88rem; }
         .form-control:focus { outline: none; border-color: #E53322; }
-        .payment-details-box { background: var(--accent-light); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; margin-bottom: 16px; }
 
-        /* Drawers & Modals */
-        .drawer-overlay, .modal-backdrop { position: fixed; inset: 0; background: rgba(13, 27, 48, 0.68); backdrop-filter: blur(4px); z-index: 1200; opacity: 0; visibility: hidden; transition: all var(--transition-normal); }
-        .drawer-overlay.open, .modal-backdrop.open { opacity: 1; visibility: visible; }
-        .modal-backdrop { display: flex; align-items: center; justify-content: center; padding: 16px; }
-        .side-drawer { position: fixed; top: 0; left: -460px; width: 440px; max-width: 100vw; height: 100vh; background: var(--bg-secondary); z-index: 1201; display: flex; flex-direction: column; box-shadow: var(--card-shadow-hover); transition: left var(--transition-normal); }
-        [dir="ltr"] .side-drawer { left: auto; right: -460px; transition: right var(--transition-normal); }
-        .side-drawer.open { left: 0; }
-        [dir="ltr"] .side-drawer.open { right: 0; }
+        /* Modals */
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(13, 27, 48, 0.68); backdrop-filter: blur(4px); z-index: 1200; opacity: 0; visibility: hidden; transition: all var(--transition-normal); display: flex; align-items: center; justify-content: center; padding: 16px; }
+        .modal-backdrop.open { opacity: 1; visibility: visible; }
         .modal-box { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); max-width: 780px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px; position: relative; }
         .legal-section-item { background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; margin-bottom: 12px; }
         .legal-section-item h4 { color: var(--accent-primary); margin-bottom: 6px; font-size: 0.96rem; }
@@ -818,7 +784,7 @@
 
                 <div class="nav-item" id="megaMenuItem">
                     <button class="nav-btn" data-route="shop" onclick="navigateTo('shop')">
-                        <span data-i18n="navShop">المنيو</span>
+                        <span data-i18n="navShop">التتبيلات</span>
                         <i class="fa-solid fa-chevron-down nav-chevron"></i>
                     </button>
                     <div class="mega-menu">
@@ -826,7 +792,7 @@
                         <div class="mega-menu-footer">
                             <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;" data-i18n="megaNote">دجاج كامل متبل جاهز للطهي</span>
                             <button class="mega-all-link" onclick="filterAndGoShop('all', 'all')">
-                                <span data-i18n="viewFullMenu">عرض المنيو الكامل</span>
+                                <span data-i18n="viewFullMenu">عرض كل التتبيلات</span>
                                 <i class="fa-solid fa-arrow-left-long"></i>
                             </button>
                         </div>
@@ -845,18 +811,6 @@
                 <input type="search" id="globalSearchInput" placeholder="ابحث بالتتبيلة أو المكونات..." data-i18n-placeholder="searchHint">
                 <div class="search-results-dropdown" id="globalSearchDropdown"></div>
             </div>
-
-            <div class="header-actions">
-                <button class="icon-btn" onclick="openWishlistDrawer()" aria-label="المفضلة">
-                    <i class="fa-regular fa-heart" style="color: #E53322;"></i>
-                    <span class="badge-count" id="wishlistBadge">0</span>
-                </button>
-
-                <button class="icon-btn" onclick="openCartDrawer()" aria-label="السلة">
-                    <i class="fa-solid fa-cart-shopping"></i>
-                    <span class="badge-count" id="cartBadge">0</span>
-                </button>
-            </div>
         </div>
     </header>
 
@@ -874,7 +828,7 @@
                         <div class="hero-btns">
                             <button class="btn btn-accent btn-lg btn-comb-peek" onclick="navigateTo('shop')">
                                 <svg class="peek-comb" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>
-                                <span data-i18n="ctaShop">اختر تتبيلتك</span>
+                                <span data-i18n="ctaShop">استكشف التتبيلات</span>
                             </button>
                         </div>
                     </div>
@@ -918,22 +872,17 @@
             </section>
         </div>
 
-        <!-- View 2: Shop & Catalog (All 6 Marinades Here) -->
+        <!-- View 2: Catalog Showcase (All 6 Marinades Here) -->
         <div id="view-shop" class="spa-view">
             <section class="container section-pad" style="padding-top: 28px;">
                 <div class="section-head">
                     <div>
-                        <span class="eyebrow-label" data-i18n="shopTag">المنيو الكامل</span>
-                        <h2 class="section-title" data-i18n="shopTitle">تسوق تتبيلات دجاج ملذّة الكامل</h2>
+                        <span class="eyebrow-label" data-i18n="shopTag">قائمة التتبيلات</span>
+                        <h2 class="section-title" data-i18n="shopTitle">تتبيلات دجاج ملذّة الكامل</h2>
                     </div>
                     <div class="shop-toolbar-controls" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; width: auto;">
-                        <select id="shopSortSelect" class="form-control" style="width: auto; min-width: 175px;" onchange="applyCatalogFilters()">
-                            <option value="default" data-i18n="sortDef">الترتيب: المميز</option>
-                            <option value="price-asc" data-i18n="sortLow">السعر: الأقل للأعلى</option>
-                            <option value="price-desc" data-i18n="sortHigh">السعر: الأعلى للأقل</option>
-                        </select>
-                        <button class="icon-btn" id="gridViewBtn" onclick="setCatalogView('grid')"><i class="fa-solid fa-grip"></i></button>
-                        <button class="icon-btn" id="listViewBtn" onclick="setCatalogView('list')"><i class="fa-solid fa-list"></i></button>
+                        <button class="icon-btn" id="gridViewBtn" onclick="setCatalogView('grid')" aria-label="عرض شبكي"><i class="fa-solid fa-grip"></i></button>
+                        <button class="icon-btn" id="listViewBtn" onclick="setCatalogView('list')" aria-label="عرض قائمة"><i class="fa-solid fa-list"></i></button>
                     </div>
                 </div>
 
@@ -947,11 +896,6 @@
                         <div class="filter-block">
                             <div class="filter-title" data-i18n="filterCat">نوع التتبيلة</div>
                             <div id="sidebarCategoryRadios"></div>
-                        </div>
-
-                        <div class="filter-block">
-                            <div class="filter-title"><span data-i18n="filterMaxPrice">الحد الأقصى للسعر</span> <strong id="priceRangeVal" style="color: var(--accent-primary);">300</strong></div>
-                            <input type="range" id="priceRangeInput" min="150" max="300" step="5" value="300" style="width: 100%; accent-color: #E53322;" oninput="updatePriceRangeLabel(); applyCatalogFilters();">
                         </div>
 
                         <div class="filter-block">
@@ -1041,7 +985,7 @@
                     <div class="mz-counter-side">
                         <p class="mz-counter-kicker" data-i18n="deskKicker">مكتب خدمة عملاء ملذّة</p>
                         <h3 class="mz-counter-title" data-i18n="branchesTitle">تواصل معنا مباشرة</h3>
-                        <p data-i18n="deskIntro">سواء كنت تستفسر عن مكونات التتبيلات، مواعيد التوصيل المبرد لمنطقتك، أو طلبات العزومات والكميات، فريقنا معك خطوة بخطوة.</p>
+                        <p data-i18n="deskIntro">سواء كنت تستفسر عن مكونات التتبيلات، طرق التحضير والتسوية، أو نقاط التوفر في منطقتك، فريقنا معك خطوة بخطوة.</p>
                     </div>
 
                     <div class="mz-ticket-wrap">
@@ -1054,8 +998,8 @@
                         <p class="mz-chips-lbl" data-i18n="topicsLbl">ابدأ بسرعة:</p>
                         <div class="mz-chips">
                             <button type="button" class="mz-chip" onclick="pickContactTopic('topic1Msg')" data-i18n="topic1">مكونات التتبيلات</button>
-                            <button type="button" class="mz-chip" onclick="pickContactTopic('topic2Msg')" data-i18n="topic2">التوصيل لمنطقتي</button>
-                            <button type="button" class="mz-chip" onclick="pickContactTopic('topic3Msg')" data-i18n="topic3">طلب عزومة</button>
+                            <button type="button" class="mz-chip" onclick="pickContactTopic('topic2Msg')" data-i18n="topic2">أماكن التوفر</button>
+                            <button type="button" class="mz-chip" onclick="pickContactTopic('topic3Msg')" data-i18n="topic3">طريقة التسوية</button>
                         </div>
 
                         <p class="mz-sentence">
@@ -1070,13 +1014,13 @@
                         <button type="submit" class="btn btn-whatsapp btn-lg btn-comb-peek" style="width: 100%;">
                             <svg class="peek-comb" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>
                             <i class="fa-brands fa-whatsapp" style="font-size: 1.25rem;"></i>
-                            <span data-i18n="sendBtn">إرسال الرسالة عبر واتساب</span>
+                            <span data-i18n="sendBtn">إرسال الاستفسار عبر واتساب</span>
                         </button>
 
                         <ul class="mz-ticket-foot">
-                            <li><strong data-i18n="br2Title">مواعيد استقبال الطلبات</strong>: <span data-i18n="br2Desc">يومياً من الساعة 10 صباحاً حتى 11 مساءً طوال أيام الأسبوع.</span></li>
-                            <li><strong data-i18n="br1Title">التوصيل المبرد السريع</strong>: <span data-i18n="br1Desc">توصيل مبرد لباب البيت مع الحفاظ على درجة التجميد الكاملة (-18°C).</span></li>
-                            <li><strong data-i18n="br3Title">رد فوري عبر واتساب</strong>: <span data-i18n="br3Desc">تأكيد الطلبات ومتابعة خط سير المندوب مباشرة على واتساب.</span></li>
+                            <li><strong data-i18n="br2Title">مواعيد خدمة العملاء</strong>: <span data-i18n="br2Desc">يومياً من الساعة 10 صباحاً حتى 11 مساءً طوال أيام الأسبوع.</span></li>
+                            <li><strong data-i18n="br1Title">سلسلة التبريد والحفظ</strong>: <span data-i18n="br1Desc">حفظ ونقل مبرد بالكامل عند درجة التجميد المثالية (-18°C).</span></li>
+                            <li><strong data-i18n="br3Title">رد فوري عبر واتساب</strong>: <span data-i18n="br3Desc">للإجابة عن كل استفساراتكم حول المكونات وطرق التحضير.</span></li>
                         </ul>
                     </form>
                     </div>
@@ -1107,22 +1051,20 @@
                     <h4 style="margin-bottom: 12px; color: var(--accent-primary); font-size: 0.95rem;" data-i18n="footerPages">صفحات الموقع</h4>
                     <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; color: var(--text-secondary);">
                         <button style="text-align: start;" onclick="navigateTo('home')" data-i18n="navHome">الرئيسية</button>
-                        <button style="text-align: start;" onclick="navigateTo('shop')" data-i18n="navShop">المنيو</button>
+                        <button style="text-align: start;" onclick="navigateTo('shop')" data-i18n="navShop">التتبيلات</button>
                         <button style="text-align: start;" onclick="navigateTo('about')" data-i18n="navAbout">الجودة وتواصل</button>
                     </div>
                 </div>
                 <div>
-                    <h4 style="margin-bottom: 12px; color: var(--accent-primary); font-size: 0.95rem;" data-i18n="footerHelp">خدمات العملاء</h4>
+                    <h4 style="margin-bottom: 12px; color: var(--accent-primary); font-size: 0.95rem;" data-i18n="footerHelp">معلومات تهمك</h4>
                     <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; color: var(--text-secondary);">
-                        <button style="text-align: start;" onclick="openWishlistDrawer()" data-i18n="myWishlist">المفضلة</button>
-                        <button style="text-align: start;" onclick="openCartDrawer()" data-i18n="cartTitle">سلة التسوق</button>
                         <button style="text-align: start;" onclick="openLegalModal('privacy')" data-i18n="privacyPolicy">سياسة الخصوصية</button>
                         <button style="text-align: start;" onclick="openLegalModal('terms')" data-i18n="termsConditions">الشروط والأحكام</button>
                     </div>
                 </div>
                 <div>
-                    <h4 style="margin-bottom: 12px; color: var(--accent-primary); font-size: 0.95rem;" data-i18n="footerPromo">كود خصم ترحيبي</h4>
-                    <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px;" data-i18n="footerPromoDesc">استخدم <strong style="color: #E53322;">MALAZZA10</strong> في السلة لخصم 10% فوري.</p>
+                    <h4 style="margin-bottom: 12px; color: var(--accent-primary); font-size: 0.95rem;" data-i18n="footerContactTitle">تواصل معنا</h4>
+                    <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px;" data-i18n="footerContactDesc">نسعد بالرد على جميع استفساراتكم حول التتبيلات والقيم الغذائية.</p>
                     <a href="https://wa.me/201000000000" id="footerWhatsappTextLink" target="_blank" rel="noopener" style="font-weight: 700; font-size: 0.86rem; color: var(--accent-primary); display: inline-flex; align-items: center; gap: 6px;">
                         <i class="fa-brands fa-whatsapp" style="color: #16A34A; font-size: 1.1rem;"></i>
                         <span data-i18n="hotlineText">تواصل واتساب مباشر</span>
@@ -1142,51 +1084,11 @@
                         <span data-i18n="termsConditions">الشروط والأحكام</span>
                     </button>
                     <span>•</span>
-                    <span data-i18n="footerBadges">بدون مواد حافظة • حلال 100% • توصيل مبرد</span>
+                    <span data-i18n="footerBadges">بدون مواد حافظة • حلال 100% • تجميد سريع</span>
                 </div>
             </div>
         </div>
     </footer>
-
-    <!-- Cart Sidebar Drawer -->
-    <div class="drawer-overlay" id="cartOverlay" onclick="closeCartDrawer()"></div>
-    <aside class="side-drawer" id="cartDrawer" aria-label="سلة التسوق">
-        <div style="padding: 18px 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="font-size: 1.1rem;"><i class="fa-solid fa-cart-shopping" style="color: var(--accent-primary);"></i> <span data-i18n="cartTitle">سلة التسوق</span></h3>
-            <button class="icon-btn" onclick="closeCartDrawer()"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-
-        <div style="padding: 12px 20px; background: var(--accent-light); border-bottom: 1px solid var(--border-color);">
-            <div style="font-size: 0.8rem; font-weight: 700; margin-bottom: 6px;" id="freeShipText"></div>
-            <div style="height: 7px; background: var(--border-color); border-radius: 99px; overflow: hidden;">
-                <div id="freeShipBar" style="height: 100%; width: 0%; background: #E53322; transition: width 0.3s ease;"></div>
-            </div>
-        </div>
-
-        <div id="cartItemsList" style="flex: 1; overflow-y: auto; padding: 16px;"></div>
-
-        <div style="padding: 16px 20px; border-top: 1px solid var(--border-color); background: var(--bg-tertiary);">
-            <div style="display: flex; gap: 8px; margin-bottom: 12px;">
-                <input type="text" id="couponInput" class="form-control" data-i18n-placeholder="couponHint" placeholder="كود الخصم" style="padding: 8px 12px; font-size: 0.82rem;">
-                <button class="btn btn-secondary btn-sm" onclick="applyCouponCode()" data-i18n="applyCoupon">تطبيق</button>
-            </div>
-            <div id="cartTotalsBox" style="font-size: 0.86rem; margin-bottom: 12px;"></div>
-            <button class="btn btn-accent btn-comb-peek" id="openCheckoutBtn" style="width: 100%;" onclick="openCheckoutModal()" disabled>
-                <svg class="peek-comb" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>
-                <span data-i18n="proceedCheckout">إتمام الطلب والدفع</span>
-            </button>
-        </div>
-    </aside>
-
-    <!-- Wishlist Drawer -->
-    <div class="drawer-overlay" id="wishOverlay" onclick="closeWishlistDrawer()"></div>
-    <aside class="side-drawer" id="wishDrawer" aria-label="المفضلة">
-        <div style="padding: 18px 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="font-size: 1.1rem;"><i class="fa-solid fa-heart" style="color: #E53322;"></i> <span data-i18n="myWishlist">قائمة المفضلة</span></h3>
-            <button class="icon-btn" onclick="closeWishlistDrawer()"><i class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div id="wishlistItemsList" style="flex: 1; overflow-y: auto; padding: 16px;"></div>
-    </aside>
 
     <!-- Product Quick-View Modal -->
     <div class="modal-backdrop" id="quickViewModal" onclick="if(event.target===this) closeQuickView()">
@@ -1198,65 +1100,11 @@
         <div class="modal-box" id="legalModalContent"></div>
     </div>
 
-    <!-- Checkout Modal -->
-    <div class="modal-backdrop" id="checkoutModal" onclick="if(event.target===this) closeCheckoutModal()">
-        <div class="modal-box" style="max-width: 560px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color);">
-                <h3 style="font-size: 1.1rem;" data-i18n="checkoutTitle">إتمام الطلب والتوصيل المبرد</h3>
-                <button class="icon-btn" onclick="closeCheckoutModal()"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <form id="finalCheckoutForm">
-                <div class="form-group">
-                    <label class="form-label" data-i18n="fullName">الاسم الكامل *</label>
-                    <input type="text" id="chkName" class="form-control" required>
-                </div>
-                <div class="checkout-two-col">
-                    <div class="form-group">
-                        <label class="form-label" data-i18n="phoneLbl">رقم الهاتف *</label>
-                        <input type="tel" id="chkPhone" class="form-control" required>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" data-i18n="cityLbl">المدينة *</label>
-                        <input type="text" id="chkCity" class="form-control" required>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="form-label" data-i18n="addressLbl">العنوان التفصيلي *</label>
-                    <div class="address-input-row">
-                        <input type="text" id="chkAddress" class="form-control" required data-i18n-placeholder="addressPlaceholder" placeholder="اسم الشارع، رقم العمارة، الدور، علامة مميزة">
-                        <button type="button" class="btn-location" id="pinLocationBtn" onclick="detectUserLocation()">
-                            <i class="fa-solid fa-location-crosshairs"></i>
-                            <span id="pinLocationBtnText" data-i18n="pinLocationBtn">حدد موقعك</span>
-                        </button>
-                    </div>
-                    <div id="locationStatusContainer"></div>
-                </div>
-                <div class="form-group">
-                    <label class="form-label" data-i18n="payMethodLbl">طريقة الدفع</label>
-                    <select id="chkPayMethod" class="form-control" onchange="renderPaymentMethodFields()">
-                        <option value="cod" data-i18n="payCod">الدفع عند الاستلام (نقدي)</option>
-                        <option value="card" data-i18n="payCard">بطاقة ائتمانية (Visa / Mastercard)</option>
-                        <option value="instapay" data-i18n="payInsta">تحويل InstaPay فوري</option>
-                    </select>
-                </div>
-
-                <div id="dynamicPaymentContainer"></div>
-
-                <div id="checkoutFinalSummary" style="background: var(--bg-tertiary); padding: 14px; border-radius: 12px; margin-bottom: 16px;"></div>
-                <button type="submit" class="btn btn-whatsapp" style="width: 100%;">
-                    <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i>
-                    <span data-i18n="confirmOrderBtn">تأكيد الطلب وإرساله واتساب</span>
-                </button>
-            </form>
-        </div>
-    </div>
-
     <div class="toast-stack" id="toastStack"></div>
 
     <script>
-        /* ضع رقم الواتساب الخاص بالمتجر هنا بصيغة دولية بدون + */
+        /* ضع رقم الواتساب الخاص بالعلامة التجارية هنا بصيغة دولية بدون + */
         const STORE_WHATSAPP = "201000000000";
-        const INSTAPAY_ADDRESS = "malazza@instapay";
 
         const COMB_SVG_HTML = `<svg class="peek-comb" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>`;
         const COMB_DOTS_SVG_HTML = `<svg class="comb-dots-svg" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>`;
@@ -1293,7 +1141,7 @@
                 nameAr: 'دجاجة كاملة بتتبيلة البري بري', nameEn: 'Peri Peri Marinated Whole Chicken',
                 descAr: 'دجاجة كاملة بتقطيعة الفراشة متبلة بخلطة البري بري الغنية بالثوم والزنجبيل الطازج والأعشاب الطبيعية.',
                 descEn: 'Whole butterfly-cut chicken marinated in Peri Peri style with fresh garlic, ginger, and natural herbs.',
-                price: 225, badgeAr: 'الأكثر طلباً', badgeEn: 'Best Seller'
+                badgeAr: 'تتبيلة مميزة', badgeEn: 'Signature'
             },
             {
                 id: 2, category: 'asian', spice: 'balanced', airfryer: true, bestseller: true,
@@ -1306,7 +1154,7 @@
                 nameAr: 'دجاجة كاملة بالتتبيلة الآسيوية', nameEn: 'Asian Style Marinated Whole Chicken',
                 descAr: 'دجاجة كاملة متبلة على الطريقة الآسيوية الأصيلة بالصويا صوص وزيت السمسم والزنجبيل والثوم الطازج.',
                 descEn: 'Whole chicken marinated in authentic Asian style with soy sauce, sesame oil, fresh ginger, and garlic.',
-                price: 225, badgeAr: 'نكهة آسيوية', badgeEn: 'Asian Style'
+                badgeAr: 'نكهة آسيوية', badgeEn: 'Asian Style'
             },
             {
                 id: 3, category: 'oriental', spice: 'balanced', airfryer: true, bestseller: true,
@@ -1319,7 +1167,7 @@
                 nameAr: 'دجاجة كاملة بتتبيلة التندوري', nameEn: 'Tandoori Style Marinated Whole Chicken',
                 descAr: 'دجاجة كاملة بتتبيلة التندوري المميزة بالزبادي الطازج والليمون والزنجبيل والتوابل الطبيعية لشوي مثالي.',
                 descEn: 'Whole chicken in rich Tandoori yogurt marinade with fresh lemon, ginger, garlic, and natural spices.',
-                price: 230, badgeAr: 'تتبيلة التندوري', badgeEn: 'Tandoori'
+                badgeAr: 'تتبيلة التندوري', badgeEn: 'Tandoori'
             },
             {
                 id: 4, category: 'asian', spice: 'spicy', airfryer: true, bestseller: false,
@@ -1332,7 +1180,7 @@
                 nameAr: 'دجاجة كاملة بتتبيلة الكوكو تشيللي', nameEn: 'Coco Chilli Marinated Whole Chicken',
                 descAr: 'مزيج استوائي فريد يجمع بين نعومة حليب جوز الهند ونكهة السويت تشيللي مع الزنجبيل الطازج.',
                 descEn: 'Unique tropical blend combining creamy coconut milk and sweet chili sauce with fresh ginger.',
-                price: 235, badgeAr: 'كوكو تشيللي', badgeEn: 'Coco Chilli'
+                badgeAr: 'كوكو تشيللي', badgeEn: 'Coco Chilli'
             },
             {
                 id: 5, category: 'oriental', spice: 'balanced', airfryer: true, bestseller: true,
@@ -1345,7 +1193,7 @@
                 nameAr: 'دجاجة كاملة بالتتبيلة العربية', nameEn: 'Arabic Style Marinated Whole Chicken',
                 descAr: 'تتبيلة شرقية أصيلة بدبس الرمان والليمون والثوم الطازج تمنح الدجاج طراوة ومذاقاً عربياً غنياً.',
                 descEn: 'Authentic Oriental marinade with pomegranate molasses, lemon, and fresh garlic for rich tenderness.',
-                price: 220, badgeAr: 'تتبيلة عربية', badgeEn: 'Arabic Style'
+                badgeAr: 'تتبيلة عربية', badgeEn: 'Arabic Style'
             },
             {
                 id: 6, category: 'spicy', spice: 'spicy', airfryer: true, bestseller: true,
@@ -1358,27 +1206,23 @@
                 nameAr: 'دجاجة كاملة بتتبيلة العسل الحار', nameEn: 'Hot Honey Marinated Whole Chicken',
                 descAr: 'توازن شهي بين حلاوة العسل الطبيعي وحرارة هريسة الشطة والتوابل لتحمير ذهبي رائع في الفرن.',
                 descEn: 'Delicious balance of natural honey sweetness and hot chili harissa spice for a caramelized glaze.',
-                price: 235, badgeAr: 'عسل حار', badgeEn: 'Hot Honey'
+                badgeAr: 'عسل حار', badgeEn: 'Hot Honey'
             }
         ];
 
         const i18n = {
             ar: {
-                brand: 'ملذّة', navHome: 'الرئيسية', navShop: 'المنيو',
+                brand: 'ملذّة', navHome: 'الرئيسية', navShop: 'التتبيلات',
                 navAbout: 'الجودة وتواصل',
-                megaNote: 'دجاج كامل متبل جاهز للطهي', viewFullMenu: 'عرض المنيو الكامل',
-                searchHint: 'ابحث بالتتبيلة أو المكونات...', myWishlist: 'قائمة المفضلة',
+                megaNote: 'دجاج كامل متبل جاهز للطهي', viewFullMenu: 'عرض كل التتبيلات',
+                searchHint: 'ابحث بالتتبيلة أو المكونات...',
                 heroTag: 'تجميد سريع يحفظ الطزاجة 100%',
                 heroHeading: `تتبيلات المطاعم <span class="comb-word-wrap">الشهيه${COMB_DOTS_SVG_HTML}</span> <span class="highlight-red">جاهزة للطهي في مطبخك</span>`,
                 heroSub: 'دجاج ملذّة الكامل المتبل مُجهز بـ 6 خلطات طبيعية متنوعة من البري بري والتندوري وحتى العسل الحار والتتبيلة العربية، للشوي أو الفرن بدون أي مواد حافظة.',
-                ctaShop: 'اختر تتبيلتك',
-                flashTag: 'عروض نهاية الأسبوع', flashTitle: 'توصيل مبرد مجاني على الطلبات فوق 500 ج.م',
-                flashSub: 'اطلب الآن واستخدم كود MALAZZA10 لخصم 10% أو FREE50 للشحن المجاني',
-                hours: 'ساعة', mins: 'دقيقة', secs: 'ثانية', grabDeal: 'اطلب الآن',
-                shopTag: 'المنيو الكامل', shopTitle: 'تسوق تتبيلات دجاج ملذّة الكامل',
-                sortDef: 'الترتيب: المميز', sortLow: 'السعر: الأقل للأعلى', sortHigh: 'السعر: الأعلى للأقل',
+                ctaShop: 'استكشف التتبيلات',
+                shopTag: 'قائمة التتبيلات', shopTitle: 'تتبيلات دجاج ملذّة الكامل',
                 filtersTitle: 'تصفية التتبيلات', resetFilters: 'إعادة ضبط', filterCat: 'نوع التتبيلة',
-                filterMaxPrice: 'الحد الأقصى للسعر', filterSpice: 'درجة الحرارة والنكهة',
+                filterSpice: 'درجة الحرارة والنكهة',
                 spiceReg: 'نكهة متوازنة وعطرية', spiceHot: 'نكهة حارة / سويت تشيللي',
                 filterPrep: 'طريقة التسوية', prepAir: 'فرن / طاسة / قلاية هوائية',
                 qualTag: 'ميثاق ملذّة للجودة والطزاجة',
@@ -1398,47 +1242,37 @@
                 readyTastePrompt: 'جاهز تجرب تتبيلاتنا في مطبخك؟', browse6Btn: 'تصفح الـ 6 تتبيلات',
                 deskKicker: 'مكتب خدمة عملاء ملذّة',
                 branchesTitle: 'تواصل معنا مباشرة',
-                deskIntro: 'سواء كنت تستفسر عن مكونات التتبيلات، مواعيد التوصيل المبرد لمنطقتك، أو طلبات العزومات والكميات، فريقنا معك خطوة بخطوة.',
-                br1Title: 'التوصيل المبرد السريع', br1Desc: 'توصيل مبرد لباب البيت مع الحفاظ على درجة التجميد الكاملة (-18°C).',
-                br2Title: 'مواعيد استقبال الطلبات', br2Desc: 'يومياً من الساعة 10 صباحاً حتى 11 مساءً طوال أيام الأسبوع.',
-                br3Title: 'رد فوري عبر واتساب', br3Desc: 'تأكيد الطلبات ومتابعة خط سير المندوب مباشرة على واتساب.',
-                topicsLbl: 'ابدأ بسرعة:', topic1: 'مكونات التتبيلات', topic2: 'التوصيل لمنطقتي', topic3: 'طلب عزومة',
-                topic1Msg: 'مكونات تتبيلة ', topic2Msg: 'التوصيل المبرد لمنطقة ', topic3Msg: 'طلب عزومة لعدد ',
+                deskIntro: 'سواء كنت تستفسر عن مكونات التتبيلات، طرق التحضير والتسوية، أو نقاط التوفر في منطقتك، فريقنا معك خطوة بخطوة.',
+                br1Title: 'سلسلة التبريد والحفظ', br1Desc: 'حفظ ونقل مبرد بالكامل عند درجة التجميد المثالية (-18°C).',
+                br2Title: 'مواعيد خدمة العملاء', br2Desc: 'يومياً من الساعة 10 صباحاً حتى 11 مساءً طوال أيام الأسبوع.',
+                br3Title: 'رد فوري عبر واتساب', br3Desc: 'للإجابة عن كل استفساراتكم حول المكونات وطرق التحضير.',
+                topicsLbl: 'ابدأ بسرعة:', topic1: 'مكونات التتبيلات', topic2: 'أماكن التوفر', topic3: 'طريقة التسوية',
+                topic1Msg: 'مكونات تتبيلة ', topic2Msg: 'أماكن توفر منتجات ملذّة في ', topic3Msg: 'أفضل طريقة لتسوية تتبيلة ',
                 sayIam: 'أنا', sayReach: '، تقدروا توصلولي على', sayAsk: '، وعايز أسأل عن',
                 phName: 'اسمك', phReach: 'موبايلك أو إيميلك', phMsg: 'اكتب سؤالك هنا…',
                 homeRouteTitle: 'رحلة كل دجاجة <em>قبل ما توصلك</em>', homeRouteLink: 'كل تفاصيل الجودة',
-                directMsgTag: 'رسالة مباشرة',
-                contactFormTitle: 'أرسل استفسارك على واتساب', fullName: 'الاسم بالكامل *',
-                emailAddr: 'رقم الهاتف أو البريد الإلكتروني *', msgBody: 'الرسالة أو الاستفسار *', sendBtn: 'إرسال الرسالة عبر واتساب',
+                contactFormTitle: 'أرسل استفسارك على واتساب',
+                sendBtn: 'إرسال الاستفسار عبر واتساب',
                 footerBio: 'كل ما لذ وطاب — دجاج كامل متبل جاهز للطهي بـ 6 تتبيلات طبيعية 100% بدون مواد حافظة أو ألوان صناعية.',
-                footerPages: 'صفحات الموقع', footerHelp: 'خدمات العملاء', footerPromo: 'كود خصم ترحيبي',
-                footerPromoDesc: 'استخدم <strong style="color: #E53322;">MALAZZA10</strong> في السلة لخصم 10% فوري.',
+                footerPages: 'صفحات الموقع', footerHelp: 'معلومات تهمك',
+                footerContactTitle: 'تواصل معنا',
+                footerContactDesc: 'نسعد بالرد على جميع استفساراتكم حول التتبيلات والقيم الغذائية.',
                 hotlineText: 'تواصل واتساب مباشر', copyrightText: '© 2026 ملذّة (Malazza). جميع الحقوق محفوظة.',
-                footerBadges: 'بدون مواد حافظة • حلال 100% • توصيل مبرد',
-                privacyPolicy: 'سياسة الخصوصية', termsConditions: 'الشروط والأحكام',
-                cartTitle: 'سلة التسوق', proceedCheckout: 'إتمام الطلب والدفع', applyCoupon: 'تطبيق', couponHint: 'كود الخصم',
-                checkoutTitle: 'إتمام الطلب والتوصيل المبرد', confirmOrderBtn: 'تأكيد الطلب وإرساله واتساب',
-                phoneLbl: 'رقم الهاتف *', cityLbl: 'المدينة *', addressLbl: 'العنوان التفصيلي *',
-                addressPlaceholder: 'اسم الشارع، رقم العمارة، الدور، علامة مميزة', pinLocationBtn: 'حدد موقعك',
-                payMethodLbl: 'طريقة الدفع', payCod: 'الدفع عند الاستلام (نقدي)',
-                payCard: 'بطاقة ائتمانية (Visa / Mastercard)', payInsta: 'تحويل InstaPay فوري'
+                footerBadges: 'بدون مواد حافظة • حلال 100% • تجميد سريع',
+                privacyPolicy: 'سياسة الخصوصية', termsConditions: 'الشروط والأحكام'
             },
             en: {
-                brand: 'Malazza', navHome: 'Home', navShop: 'Menu',
+                brand: 'Malazza', navHome: 'Home', navShop: 'Marinades',
                 navAbout: 'Quality & Contact',
-                megaNote: 'Whole marinated chicken ready to cook', viewFullMenu: 'View Full Menu',
-                searchHint: 'Search by marinade or ingredient...', myWishlist: 'My Wishlist',
+                megaNote: 'Whole marinated chicken ready to cook', viewFullMenu: 'View All Marinades',
+                searchHint: 'Search by marinade or ingredient...',
                 heroTag: 'Flash-Freezing Tech - 100% Fresh',
                 heroHeading: `<span class="comb-word-wrap">Signature${COMB_E_SVG_HTML}</span> Marinades <span class="highlight-red">Ready to Cook in Your Kitchen</span>`,
                 heroSub: 'Malazza marinated whole butterfly chicken crafted in 6 natural recipes — from Peri Peri and Tandoori to Hot Honey and Arabic style — preservative-free and ready for oven or grill.',
-                ctaShop: 'Choose Your Marinade',
-                flashTag: 'Weekend Flash Deals', flashTitle: 'Free Cold Delivery on Orders Over 500 EGP',
-                flashSub: 'Order now and use promo code MALAZZA10 for 10% OFF or FREE50 for free shipping',
-                hours: 'Hours', mins: 'Mins', secs: 'Secs', grabDeal: 'Order Now',
-                shopTag: 'Full Menu', shopTitle: 'Shop Malazza Marinated Whole Chicken',
-                sortDef: 'Sort: Featured', sortLow: 'Price: Low to High', sortHigh: 'Price: High to Low',
+                ctaShop: 'Explore Marinades',
+                shopTag: 'Marinades Catalog', shopTitle: 'Malazza Marinated Whole Chicken',
                 filtersTitle: 'Filter Marinades', resetFilters: 'Reset', filterCat: 'Marinade Style',
-                filterMaxPrice: 'Max Price', filterSpice: 'Flavor Profile',
+                filterSpice: 'Flavor Profile',
                 spiceReg: 'Balanced & Aromatic', spiceHot: 'Spicy / Sweet Chili',
                 filterPrep: 'Cooking Method', prepAir: 'Oven / Pan / Air Fryer',
                 qualTag: 'Malazza Quality & Freshness Charter',
@@ -1449,7 +1283,7 @@
                 ledgerHeading: 'Preparation & Packaging Standards',
                 cert1Title: '100% Natural Marinades, Zero Preservatives', cert1Desc: 'Crafted with fresh garlic, ginger, pomegranate molasses, pure honey, and whole spices — no artificial colors or preservatives.',
                 cert2Title: '100% Halal & Vegetarian-Fed Poultry', cert2Desc: 'Carefully selected farm-raised poultry slaughtered according to Islamic Sharia on pure vegetarian feed.',
-                cert3Title: 'Flash-Freezing Locks in Juiciness', cert3Desc: 'Stored at -18°C and delivered in refrigerated transport so every bird cooks tender and juicy.',
+                cert3Title: 'Flash-Freezing Locks in Juiciness', cert3Desc: 'Stored at -18°C and transported in refrigerated containers so every bird cooks tender and juicy.',
                 originTitle: 'Origin & Manufacturing Sheet', originSub: 'Certified pack specifications', verifiedTag: 'Verified',
                 fact1Lbl: 'Manufacturer', fact1Val: 'Wadi El Nile Meat & Processed Poultry Factory',
                 fact2Lbl: 'Standards', fact2Val: 'Compliant with Egyptian Standard Specs',
@@ -1458,48 +1292,35 @@
                 readyTastePrompt: 'Ready to bring restaurant marinades home?', browse6Btn: 'Browse All 6 Marinades',
                 deskKicker: 'Malazza Customer Concierge',
                 branchesTitle: 'Reach Out Directly',
-                deskIntro: 'Whether you are asking about marinade ingredients, cold-chain delivery schedules in your area, or bulk orders, our team is ready to help.',
-                br1Title: 'Fast Cold-Chain Delivery', br1Desc: 'Doorstep cold delivery maintaining optimal -18°C freezing temperature.',
-                br2Title: 'Order Reception Hours', br2Desc: 'Daily from 10:00 AM to 11:00 PM, 7 days a week.',
-                br3Title: 'Instant WhatsApp Support', br3Desc: 'Order confirmation and live courier coordination directly on WhatsApp.',
-                topicsLbl: 'Quick start:', topic1: 'Marinade ingredients', topic2: 'Delivery to my area', topic3: 'A big gathering order',
-                topic1Msg: 'the ingredients of the ', topic2Msg: 'cold delivery to ', topic3Msg: 'an order for a gathering of ',
+                deskIntro: 'Whether you are asking about marinade ingredients, cooking instructions, or availability in your area, our team is ready to help.',
+                br1Title: 'Cold-Chain Preservation', br1Desc: 'Stored and transported under full refrigeration at optimal -18°C freezing temperature.',
+                br2Title: 'Customer Service Hours', br2Desc: 'Daily from 10:00 AM to 11:00 PM, 7 days a week.',
+                br3Title: 'Instant WhatsApp Support', br3Desc: 'Direct answers to all your questions about ingredients and preparation methods.',
+                topicsLbl: 'Quick start:', topic1: 'Marinade ingredients', topic2: 'Where to find Malazza', topic3: 'Cooking instructions',
+                topic1Msg: 'the ingredients of the ', topic2Msg: 'availability of Malazza products in ', topic3Msg: 'the best cooking method for ',
                 sayIam: "I'm", sayReach: ', you can reach me on', sayAsk: ", and I'd like to ask about",
                 phName: 'your name', phReach: 'your phone or email', phMsg: 'Write your question here…',
                 homeRouteTitle: 'Every bird\'s journey <em>before it reaches you</em>', homeRouteLink: 'All the quality details',
-                directMsgTag: 'Direct Message',
-                contactFormTitle: 'Send Your Inquiry via WhatsApp', fullName: 'Full Name *',
-                emailAddr: 'Phone or Email Address *', msgBody: 'Message or Inquiry *', sendBtn: 'Send Message via WhatsApp',
+                contactFormTitle: 'Send Your Inquiry via WhatsApp',
+                sendBtn: 'Send Inquiry via WhatsApp',
                 footerBio: 'All that is delicious — Marinated whole butterfly chicken ready to cook in 6 natural recipes, 100% free from preservatives and artificial colors.',
-                footerPages: 'Site Pages', footerHelp: 'Customer Service', footerPromo: 'Welcome Promo Code',
-                footerPromoDesc: 'Use <strong style="color: #E53322;">MALAZZA10</strong> at checkout for 10% instant OFF.',
+                footerPages: 'Site Pages', footerHelp: 'Helpful Info',
+                footerContactTitle: 'Contact Us',
+                footerContactDesc: 'We are happy to answer all your questions about our marinades and nutrition facts.',
                 hotlineText: 'Direct WhatsApp Support', copyrightText: '© 2026 Malazza. All rights reserved.',
-                footerBadges: 'Preservative-Free • 100% Halal • Cold Delivery',
-                privacyPolicy: 'Privacy Policy', termsConditions: 'Terms & Conditions',
-                cartTitle: 'Shopping Cart', proceedCheckout: 'Proceed to Checkout', applyCoupon: 'Apply', couponHint: 'Promo code',
-                checkoutTitle: 'Cold-Chain Checkout', confirmOrderBtn: 'Confirm & Send via WhatsApp',
-                phoneLbl: 'Phone Number *', cityLbl: 'City *', addressLbl: 'Detailed Address *',
-                addressPlaceholder: 'Street name, building no., floor, landmark', pinLocationBtn: 'Pin Location',
-                payMethodLbl: 'Payment Method', payCod: 'Cash on Delivery',
-                payCard: 'Credit Card (Visa / Mastercard)', payInsta: 'Instant InstaPay Transfer'
+                footerBadges: 'Preservative-Free • 100% Halal • Flash-Frozen',
+                privacyPolicy: 'Privacy Policy', termsConditions: 'Terms & Conditions'
             }
         };
-
-        let savedCustomerInfo = JSON.parse(localStorage.getItem('malazza_customer_info_v1')) || { name: '', phone: '', city: '', address: '', mapLink: '' };
 
         let state = {
             lang: localStorage.getItem('malzza_lang') || 'ar',
             theme: localStorage.getItem('malzza_theme_v3') || 'light',
             route: 'home',
-            cart: JSON.parse(localStorage.getItem('malazza_cart_v3')) || [],
-            wishlist: JSON.parse(localStorage.getItem('malazza_wishlist_v3')) || [],
-            coupon: null, selectedCategory: 'all', specialFilter: 'all', viewMode: 'grid',
-            customerMapLink: savedCustomerInfo.mapLink || ''
+            selectedCategory: 'all',
+            specialFilter: 'all',
+            viewMode: 'grid'
         };
-
-        function formatMoney(num) {
-            return num.toLocaleString(state.lang === 'ar' ? 'ar-EG' : 'en-US') + (state.lang === 'ar' ? ' ج.م' : ' EGP');
-        }
 
         function showToast(msg) {
             const stack = document.getElementById('toastStack');
@@ -1510,64 +1331,6 @@
             setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 3200);
         }
 
-        function copyInstaPayAddress() {
-            navigator.clipboard.writeText(INSTAPAY_ADDRESS);
-            showToast(state.lang === 'ar' ? `تم نسخ عنوان InstaPay (${INSTAPAY_ADDRESS}) بنجاح!` : `Copied InstaPay address (${INSTAPAY_ADDRESS})!`);
-        }
-
-        function detectUserLocation() {
-            const isAr = state.lang === 'ar';
-            const btn = document.getElementById('pinLocationBtn');
-            const btnText = document.getElementById('pinLocationBtnText');
-            const statusBox = document.getElementById('locationStatusContainer');
-            if (!navigator.geolocation) { openGoogleMapsManualFallback(); return; }
-            btnText.textContent = isAr ? 'جاري التحديد...' : 'Locating...';
-            navigator.geolocation.getCurrentPosition(
-                (pos) => {
-                    const lat = pos.coords.latitude.toFixed(6);
-                    const lng = pos.coords.longitude.toFixed(6);
-                    const mapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
-                    state.customerMapLink = mapsUrl;
-                    btn.classList.add('pinned');
-                    btnText.textContent = isAr ? 'تم تحديد الموقع ✓' : 'Location Pinned ✓';
-                    const addrInput = document.getElementById('chkAddress');
-                    if (!addrInput.value.trim()) addrInput.value = isAr ? `موقع محدد عبر GPS (${lat}, ${lng})` : `Pinned GPS Location (${lat}, ${lng})`;
-                    statusBox.innerHTML = `
-                        <div class="location-status-card">
-                            <div class="location-status-top">
-                                <span style="color: #15803D; font-weight: 800;"><i class="fa-solid fa-circle-check"></i> ${isAr ? 'تم حفظ رابط موقعك بدقة لإرساله مع الطلب!' : 'Your exact Google Maps link is saved!'}</span>
-                                <a href="${mapsUrl}" target="_blank" rel="noopener" class="btn btn-sm btn-secondary" style="padding: 4px 10px; font-size: 0.76rem;"><i class="fa-solid fa-map-location-dot"></i> ${isAr ? 'معاينة / تعديل' : 'View / Adjust'}</a>
-                            </div>
-                            <input type="url" id="customMapLinkInput" class="form-control" style="padding: 6px 10px; font-size: 0.78rem;" value="${mapsUrl}" dir="ltr" onchange="state.customerMapLink = this.value.trim();">
-                        </div>`;
-                    showToast(isAr ? 'تم تحديد موقعك على الخريطة بنجاح!' : 'Location pinned successfully!');
-                },
-                () => { btnText.textContent = isAr ? 'حدد موقعك' : 'Pin Location'; openGoogleMapsManualFallback(); },
-                { enableHighAccuracy: true, timeout: 10000 }
-            );
-        }
-
-        function openGoogleMapsManualFallback() {
-            const isAr = state.lang === 'ar';
-            const statusBox = document.getElementById('locationStatusContainer');
-            window.open('https://www.google.com/maps', '_blank', 'noopener');
-            statusBox.innerHTML = `
-                <div class="location-status-card">
-                    <div style="font-weight: 700; color: var(--accent-primary);"><i class="fa-solid fa-map-pin"></i> ${isAr ? 'تم فتح خرائط جوجل: انسخ رابط موقعك والصقه هنا:' : 'Google Maps opened: paste your pin link here:'}</div>
-                    <input type="url" id="customMapLinkInput" class="form-control" style="padding: 7px 10px; font-size: 0.82rem;" dir="ltr" oninput="handleManualMapLink(this.value)">
-                </div>`;
-        }
-
-        function handleManualMapLink(val) {
-            const trimmed = val.trim();
-            state.customerMapLink = trimmed;
-            const isAr = state.lang === 'ar';
-            const btn = document.getElementById('pinLocationBtn');
-            const btnText = document.getElementById('pinLocationBtnText');
-            if (trimmed) { btn.classList.add('pinned'); btnText.textContent = isAr ? 'تم حفظ الرابط ✓' : 'Link Saved ✓'; }
-            else { btn.classList.remove('pinned'); btnText.textContent = isAr ? 'حدد موقعك' : 'Pin Location'; }
-        }
-
         function openLegalModal(type) {
             const isAr = state.lang === 'ar';
             const contentEl = document.getElementById('legalModalContent');
@@ -1575,16 +1338,14 @@
                 contentEl.innerHTML = `
                     <button class="icon-btn" onclick="closeLegalModal()" style="position: absolute; top: 18px; ${isAr ? 'left: 18px;' : 'right: 18px;'}"><i class="fa-solid fa-xmark"></i></button>
                     <div style="margin-bottom: 18px;"><span class="eyebrow-label">${isAr ? 'حماية بياناتك' : 'Data Protection'}</span><h3 style="font-size: 1.3rem;">${isAr ? 'سياسة الخصوصية - ملذّة (Malazza)' : 'Privacy Policy - Malazza'}</h3></div>
-                    <div class="legal-section-item"><h4>${isAr ? '1. البيانات التي نجمعها' : '1. Information We Collect'}</h4><p>${isAr ? 'نجمع فقط البيانات الضرورية لتنفيذ طلبك وتوصيله إليك بأعلى جودة، وتشمل: الاسم الكامل، رقم الهاتف، العنوان التفصيلي، وإحداثيات الموقع الجغرافي.' : 'We only collect information necessary to process and deliver your order, including full name, phone number, address, and GPS link.'}</p></div>
-                    <div class="legal-section-item"><h4>${isAr ? '2. استخدام البيانات ومشاركتها' : '2. How We Use & Share Data'}</h4><p>${isAr ? 'تُستخدم بياناتك حصرياً لتأكيد الطلبات عبر واتساب وتوجيه مندوبي التوصيل المبرد. لا نشارك بياناتك مع أي جهات خارجية.' : 'Your data is used exclusively to confirm orders via WhatsApp and guide cold-chain delivery drivers.'}</p></div>
-                    <div class="legal-section-item"><h4>${isAr ? '3. أمان المدفوعات' : '3. Payment Security'}</h4><p>${isAr ? 'لا يتم تخزين أرقام البطاقات الائتمانية أو رموز CVV على خوادم الموقع إطلاقاً.' : 'Credit card numbers and CVV codes are never stored on our servers.'}</p></div>`;
+                    <div class="legal-section-item"><h4>${isAr ? '1. البيانات التي نجمعها' : '1. Information We Collect'}</h4><p>${isAr ? 'نجمع فقط البيانات التي تقدمها طواعية عند التواصل معنا للاستفسار، وتشمل: الاسم ووسيلة التواصل ومحتوى الرسالة.' : 'We only collect information you voluntarily provide when contacting us with an inquiry, including your name, contact details, and message.'}</p></div>
+                    <div class="legal-section-item"><h4>${isAr ? '2. استخدام البيانات ومشاركتها' : '2. How We Use Data'}</h4><p>${isAr ? 'تُستخدم بياناتك حصرياً للرد على استفساراتك حول المنتجات والمكونات. لا نشارك بياناتك مع أي جهات خارجية.' : 'Your data is used exclusively to respond to your inquiries about products and ingredients. We never share your data with third parties.'}</p></div>`;
             } else {
                 contentEl.innerHTML = `
                     <button class="icon-btn" onclick="closeLegalModal()" style="position: absolute; top: 18px; ${isAr ? 'left: 18px;' : 'right: 18px;'}"><i class="fa-solid fa-xmark"></i></button>
                     <div style="margin-bottom: 18px;"><span class="eyebrow-label">${isAr ? 'اتفاقية الاستخدام' : 'Service Agreement'}</span><h3 style="font-size: 1.3rem;">${isAr ? 'الشروط والأحكام - ملذّة (Malazza)' : 'Terms & Conditions - Malazza'}</h3></div>
-                    <div class="legal-section-item"><h4>${isAr ? '1. الطلبات والتوصيل المبرد (-18°C)' : '1. Orders & Cold-Chain Delivery (-18°C)'}</h4><p>${isAr ? 'تُشحن جميع منتجات دجاج ملذّة في حافظات ووسائل نقل مبردة لضمان وصول المنتج مجمداً بالكامل.' : 'All Malazza chicken products are transported in insulated cold containers to arrive solidly frozen.'}</p></div>
-                    <div class="legal-section-item"><h4>${isAr ? '2. سياسة الاستبدال والاسترجاع' : '2. Return & Exchange Policy'}</h4><p>${isAr ? 'يحق للعميل استبدال أو استرجاع المنتج فوراً عند الاستلام في حال وجود أي تلف في التغليف أو اختلاف في الصنف.' : 'You have the right to an immediate exchange or refund upon arrival if packaging is damaged or items differ.'}</p></div>
-                    <div class="legal-section-item"><h4>${isAr ? '3. الأسعار وأكواد الخصم' : '3. Pricing & Promo Codes'}</h4><p>${isAr ? 'الشحن المبرد مجاني للطلبات فوق 500 ج.م أو عند تطبيق كود FREE50.' : 'Cold-chain shipping is free for orders above 500 EGP or with promo code FREE50.'}</p></div>`;
+                    <div class="legal-section-item"><h4>${isAr ? '1. جودة المنتجات والتبريد (-18°C)' : '1. Product Quality & Cold-Chain (-18°C)'}</h4><p>${isAr ? 'تُجهز جميع منتجات دجاج ملذّة وفق المواصفات القياسية المصرية وتُحفظ مجمدة عند درجة -18 تحت الصفر للحفاظ على الطزاجة والجودة.' : 'All Malazza chicken products are prepared to Egyptian Standard Specifications and kept frozen at -18°C to preserve freshness and quality.'}</p></div>
+                    <div class="legal-section-item"><h4>${isAr ? '2. إرشادات الحفظ والطهي' : '2. Storage & Cooking Guidelines'}</h4><p>${isAr ? 'يُحفظ المنتج مجمداً عند -18°C ويُطهى جيداً وفق التعليمات الموضحة لكل تتبيلة.' : 'Keep frozen at -18°C and cook thoroughly following the instructions provided for each marinade.'}</p></div>`;
             }
             document.getElementById('legalModal').classList.add('open');
         }
@@ -1621,8 +1382,6 @@
             const desc = isAr ? p.descAr : p.descEn;
             const badge = isAr ? p.badgeAr : p.badgeEn;
             const weight = isAr ? p.weightAr : p.weightEn;
-            const isWished = state.wishlist.includes(p.id);
-            const inCart = state.cart.find(c => c.id === p.id);
 
             return `
                 <article class="product-card">
@@ -1633,8 +1392,7 @@
                             ${p.spice === 'spicy' ? `<span class="p-badge spice"><i class="fa-solid fa-pepper-hot"></i> ${isAr ? 'حار' : 'Spicy'}</span>` : ''}
                         </div>
                         <div class="card-hover-actions" onclick="event.stopPropagation();">
-                            <button class="mini-circle-btn ${isWished ? 'active' : ''}" onclick="toggleWishlist(${p.id})"><i class="fa-${isWished ? 'solid' : 'regular'} fa-heart"></i></button>
-                            <button class="mini-circle-btn" onclick="openQuickView(${p.id})"><i class="fa-regular fa-eye"></i></button>
+                            <button class="mini-circle-btn" onclick="openQuickView(${p.id})" aria-label="${isAr ? 'التفاصيل' : 'Details'}"><i class="fa-regular fa-eye"></i></button>
                         </div>
                     </div>
                     <div class="product-body">
@@ -1642,26 +1400,12 @@
                         <h3 class="product-title" onclick="openQuickView(${p.id})">${name}</h3>
                         <p class="product-excerpt">${desc}</p>
                         <div class="product-bottom">
-                            <div class="price-box"><span class="now">${formatMoney(p.price)}</span></div>
-                            ${inCart ? `
-                                <div style="display: flex; align-items: center; gap: 8px; background: var(--accent-light); padding: 4px 10px; border-radius: 10px;">
-                                    <button onclick="changeQty(${p.id}, -1)" style="font-weight: 900; padding: 2px 6px; color: var(--accent-primary);">-</button>
-                                    <strong>${inCart.qty}</strong>
-                                    <button onclick="changeQty(${p.id}, 1)" style="font-weight: 900; padding: 2px 6px; color: var(--accent-primary);">+</button>
-                                </div>
-                            ` : `
-                                <button class="btn btn-primary btn-sm btn-comb-peek" onclick="addToCart(${p.id})">
-                                    ${COMB_SVG_HTML}<i class="fa-solid fa-cart-plus"></i> <span>${isAr ? 'أضف' : 'Add'}</span>
-                                </button>
-                            `}
+                            <button class="btn btn-primary btn-sm btn-comb-peek" onclick="openQuickView(${p.id})">
+                                ${COMB_SVG_HTML}<i class="fa-regular fa-eye"></i> <span>${isAr ? 'المكونات وطريقة الطهي' : 'Ingredients & Cooking'}</span>
+                            </button>
                         </div>
                     </div>
                 </article>`;
-        }
-
-        function updatePriceRangeLabel() {
-            const val = parseInt(document.getElementById('priceRangeInput').value);
-            document.getElementById('priceRangeVal').textContent = formatMoney(val);
         }
 
         function renderSidebarFilters() {
@@ -1675,8 +1419,6 @@
         }
 
         function applyCatalogFilters() {
-            const maxPrice = parseInt(document.getElementById('priceRangeInput').value);
-            const sortVal = document.getElementById('shopSortSelect').value;
             const spiceChecks = Array.from(document.querySelectorAll('.spice-chk:checked')).map(i => i.value);
             const prepChecks = Array.from(document.querySelectorAll('.prep-chk:checked')).map(i => i.value);
 
@@ -1684,14 +1426,10 @@
                 if (state.selectedCategory !== 'all' && p.category !== state.selectedCategory) return false;
                 if (state.specialFilter === 'bestseller' && !p.bestseller) return false;
                 if (state.specialFilter === 'airfryer' && !p.airfryer) return false;
-                if (p.price > maxPrice) return false;
                 if (spiceChecks.length && !spiceChecks.includes(p.spice)) return false;
                 if (prepChecks.includes('airfryer') && !p.airfryer) return false;
                 return true;
             });
-
-            if (sortVal === 'price-asc') list.sort((a, b) => a.price - b.price);
-            if (sortVal === 'price-desc') list.sort((a, b) => b.price - a.price);
 
             document.getElementById('catalogResultsCount').textContent = state.lang === 'ar'
                 ? `عرض ${list.length} تتبيلة من أصل ${productsData.length}`
@@ -1702,10 +1440,11 @@
         }
 
         function resetCatalogFilters() {
-            state.selectedCategory = 'all'; state.specialFilter = 'all';
-            document.getElementById('priceRangeInput').value = 300; updatePriceRangeLabel();
+            state.selectedCategory = 'all';
+            state.specialFilter = 'all';
             document.querySelectorAll('.spice-chk, .prep-chk').forEach(c => c.checked = false);
-            renderSidebarFilters(); applyCatalogFilters();
+            renderSidebarFilters();
+            applyCatalogFilters();
         }
 
         function setCatalogView(mode) {
@@ -1747,219 +1486,16 @@
                         <span class="eyebrow-label">${isAr ? p.weightAr : p.weightEn}</span>
                         <h3 style="font-size: 1.25rem; font-weight: 800; margin: 6px 0 10px;">${name}</h3>
                         <p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 14px;">${isAr ? p.descAr : p.descEn}</p>
-                        <div style="background: var(--accent-light); padding: 14px; border-radius: 12px; margin-bottom: 16px; font-size: 0.83rem; display: grid; gap: 10px;">
+                        <div style="background: var(--accent-light); padding: 14px; border-radius: 12px; font-size: 0.83rem; display: grid; gap: 10px;">
                             <div><strong><i class="fa-solid fa-fire-flame-curved" style="color: #E53322;"></i> ${isAr ? 'القيمة الغذائية لكل 100 جم:' : 'Nutrition per 100g:'}</strong> ${isAr ? `طاقة ${p.energy} سعرة • بروتين ${p.protein} • دهون ${p.fat}` : `Energy ${p.energy} kcal • Protein ${p.protein} • Fat ${p.fat}`}</div>
                             <div><strong><i class="fa-solid fa-seedling" style="color: #16A34A;"></i> ${isAr ? 'المكونات:' : 'Ingredients:'}</strong> ${isAr ? p.ingredientsAr : p.ingredientsEn}</div>
                             ${cookingHTML}
-                        </div>
-                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;">
-                            <div style="font-size: 1.35rem; font-weight: 900; color: var(--accent-primary);">${formatMoney(p.price)}</div>
-                            <button class="btn btn-accent btn-comb-peek" onclick="addToCart(${p.id}); closeQuickView();">
-                                ${COMB_SVG_HTML}<i class="fa-solid fa-cart-plus"></i> ${isAr ? 'أضف إلى السلة' : 'Add to Cart'}
-                            </button>
                         </div>
                     </div>
                 </div>`;
             document.getElementById('quickViewModal').classList.add('open');
         }
         function closeQuickView() { document.getElementById('quickViewModal').classList.remove('open'); }
-
-        function addToCart(id) {
-            const prod = productsData.find(p => p.id === id);
-            if (!prod) return;
-            const found = state.cart.find(c => c.id === id);
-            if (found) found.qty++;
-            else state.cart.push({ id: prod.id, nameAr: prod.nameAr, nameEn: prod.nameEn, price: prod.price, image: prod.image, qty: 1 });
-            syncCart();
-            showToast(state.lang === 'ar' ? `تمت إضافة "${prod.nameAr}" للسلة` : `Added "${prod.nameEn}" to cart`);
-        }
-
-        function changeQty(id, delta) {
-            const idx = state.cart.findIndex(c => c.id === id);
-            if (idx === -1) return;
-            state.cart[idx].qty += delta;
-            if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
-            syncCart();
-        }
-
-        function applyCouponCode() {
-            const code = document.getElementById('couponInput').value.trim().toUpperCase();
-            if (code === 'MALAZZA10' || code === 'FREE50') {
-                state.coupon = code;
-                showToast(state.lang === 'ar' ? `تم تفعيل كود الخصم ${code} بنجاح!` : `Promo code ${code} applied!`);
-                renderCartUI();
-            } else showToast(state.lang === 'ar' ? 'كود الخصم غير صالح' : 'Invalid promo code');
-        }
-
-        function getCartCalculations() {
-            const subtotal = state.cart.reduce((s, item) => s + item.price * item.qty, 0);
-            const discount = state.coupon === 'MALAZZA10' ? Math.round(subtotal * 0.1) : 0;
-            const freeShip = subtotal >= 500 || state.coupon === 'FREE50' || subtotal === 0;
-            const shipping = freeShip ? 0 : 35;
-            return { subtotal, discount, shipping, total: subtotal - discount + shipping };
-        }
-
-        function syncCart() {
-            localStorage.setItem('malazza_cart_v3', JSON.stringify(state.cart));
-            document.getElementById('cartBadge').textContent = state.cart.reduce((s, i) => s + i.qty, 0);
-            renderCartUI();
-            if (state.route === 'shop') applyCatalogFilters();
-        }
-
-        function renderCartUI() {
-            const listEl = document.getElementById('cartItemsList');
-            const totalsEl = document.getElementById('cartTotalsBox');
-            const checkoutBtn = document.getElementById('openCheckoutBtn');
-            const { subtotal, discount, shipping, total } = getCartCalculations();
-            const isAr = state.lang === 'ar';
-
-            document.getElementById('freeShipBar').style.width = Math.min(100, (subtotal / 500) * 100) + '%';
-            document.getElementById('freeShipText').textContent = subtotal >= 500
-                ? (isAr ? 'مبروك! حصلت على شحن مبرد مجاني بالكامل 🎉' : 'Congrats! You unlocked FREE cold shipping 🎉')
-                : (isAr ? `أضف منتجات بقيمة ${formatMoney(500 - subtotal)} للحصول على شحن مجاني!` : `Add ${formatMoney(500 - subtotal)} more for FREE cold shipping!`);
-
-            if (!state.cart.length) {
-                listEl.innerHTML = `<div style="text-align: center; padding: 50px 10px; color: var(--text-muted);"><i class="fa-solid fa-basket-shopping" style="font-size: 2.4rem; margin-bottom: 10px; color: var(--accent-primary);"></i><p>${isAr ? 'سلة التسوق فارغة حالياً' : 'Your cart is currently empty'}</p></div>`;
-                totalsEl.innerHTML = ''; checkoutBtn.disabled = true; return;
-            }
-
-            checkoutBtn.disabled = false;
-            listEl.innerHTML = state.cart.map(item => {
-                const prod = productsData.find(p => p.id === item.id);
-                const imgUrl = prod ? prod.image : item.image;
-                return `
-                <div style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-color);">
-                    <div style="width: 56px; height: 52px; border-radius: 10px; background: #FDF6E3; border: 1px solid var(--border-color); overflow: hidden; flex-shrink: 0;">
-                        ${imgUrl ? `<img src="${imgUrl}" alt="" style="width: 100%; height: 100%; object-fit: cover;">` : ''}
-                    </div>
-                    <div style="flex: 1; min-width: 0;">
-                        <div style="font-weight: 700; font-size: 0.86rem;">${isAr ? item.nameAr : item.nameEn}</div>
-                        <div style="color: var(--accent-primary); font-weight: 800; font-size: 0.82rem;">${formatMoney(item.price)}</div>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 6px; background: var(--accent-light); padding: 4px 8px; border-radius: 8px; flex-shrink: 0;">
-                        <button onclick="changeQty(${item.id}, -1)" style="color: var(--accent-primary); font-weight: 800;">-</button>
-                        <strong>${item.qty}</strong>
-                        <button onclick="changeQty(${item.id}, 1)" style="color: var(--accent-primary); font-weight: 800;">+</button>
-                    </div>
-                </div>`;
-            }).join('');
-
-            totalsEl.innerHTML = `
-                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;"><span>${isAr ? 'المجموع الفرعي:' : 'Subtotal:'}</span><strong>${formatMoney(subtotal)}</strong></div>
-                ${discount > 0 ? `<div style="display: flex; justify-content: space-between; margin-bottom: 4px; color: #E53322;"><span>${isAr ? 'الخصم' : 'Discount'} (${state.coupon}):</span><strong>-${formatMoney(discount)}</strong></div>` : ''}
-                <div style="display: flex; justify-content: space-between; margin-bottom: 6px;"><span>${isAr ? 'التوصيل المبرد:' : 'Cold Delivery:'}</span><strong>${shipping === 0 ? (isAr ? 'مجاني' : 'FREE') : formatMoney(shipping)}</strong></div>
-                <div style="display: flex; justify-content: space-between; font-size: 1.05rem; border-top: 1px solid var(--border-color); padding-top: 8px;"><strong>${isAr ? 'الإجمالي النهائي:' : 'Total:'}</strong><strong style="color: var(--accent-primary);">${formatMoney(total)}</strong></div>`;
-        }
-
-        function openCartDrawer() { document.getElementById('cartDrawer').classList.add('open'); document.getElementById('cartOverlay').classList.add('open'); }
-        function closeCartDrawer() { document.getElementById('cartDrawer').classList.remove('open'); document.getElementById('cartOverlay').classList.remove('open'); }
-
-        function renderPaymentMethodFields() {
-            const method = document.getElementById('chkPayMethod').value;
-            const container = document.getElementById('dynamicPaymentContainer');
-            const isAr = state.lang === 'ar';
-
-            if (method === 'card') {
-                container.innerHTML = `
-                    <div class="payment-details-box">
-                        <div style="font-weight: 800; color: var(--accent-primary); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; font-size: 0.88rem;"><i class="fa-regular fa-credit-card"></i><span>${isAr ? 'بيانات البطاقة البنكية (Visa / Mastercard)' : 'Card Details (Visa / Mastercard)'}</span></div>
-                        <div class="form-group"><label class="form-label">${isAr ? 'الاسم على البطاقة *' : 'Cardholder Name *'}</label><input type="text" id="cardHolder" class="form-control" required></div>
-                        <div class="form-group"><label class="form-label">${isAr ? 'رقم البطاقة (16 رقم) *' : 'Card Number (16 digits) *'}</label><input type="text" id="cardNumber" class="form-control" required maxlength="19" dir="ltr"></div>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                            <div class="form-group" style="margin-bottom:0;"><label class="form-label">${isAr ? 'تاريخ الانتهاء *' : 'Expiry Date *'}</label><input type="text" id="cardExpiry" class="form-control" required maxlength="5" dir="ltr"></div>
-                            <div class="form-group" style="margin-bottom:0;"><label class="form-label">CVV *</label><input type="password" id="cardCvv" class="form-control" required maxlength="4" dir="ltr"></div>
-                        </div>
-                    </div>`;
-            } else if (method === 'instapay') {
-                container.innerHTML = `
-                    <div class="payment-details-box">
-                        <div style="font-weight: 800; color: var(--accent-primary); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; font-size: 0.88rem;"><i class="fa-solid fa-money-bill-transfer"></i><span>${isAr ? 'بيانات التحويل عبر InstaPay' : 'InstaPay Transfer Details'}</span></div>
-                        <p style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 10px;">${isAr ? 'يرجى تحويل الإجمالي إلى عنوان InstaPay التالي وإرفاق صورة التحويل في رسالة الواتساب:' : 'Please transfer the total to the following InstaPay address and attach the screenshot on WhatsApp:'}</p>
-                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: var(--bg-secondary); padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border-color); margin-bottom: 10px;">
-                            <strong style="color: #E53322; font-size: 0.96rem;" dir="ltr">${INSTAPAY_ADDRESS}</strong>
-                            <button type="button" class="btn btn-sm btn-secondary" onclick="copyInstaPayAddress()"><i class="fa-regular fa-copy"></i> ${isAr ? 'نسخ' : 'Copy'}</button>
-                        </div>
-                        <div class="form-group" style="margin-bottom:0;"><label class="form-label">${isAr ? 'اسم حساب InstaPay المحوِّل منه (اختياري)' : 'Sender InstaPay Handle (Optional)'}</label><input type="text" id="instaSender" class="form-control" dir="ltr"></div>
-                    </div>`;
-            } else container.innerHTML = '';
-        }
-
-        function openCheckoutModal() {
-            closeCartDrawer();
-            const { total } = getCartCalculations();
-            const isAr = state.lang === 'ar';
-            const count = state.cart.reduce((s, i) => s + i.qty, 0);
-            if (savedCustomerInfo.name) document.getElementById('chkName').value = savedCustomerInfo.name;
-            if (savedCustomerInfo.phone) document.getElementById('chkPhone').value = savedCustomerInfo.phone;
-            if (savedCustomerInfo.city) document.getElementById('chkCity').value = savedCustomerInfo.city;
-            if (savedCustomerInfo.address) document.getElementById('chkAddress').value = savedCustomerInfo.address;
-            if (savedCustomerInfo.mapLink && !state.customerMapLink) state.customerMapLink = savedCustomerInfo.mapLink;
-            document.getElementById('checkoutFinalSummary').innerHTML = `
-                <div style="display: flex; justify-content: space-between; font-weight: 800; flex-wrap: wrap; gap: 8px; font-size: 0.9rem;">
-                    <span>${isAr ? 'عدد العبوات:' : 'Total Packs:'} ${count}</span>
-                    <span style="color: var(--accent-primary);">${isAr ? 'الإجمالي المستحق:' : 'Total Due:'} ${formatMoney(total)}</span>
-                </div>`;
-            renderPaymentMethodFields();
-            document.getElementById('checkoutModal').classList.add('open');
-        }
-        function closeCheckoutModal() { document.getElementById('checkoutModal').classList.remove('open'); }
-
-        document.getElementById('finalCheckoutForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const { subtotal, discount, shipping, total } = getCartCalculations();
-            const isAr = state.lang === 'ar';
-            const orderRef = '#MLZ-' + Math.floor(1000 + Math.random() * 9000);
-            const custName = document.getElementById('chkName').value.trim();
-            const custPhone = document.getElementById('chkPhone').value.trim();
-            const custCity = document.getElementById('chkCity').value.trim();
-            const custAddress = document.getElementById('chkAddress').value.trim();
-            const payMethod = document.getElementById('chkPayMethod').value;
-
-            savedCustomerInfo = { name: custName, phone: custPhone, city: custCity, address: custAddress, mapLink: state.customerMapLink };
-            localStorage.setItem('malazza_customer_info_v1', JSON.stringify(savedCustomerInfo));
-
-            let paymentNote = 'الدفع عند الاستلام (نقدي)';
-            if (payMethod === 'card') {
-                const last4 = document.getElementById('cardNumber').value.replace(/\s+/g, '').slice(-4) || '****';
-                paymentNote = `بطاقة ائتمانية (${document.getElementById('cardHolder').value.trim()} - تنتهي بـ ${last4})`;
-            } else if (payMethod === 'instapay') {
-                const sender = document.getElementById('instaSender')?.value.trim();
-                paymentNote = sender ? `تحويل InstaPay (من حساب: ${sender})` : 'تحويل InstaPay (سيتم إرسال صورة الإيصال)';
-            }
-
-            const itemsLines = state.cart.map(item => `• ${item.nameAr} (العدد: ${item.qty}) = ${item.price * item.qty} ج.م`).join('\n');
-            const mapLine = state.customerMapLink ? `\nموقع العميل (Google Maps): ${state.customerMapLink}` : '';
-            const whatsappMessage = `طلب جديد من متجر ملذّة 🍗\nرقم الطلب: ${orderRef}\n------------------------\nالاسم: ${custName}\nالهاتف: ${custPhone}\nالمدينة: ${custCity}\nالعنوان: ${custAddress}${mapLine}\nطريقة الدفع: ${paymentNote}\n------------------------\nالطلبات:\n${itemsLines}\n------------------------\nالمجموع الفرعي: ${subtotal} ج.م\n${discount > 0 ? `الخصم (${state.coupon}): -${discount} ج.م\n` : ''}الشحن المبرد: ${shipping === 0 ? 'مجاني' : shipping + ' ج.م'}\nالإجمالي النهائي: ${total} ج.م`;
-
-            window.open(`https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(whatsappMessage)}`, '_blank');
-            state.cart = []; state.coupon = null; syncCart(); closeCheckoutModal();
-            showToast(isAr ? `تم تجهيز طلبك ${orderRef} وتحويلك للواتساب للإرسال!` : `Order ${orderRef} ready! Opening WhatsApp...`);
-        });
-
-        function toggleWishlist(id) {
-            const idx = state.wishlist.indexOf(id);
-            const isAr = state.lang === 'ar';
-            if (idx > -1) { state.wishlist.splice(idx, 1); showToast(isAr ? 'تمت الإزالة من المفضلة' : 'Removed from wishlist'); }
-            else { state.wishlist.push(id); showToast(isAr ? 'تمت الإضافة إلى المفضلة ❤️' : 'Added to wishlist ❤️'); }
-            localStorage.setItem('malazza_wishlist_v3', JSON.stringify(state.wishlist));
-            document.getElementById('wishlistBadge').textContent = state.wishlist.length;
-            syncCart(); renderWishlistDrawer();
-        }
-
-        function renderWishlistDrawer() {
-            const box = document.getElementById('wishlistItemsList');
-            const items = productsData.filter(p => state.wishlist.includes(p.id));
-            const isAr = state.lang === 'ar';
-            box.innerHTML = items.length ? items.map(p => `
-                <div style="display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-color);">
-                    <div style="width: 56px; height: 52px; border-radius: 10px; background: #FDF6E3; border: 1px solid var(--border-color); overflow: hidden; flex-shrink: 0;"><img src="${p.image}" alt="" style="width: 100%; height: 100%; object-fit: cover;"></div>
-                    <div style="flex: 1; min-width: 0;"><div style="font-weight: 700; font-size: 0.86rem;">${isAr ? p.nameAr : p.nameEn}</div><div style="color: var(--accent-primary); font-weight: 800; font-size: 0.82rem;">${formatMoney(p.price)}</div></div>
-                    <button class="btn btn-primary btn-sm" onclick="addToCart(${p.id})">${isAr ? 'أضف' : 'Add'}</button>
-                    <button class="icon-btn" style="color: #E53322;" onclick="toggleWishlist(${p.id})"><i class="fa-solid fa-trash"></i></button>
-                </div>`).join('') : `<p style="text-align: center; color: var(--text-muted); padding: 40px;">${isAr ? 'قائمة المفضلة فارغة.' : 'Your wishlist is empty.'}</p>`;
-        }
-        function openWishlistDrawer() { renderWishlistDrawer(); document.getElementById('wishDrawer').classList.add('open'); document.getElementById('wishOverlay').classList.add('open'); }
-        function closeWishlistDrawer() { document.getElementById('wishDrawer').classList.remove('open'); document.getElementById('wishOverlay').classList.remove('open'); }
 
         const searchInput = document.getElementById('globalSearchInput');
         const searchDropdown = document.getElementById('globalSearchDropdown');
@@ -1971,29 +1507,33 @@
             searchDropdown.innerHTML = matches.length ? matches.map(p => `
                 <div class="search-result-row" onclick="openQuickView(${p.id}); searchDropdown.classList.remove('open');">
                     <div style="width: 44px; height: 40px; border-radius: 8px; background: #FDF6E3; border: 1px solid var(--border-color); overflow: hidden; flex-shrink: 0;"><img src="${p.image}" alt="" style="width: 100%; height: 100%; object-fit: cover;"></div>
-                    <div style="flex: 1;"><div style="font-weight: 700; font-size: 0.83rem;">${isAr ? p.nameAr : p.nameEn}</div><div style="color: var(--accent-primary); font-weight: 800; font-size: 0.78rem;">${formatMoney(p.price)}</div></div>
+                    <div style="flex: 1;"><div style="font-weight: 700; font-size: 0.83rem;">${isAr ? p.nameAr : p.nameEn}</div><div style="color: var(--text-muted); font-weight: 600; font-size: 0.76rem;">${isAr ? p.weightAr : p.weightEn}</div></div>
                 </div>`).join('') : `<div style="padding: 14px; text-align: center; font-size: 0.82rem; color: var(--text-muted);">${isAr ? 'لا توجد نتائج' : 'No results found'}</div>`;
             searchDropdown.classList.add('open');
         });
         document.addEventListener('click', (e) => { if (!e.target.closest('.header-search')) searchDropdown.classList.remove('open'); });
 
         function applyLanguage(lang) {
-            state.lang = lang; localStorage.setItem('malzza_lang', lang);
-            document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            state.lang = lang;
+            localStorage.setItem('malzza_lang', lang);
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
             document.getElementById('langBadge').textContent = lang === 'ar' ? 'EN' : 'AR';
             document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (i18n[lang][k]) el.innerHTML = i18n[lang][k]; });
             document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { const k = el.dataset.i18nPlaceholder; if (i18n[lang][k]) el.placeholder = i18n[lang][k]; });
             document.getElementById('megaFlavorsList').innerHTML = productsData.map(p => `
                 <button class="mega-flavor-item" onclick="openQuickView(${p.id})">
                     <div class="mega-flavor-thumb"><img src="${p.image}" alt="${lang === 'ar' ? p.shortNameAr : p.shortNameEn}"></div>
-                    <div style="min-width: 0;"><div style="font-weight: 800; font-size: 0.85rem; color: var(--text-primary);">${lang === 'ar' ? p.shortNameAr : p.shortNameEn}</div><div style="font-size: 0.76rem; color: #E53322; font-weight: 700;">${formatMoney(p.price)}</div></div>
+                    <div style="min-width: 0;"><div style="font-weight: 800; font-size: 0.85rem; color: var(--text-primary);">${lang === 'ar' ? p.shortNameAr : p.shortNameEn}</div><div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">${lang === 'ar' ? p.badgeAr : p.badgeEn}</div></div>
                 </button>`).join('');
-            updatePriceRangeLabel(); renderSidebarFilters(); syncCart(); navigateTo(state.route, true);
+            renderSidebarFilters();
+            navigateTo(state.route, true);
         }
         document.getElementById('langSwitchBtn').addEventListener('click', () => applyLanguage(state.lang === 'ar' ? 'en' : 'ar'));
 
         function applyTheme(theme) {
-            state.theme = theme; localStorage.setItem('malzza_theme_v3', theme);
+            state.theme = theme;
+            localStorage.setItem('malzza_theme_v3', theme);
             document.documentElement.setAttribute('data-theme', theme);
             document.getElementById('themeIcon').className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
         }
@@ -2015,7 +1555,6 @@
             e.target.reset();
         });
 
-
         window.addEventListener('DOMContentLoaded', () => {
             applyTheme(state.theme);
             const waUrl = `https://wa.me/${STORE_WHATSAPP}`;
@@ -2026,7 +1565,6 @@
             const initialHash = window.location.hash.replace('#', '');
             if (['home', 'shop', 'about'].includes(initialHash)) state.route = initialHash;
             applyLanguage(state.lang);
-            document.getElementById('wishlistBadge').textContent = state.wishlist.length;
         });
 
         window.addEventListener('load', () => { setTimeout(() => { hideBrandLoader(); }, 550); });
