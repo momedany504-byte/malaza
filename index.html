@@ -754,8 +754,8 @@
         .modal-backdrop.open { opacity: 1; visibility: visible; }
         .modal-box { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); max-width: 780px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px; position: relative; }
         .legal-section-item { background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; margin-bottom: 12px; }
-        .legal-section-item h4 { color: var(--accent-primary); margin-bottom: 6px; font-size: 0.96rem; }
-        .legal-section-item p { color: var(--text-secondary); font-size: 0.86rem; }
+        .legal-section-item h4 { color: var(--accent-primary); margin-bottom: 6px; font-size: 0.96rem; font-weight: 800; }
+        .legal-section-item p { color: var(--text-secondary); font-size: 0.86rem; line-height: 1.75; }
 
         /* Toast & Footer */
         .toast-stack { position: fixed; bottom: 24px; right: 16px; left: 16px; z-index: 1400; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none; }
@@ -1001,10 +1001,10 @@
                         <div class="mz-pack-title" data-i18n="originTitle">بطاقة المنشأ والتصنيع</div>
                         <div class="mz-pack-sub" data-i18n="originSub">بيانات الجودة المعتمدة على العبوة</div>
                         <dl class="mz-pack-rows">
-                            <div><dt data-i18n="fact1Lbl">جهة التصنيع</dt><dd data-i18n="fact1Val">مصنع وادي النيل للحوم والدواجن المصنعة</dd></div>
-                            <div><dt data-i18n="fact2Lbl">المواصفات القياسية</dt><dd data-i18n="fact2Val">مطابق للمواصفات القياسية المصرية</dd></div>
+                            <div><dt data-i18n="fact1Lbl">جهة التصنيع</dt><dd data-i18n="fact1Val">مصنع وادي النيل للحوم والدواجن المصنعة - بيلا - كفر الشيخ</dd></div>
+                            <div><dt data-i18n="fact2Lbl">المواصفات القياسية</dt><dd data-i18n="fact2Val">مطابق للمواصفات القياسية المصرية (3493/2021)</dd></div>
                             <div><dt data-i18n="fact3Lbl">التقطيع والتجهيز</dt><dd data-i18n="fact3Val">دجاجة كاملة تقطيعة فراشة متبلة</dd></div>
-                            <div><dt data-i18n="fact4Lbl">درجة الحفظ والنقل</dt><dd dir="ltr">-18°C Frozen Cold-Chain</dd></div>
+                            <div><dt data-i18n="fact4Lbl">درجة الحفظ والصلاحية</dt><dd dir="ltr">-18°C Frozen • 3 Months</dd></div>
                         </dl>
                     </div>
                     <div>
@@ -1271,10 +1271,10 @@
                 cert2Title: 'ذبح حلال 100% وأعلاف نباتية', cert2Desc: 'دواجن مختارة بعناية من مزارعنا، مذبوحة وفق الشريعة الإسلامية ومغذاة على أعلاف نباتية خالصة.',
                 cert3Title: 'تجميد سريع يحفظ العصارة والألياف', cert3Desc: 'تُحفظ كل دجاجة متبلة عند درجة -18 تحت الصفر وتصلك في سيارة مبردة لتحافظ على طراوتها عند الطهي.',
                 originTitle: 'بطاقة المنشأ والتصنيع', originSub: 'بيانات الجودة المعتمدة على العبوة', verifiedTag: 'معتمد',
-                fact1Lbl: 'جهة التصنيع', fact1Val: 'مصنع وادي النيل للحوم والدواجن المصنعة',
-                fact2Lbl: 'المواصفات القياسية', fact2Val: 'مطابق للمواصفات القياسية المصرية',
+                fact1Lbl: 'جهة التصنيع', fact1Val: 'مصنع وادي النيل للحوم والدواجن المصنعة - بيلا - كفر الشيخ',
+                fact2Lbl: 'المواصفات القياسية', fact2Val: 'مطابق للمواصفات القياسية المصرية (3493/2021)',
                 fact3Lbl: 'التقطيع والتجهيز', fact3Val: 'دجاجة كاملة تقطيعة فراشة متبلة',
-                fact4Lbl: 'درجة الحفظ والنقل',
+                fact4Lbl: 'درجة الحفظ والصلاحية',
                 readyTastePrompt: 'جاهز تجرب تتبيلاتنا في مطبخك؟', browse6Btn: 'تصفح الـ 6 تتبيلات',
                 deskKicker: 'مكتب خدمة عملاء ملذّة',
                 branchesTitle: 'تواصل معنا مباشرة',
@@ -1321,10 +1321,10 @@
                 cert2Title: '100% Halal & Vegetarian-Fed Poultry', cert2Desc: 'Carefully selected farm-raised poultry slaughtered according to Islamic Sharia on pure vegetarian feed.',
                 cert3Title: 'Flash-Freezing Locks in Juiciness', cert3Desc: 'Stored at -18°C and transported in refrigerated containers so every bird cooks tender and juicy.',
                 originTitle: 'Origin & Manufacturing Sheet', originSub: 'Certified pack specifications', verifiedTag: 'Verified',
-                fact1Lbl: 'Manufacturer', fact1Val: 'Wadi El Nile Meat & Processed Poultry Factory',
-                fact2Lbl: 'Standards', fact2Val: 'Compliant with Egyptian Standard Specs',
+                fact1Lbl: 'Manufacturer', fact1Val: 'Wadi El Nile Meat & Processed Poultry Factory - Biyala - Kafr El Sheikh',
+                fact2Lbl: 'Standards', fact2Val: 'Compliant with Egyptian Standard Specs (3493/2021)',
                 fact3Lbl: 'Cut & Prep', fact3Val: 'Marinated Whole Butterfly Chicken',
-                fact4Lbl: 'Storage & Transit',
+                fact4Lbl: 'Storage & Shelf Life',
                 readyTastePrompt: 'Ready to bring restaurant marinades home?', browse6Btn: 'Browse All 6 Marinades',
                 deskKicker: 'Malazza Customer Concierge',
                 branchesTitle: 'Reach Out Directly',
@@ -1374,14 +1374,19 @@
                 contentEl.innerHTML = `
                     <button class="icon-btn" onclick="closeLegalModal()" style="position: absolute; top: 18px; ${isAr ? 'left: 18px;' : 'right: 18px;'}"><i class="fa-solid fa-xmark"></i></button>
                     <div style="margin-bottom: 18px;"><span class="eyebrow-label">${isAr ? 'حماية بياناتك' : 'Data Protection'}</span><h3 style="font-size: 1.3rem;">${isAr ? 'سياسة الخصوصية - ملذّة (Malazza)' : 'Privacy Policy - Malazza'}</h3></div>
-                    <div class="legal-section-item"><h4>${isAr ? '1. البيانات التي نجمعها' : '1. Information We Collect'}</h4><p>${isAr ? 'نجمع فقط البيانات التي تقدمها طواعية عند التواصل معنا للاستفسار، وتشمل: الاسم ووسيلة التواصل ومحتوى الرسالة.' : 'We only collect information you voluntarily provide when contacting us with an inquiry, including your name, contact details, and message.'}</p></div>
-                    <div class="legal-section-item"><h4>${isAr ? '2. استخدام البيانات ومشاركتها' : '2. How We Use Data'}</h4><p>${isAr ? 'تُستخدم بياناتك حصرياً للرد على استفساراتك حول المنتجات والمكونات. لا نشارك بياناتك مع أي جهات خارجية.' : 'Your data is used exclusively to respond to your inquiries about products and ingredients. We never share your data with third parties.'}</p></div>`;
+                    <div class="legal-section-item"><h4>${isAr ? '1. البيانات التي نجمعها' : '1. Information We Collect'}</h4><p>${isAr ? 'لا يطلب موقع ملذّة إنشاء حسابات شخصية أو إدخال أي بيانات مالية أو بطاقات دفع. نجمع فقط البيانات التي تقدمها طواعية في نموذج الاستفسار، وتشمل: الاسم، وسيلة التواصل (رقم الهاتف أو البريد الإلكتروني)، ومحتوى رسالتك.' : 'Malazza does not require account registration or any financial/payment card details. We only collect information you voluntarily provide in the inquiry form, including your name, contact method (phone or email), and message.'}</p></div>
+                    <div class="legal-section-item"><h4>${isAr ? '2. آلية التواصل عبر طرف ثالث (واتساب)' : '2. Third-Party Communication (WhatsApp)'}</h4><p>${isAr ? 'عند إرسال استفسارك عبر النموذج، يتم توجيه بيانات رسالتك مباشرة إلى تطبيق واتساب للتواصل الفوري مع فريق خدمة العملاء دون تخزينها في قواعد بيانات خارجية، وتخضع المراسلات اللاحقة لسياسة الخصوصية الخاصة بتطبيق واتساب.' : 'When submitting an inquiry, your message details are routed directly to WhatsApp for immediate customer service response without being stored on external web servers. Subsequent chats are governed by WhatsApp’s privacy policy.'}</p></div>
+                    <div class="legal-section-item"><h4>${isAr ? '3. تفضيلات التصفح والتخزين المحلي' : '3. Browsing Preferences & Local Storage'}</h4><p>${isAr ? 'يستخدم الموقع ذاكرة المتصفح المحلية (Local Storage) لحفظ اختيارك للغة العرض (العربية أو الإنجليزية) ومظهر الصفحة (النهاري أو الليلي) فقط لتحسين تجربتك في الزيارات القادمة، ولا نستخدم أي ملفات تعريف ارتباط للتتبع الإعلاني أو مشاركة البيانات مع جهات تسويقية.' : 'This site uses browser Local Storage solely to remember your display language (Arabic/English) and theme mode (Light/Dark) to enhance future visits. We do not use advertising tracking cookies or share data with marketing third parties.'}</p></div>
+                    <div class="legal-section-item"><h4>${isAr ? '4. حقوق المستخدم وتحديث السياسة' : '4. User Rights & Policy Updates'}</h4><p>${isAr ? 'يحق لك في أي وقت طلب إنهاء التواصل أو حذف سجل محادثتك معنا عبر واتساب. كما تحتفظ إدارة ملذّة بحق تحديث بنود هذه السياسة بما يتوافق مع تطوير خدماتنا.' : 'You have the right at any time to request ending communication or deleting your chat history with us on WhatsApp. Malazza management reserves the right to update this policy as our services evolve.'}</p></div>`;
             } else {
                 contentEl.innerHTML = `
                     <button class="icon-btn" onclick="closeLegalModal()" style="position: absolute; top: 18px; ${isAr ? 'left: 18px;' : 'right: 18px;'}"><i class="fa-solid fa-xmark"></i></button>
                     <div style="margin-bottom: 18px;"><span class="eyebrow-label">${isAr ? 'اتفاقية الاستخدام' : 'Service Agreement'}</span><h3 style="font-size: 1.3rem;">${isAr ? 'الشروط والأحكام - ملذّة (Malazza)' : 'Terms & Conditions - Malazza'}</h3></div>
-                    <div class="legal-section-item"><h4>${isAr ? '1. جودة المنتجات والتبريد (-18°C)' : '1. Product Quality & Cold-Chain (-18°C)'}</h4><p>${isAr ? 'تُجهز جميع منتجات دجاج ملذّة وفق المواصفات القياسية المصرية وتُحفظ مجمدة عند درجة -18 تحت الصفر للحفاظ على الطزاجة والجودة.' : 'All Malazza chicken products are prepared to Egyptian Standard Specifications and kept frozen at -18°C to preserve freshness and quality.'}</p></div>
-                    <div class="legal-section-item"><h4>${isAr ? '2. إرشادات الحفظ والطهي' : '2. Storage & Cooking Guidelines'}</h4><p>${isAr ? 'يُحفظ المنتج مجمداً عند -18°C ويُطهى جيداً وفق التعليمات الموضحة لكل تتبيلة.' : 'Keep frozen at -18°C and cook thoroughly following the instructions provided for each marinade.'}</p></div>`;
+                    <div class="legal-section-item"><h4>${isAr ? '1. طبيعة الموقع والخدمات المعروضة' : '1. Nature of the Website'}</h4><p>${isAr ? 'موقع ملذّة (Malazza) هو كتالوج تعريفي لعرض أصناف الدجاج الكامل المتبل، مكوناتها الطبيعية، قيمها الغذائية، وطرق تحضيرها، ولا يمثل منصة دفع إلكتروني مباشر. الصور المعروضة للمنتجات هي لأغراض التوضيح والتقديم.' : 'The Malazza website serves as an informational catalog showcasing marinated whole chicken varieties, natural ingredients, nutrition facts, and cooking methods, and does not process online payments. Product images are for illustrative and serving presentation purposes.'}</p></div>
+                    <div class="legal-section-item"><h4>${isAr ? '2. معايير التصنيع والتراخيص المعتمدة' : '2. Manufacturing Standards & Licensing'}</h4><p>${isAr ? 'تُجهز جميع منتجات دجاج ملذّة في مصنع وادي النيل للحوم والدواجن المصنعة (بيلا - كفر الشيخ) طبقاً للمواصفات القياسية المصرية (3493/2021)، ومن دواجن مزارعنا المغذاة على أعلاف نباتية والمذبوحة وفقاً للشريعة الإسلامية (حلال 100%) وخالية تماماً من المواد الحافظة والألوان الصناعية.' : 'All Malazza chicken products are prepared at Wadi El Nile Meat & Processed Poultry Factory (Biyala - Kafr El Sheikh) in compliance with Egyptian Standard Specifications (3493/2021), sourced from our vegetarian-fed farms, slaughtered according to Islamic Sharia (100% Halal), and completely free from preservatives and artificial colors.'}</p></div>
+                    <div class="legal-section-item"><h4>${isAr ? '3. شروط الحفظ والتخزين وإخلاء المسؤولية' : '3. Storage Conditions & Liability Disclaimer'}</h4><p>${isAr ? 'المنتج صالح لمدة 3 شهور من تاريخ الإنتاج المدون على العبوة بشرط الحفظ مجمداً باستمرار عند درجة حرارة -18 درجة مئوية تحت الصفر. يُحظر تماماً إعادة تجميد المنتج بعد إذابته، وتُخلي الشركة مسؤوليتها القانونية عن أي تلف أو تغير في الجودة ناتج عن سوء التخزين أو التداول بعد الشراء.' : 'The product is valid for 3 months from the production date printed on the pack provided it is kept continuously frozen at -18°C. Refreezing after thawing is strictly prohibited, and the company disclaims any liability for spoilage or quality changes resulting from improper storage or handling after purchase.'}</p></div>
+                    <div class="legal-section-item"><h4>${isAr ? '4. تنويه مسببات الحساسية والقيم الغذائية' : '4. Allergens & Nutrition Disclaimer'}</h4><p>${isAr ? 'القيم الغذائية الموضحة لكل 100 جرام هي قيم استرشادية. قد تحتوي بعض التتبيلات على مكونات طبيعية (مثل الزبادي، الصويا، زيت السمسم، أو حليب جوز الهند) قد تسبب الحساسية لبعض الأفراد؛ لذا يُرجى مراجعة قائمة المكونات الخاصة بكل تتبيلة قبل الطهي والاستهلاك.' : 'Nutrition values listed per 100g are indicative guidelines. Certain marinades contain natural ingredients (such as yogurt, soy, sesame oil, or coconut milk) that may cause allergic reactions in sensitive individuals; please review each marinade’s ingredient list prior to cooking and consumption.'}</p></div>
+                    <div class="legal-section-item"><h4>${isAr ? '5. حقوق الملكية الفكرية' : '5. Intellectual Property Rights'}</h4><p>${isAr ? 'جميع العلامات التجارية، الشعارات، التصميمات، النصوص، والصور الخاصة بعلامة "ملذّة - Malazza" هي ملكية فكرية حصرية محفوظة للشركة المالكة، ويُحظر نسخها أو إعادة نشرها أو استخدامها لأغراض تجارية دون موافقة كتابية مسبقة.' : 'All trademarks, logos, packaging designs, texts, and images associated with "Malazza" are the exclusive intellectual property of the owning company. Copying, republishing, or commercial use without prior written consent is strictly prohibited.'}</p></div>`;
             }
             document.getElementById('legalModal').classList.add('open');
         }
