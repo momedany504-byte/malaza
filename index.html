@@ -22,7 +22,7 @@
             --accent-secondary: #E53322;
             --accent-secondary-light: rgba(229, 51, 34, 0.09);
             --border-color: rgba(20, 39, 68, 0.11);
-            --header-bg: rgba(255, 255, 255, 0.9);
+            --header-bg: rgba(255, 255, 255, 0.92);
             --card-shadow: 0 8px 26px rgba(20, 39, 68, 0.05);
             --card-shadow-hover: 0 14px 36px rgba(20, 39, 68, 0.11);
             --radius-sm: 10px;
@@ -63,13 +63,13 @@
             overflow-x: hidden;
             transition: background-color var(--transition-normal), color var(--transition-normal);
         }
-        @media (max-width: 768px) { body { padding-bottom: 86px; } }
 
         a { color: inherit; text-decoration: none; }
         button { font-family: inherit; border: none; background: none; cursor: pointer; color: inherit; }
         img { max-width: 100%; display: block; }
 
         .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+        @media (max-width: 480px) { .container { padding: 0 14px; } }
         .hero-h1, .promo-display { font-family: 'Lalezar', 'Cairo', sans-serif; font-weight: 400; letter-spacing: 0.2px; }
 
         /* Brand Loading Screen */
@@ -96,15 +96,25 @@
         .loader-slogan-text span { color: #E53322; }
         @keyframes spinLoader { to { transform: rotate(360deg); } }
 
-        /* Rooster Comb Signature Motifs */
-        .comb-letter-wrap { position: relative; display: inline-block; }
+        /* Rooster Comb Signature Motifs (Connected Word + Comb as Taa Marbuta Dots) */
+        .comb-word-wrap { position: relative; display: inline-block; }
         .comb-dots-svg {
-            position: absolute; top: -0.34em; left: 50%; transform: translateX(-50%) rotate(-6deg);
-            width: 0.62em; height: auto; pointer-events: none;
+            position: absolute;
+            top: -0.25em;
+            left: 0.01em;
+            transform: rotate(-6deg);
+            width: 0.55em;
+            height: auto;
+            pointer-events: none;
         }
         .comb-e-svg {
-            position: absolute; top: -0.3em; right: -0.08em; transform: scaleX(-1) rotate(-8deg);
-            width: 0.56em; height: auto; pointer-events: none;
+            position: absolute;
+            top: -0.28em;
+            right: -0.05em;
+            transform: scaleX(-1) rotate(-8deg);
+            width: 0.54em;
+            height: auto;
+            pointer-events: none;
         }
         .btn-comb-peek { position: relative; overflow: visible; }
         .btn-comb-peek .peek-comb {
@@ -116,33 +126,76 @@
         .btn-comb-peek:hover .peek-comb { opacity: 1; transform: translateY(0) rotate(8deg) scale(1); }
         [dir="ltr"] .btn-comb-peek:hover .peek-comb { transform: translateY(0) scaleX(-1) rotate(8deg) scale(1); }
 
-        /* Top Utility Bar (Non-sticky, hides on scroll) */
+        /* Decorative Section Divider with Red Rooster Comb */
+        .comb-section-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin: 4px auto 34px;
+            max-width: 540px;
+            padding: 0 20px;
+        }
+        .comb-section-divider::before,
+        .comb-section-divider::after {
+            content: '';
+            flex: 1;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, rgba(20, 39, 68, 0.16), rgba(229, 51, 34, 0.4), rgba(20, 39, 68, 0.16), transparent);
+        }
+        [data-theme="dark"] .comb-section-divider::before,
+        [data-theme="dark"] .comb-section-divider::after {
+            background: linear-gradient(90deg, transparent, rgba(253, 246, 227, 0.15), rgba(229, 51, 34, 0.55), rgba(253, 246, 227, 0.15), transparent);
+        }
+        .comb-section-divider svg {
+            width: 28px;
+            height: auto;
+            flex-shrink: 0;
+            transform: rotate(-6deg);
+        }
+
+        /* Top Utility Bar */
         .top-utility-bar { background: #142744; color: #FDF6E3; font-size: 0.78rem; padding: 6px 0; border-bottom: 2px solid #E53322; }
         .utility-inner { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
         .utility-links { display: flex; align-items: center; gap: 10px; }
         .utility-link { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; padding: 3px 9px; border-radius: 6px; transition: background var(--transition-fast); }
         .utility-link:hover { background: rgba(253, 246, 227, 0.14); }
 
-        /* Main Header */
+        /* Main Header (Unified Top Navigation for Desktop & Mobile) */
         .main-header { position: sticky; top: 0; z-index: 1000; background: var(--header-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-color); box-shadow: 0 2px 18px rgba(20, 39, 68, 0.04); }
-        .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 74px; }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 68px; }
         .logo { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
-        .brand-logo-img { width: 50px; height: 50px; border-radius: 14px; object-fit: cover; border: 2px solid #E53322; background: var(--bg-tertiary); }
+        .brand-logo-img { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; border: 2px solid #E53322; background: var(--bg-tertiary); }
 
-        .primary-nav { display: flex; align-items: center; gap: 28px; }
-        .nav-item { position: relative; height: 74px; display: flex; align-items: center; }
-        .nav-btn { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 8px 2px; font-weight: 700; font-size: 0.94rem; color: var(--text-secondary); transition: color var(--transition-fast); }
+        .primary-nav { display: flex; align-items: center; gap: 26px; }
+        .nav-item { position: relative; height: 68px; display: flex; align-items: center; }
+        .nav-btn { position: relative; display: inline-flex; align-items: center; gap: 5px; padding: 8px 2px; font-weight: 700; font-size: 0.94rem; color: var(--text-secondary); white-space: nowrap; transition: color var(--transition-fast); }
         .nav-btn::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 3px; border-radius: 99px; background: #E53322; transform: scaleX(0); transform-origin: center; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
         .nav-btn:hover, .nav-btn.active { color: var(--accent-primary); }
         .nav-btn.active { font-weight: 800; }
         .nav-btn.active::after, .nav-item:hover .nav-btn::after { transform: scaleX(1); }
-        .nav-chevron { font-size: 0.68rem; opacity: 0.75; transition: transform 0.25s ease; }
+        .nav-chevron { font-size: 0.65rem; opacity: 0.75; transition: transform 0.25s ease; }
         .nav-item:hover .nav-chevron { transform: rotate(180deg); color: #E53322; }
 
-        /* Mega Menu */
+        @media (max-width: 768px) {
+            .header-inner { height: 62px; gap: 6px; }
+            .brand-logo-img { width: 38px; height: 38px; border-radius: 10px; }
+            .primary-nav { gap: 13px; }
+            .nav-item { height: 62px; }
+            .nav-btn { font-size: 0.8rem; }
+            .nav-chevron { display: none; }
+        }
+        @media (max-width: 370px) {
+            .primary-nav { gap: 9px; }
+            .nav-btn { font-size: 0.75rem; }
+        }
+
+        /* Mega Menu (Desktop Hover) */
         .mega-menu { position: absolute; top: calc(100% + 4px); right: -40px; width: 540px; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); box-shadow: var(--card-shadow-hover); padding: 18px; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1); z-index: 1050; }
         [dir="ltr"] .mega-menu { right: auto; left: -40px; }
-        .nav-item:hover .mega-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        @media (min-width: 961px) {
+            .nav-item:hover .mega-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        }
         .mega-flavors-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .mega-flavor-item { display: flex; align-items: center; gap: 11px; padding: 8px 10px; border-radius: 12px; background: var(--bg-primary); border: 1px solid transparent; text-align: start; transition: all var(--transition-fast); }
         .mega-flavor-item:hover { border-color: rgba(229, 51, 34, 0.35); background: var(--bg-tertiary); transform: translateY(-2px); }
@@ -153,41 +206,23 @@
         .mega-all-link:hover { gap: 11px; }
 
         /* Search */
-        .header-search { position: relative; flex: 1; max-width: 260px; }
-        .header-search input { width: 100%; padding: 9px 38px 9px 14px; border-radius: 99px; border: 1px solid var(--border-color); background: var(--bg-tertiary); color: var(--text-primary); font-family: inherit; font-size: 0.82rem; transition: all var(--transition-fast); }
-        [dir="ltr"] .header-search input { padding: 9px 14px 9px 38px; }
+        .header-search { position: relative; flex: 1; max-width: 250px; }
+        .header-search input { width: 100%; padding: 8px 36px 8px 14px; border-radius: 99px; border: 1px solid var(--border-color); background: var(--bg-tertiary); color: var(--text-primary); font-family: inherit; font-size: 0.8rem; transition: all var(--transition-fast); }
+        [dir="ltr"] .header-search input { padding: 8px 14px 8px 36px; }
         .header-search input:focus { outline: none; border-color: #E53322; background: var(--bg-secondary); box-shadow: 0 0 0 3px var(--accent-secondary-light); }
-        .header-search .search-ico { position: absolute; top: 50%; right: 14px; transform: translateY(-50%); color: var(--text-muted); font-size: 0.82rem; }
-        [dir="ltr"] .header-search .search-ico { right: auto; left: 14px; }
+        .header-search .search-ico { position: absolute; top: 50%; right: 13px; transform: translateY(-50%); color: var(--text-muted); font-size: 0.8rem; }
+        [dir="ltr"] .header-search .search-ico { right: auto; left: 13px; }
         .search-results-dropdown { position: absolute; top: calc(100% + 8px); left: 0; right: 0; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--card-shadow-hover); max-height: 340px; overflow-y: auto; display: none; z-index: 1020; }
         .search-results-dropdown.open { display: block; }
         .search-result-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--border-color); cursor: pointer; }
         .search-result-row:hover { background: var(--accent-light); }
+        @media (max-width: 960px) { .header-search { display: none; } }
 
-        .header-actions { display: flex; align-items: center; gap: 10px; }
-        .icon-btn { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--bg-tertiary); border: 1px solid var(--border-color); color: var(--text-primary); position: relative; flex-shrink: 0; transition: all var(--transition-fast); }
+        /* Compact Header Action Icons (Cart & Wishlist) */
+        .header-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+        .icon-btn { width: 35px; height: 35px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: var(--bg-tertiary); border: 1px solid var(--border-color); color: var(--text-primary); font-size: 0.88rem; position: relative; flex-shrink: 0; transition: all var(--transition-fast); }
         .icon-btn:hover { border-color: #E53322; color: #E53322; transform: translateY(-1px); }
-        .badge-count { position: absolute; top: -5px; right: -5px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 99px; background: #E53322; color: #FDF6E3; font-size: 0.68rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
-
-        @media (max-width: 1120px) { .primary-nav { display: none; } .header-search { max-width: 220px; } }
-        @media (max-width: 640px) { .header-search { display: none; } }
-
-        /* Floating Pill Mobile Bottom Nav (4 items) */
-        .mobile-bottom-nav {
-            display: none; position: fixed; bottom: 14px; left: 16px; right: 16px; height: 64px;
-            background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 99px;
-            z-index: 1050; justify-content: space-around; align-items: center; padding: 0 10px;
-            box-shadow: 0 10px 30px rgba(20, 39, 68, 0.16); backdrop-filter: blur(12px);
-        }
-        [data-theme="dark"] .mobile-bottom-nav { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55); }
-        @media (max-width: 768px) { .mobile-bottom-nav { display: flex; } }
-        .bottom-nav-item {
-            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-            font-size: 0.72rem; font-weight: 700; color: var(--text-muted); padding: 7px 14px;
-            border-radius: 99px; transition: all var(--transition-fast);
-        }
-        .bottom-nav-item i { font-size: 1.08rem; }
-        .bottom-nav-item.active { background: var(--accent-secondary-light); color: #E53322; font-weight: 800; }
+        .badge-count { position: absolute; top: -4px; right: -4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px; background: #E53322; color: #FDF6E3; font-size: 0.62rem; font-weight: 800; display: flex; align-items: center; justify-content: center; line-height: 1; }
 
         /* Buttons */
         .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border-radius: var(--radius-md); font-weight: 700; font-size: 0.88rem; transition: all var(--transition-fast); cursor: pointer; }
@@ -202,7 +237,7 @@
         .btn-secondary { background: var(--bg-secondary); color: var(--accent-primary); border: 1.5px solid var(--border-color); }
         .btn-secondary:hover { border-color: var(--accent-primary); background: var(--accent-light); }
         .btn-sm { padding: 7px 14px; font-size: 0.8rem; border-radius: var(--radius-sm); }
-        .btn-lg { padding: 14px 28px; font-size: 0.96rem; }
+        .btn-lg { padding: 13px 26px; font-size: 0.95rem; }
 
         /* Location Pin */
         .address-input-row { display: flex; gap: 8px; align-items: stretch; }
@@ -234,9 +269,9 @@
         .spa-view.active { display: block; }
         @keyframes viewFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Hero Section & Clean Editorial Mini Cards (No AI Icons) */
-        .hero-section { padding: 48px 0 56px; background: radial-gradient(circle at 18% 20%, rgba(229, 51, 34, 0.05) 0%, transparent 48%), radial-gradient(circle at 82% 80%, rgba(20, 39, 68, 0.05) 0%, transparent 48%); }
-        @media (max-width: 768px) { .hero-section { padding: 28px 0 38px; } }
+        /* Hero Section (Seamless Single Background Color) */
+        .hero-section { padding: 48px 0 38px; background: transparent; }
+        @media (max-width: 768px) { .hero-section { padding: 28px 0 26px; } }
         .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
         @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 28px; } }
         .hero-h1 { font-size: clamp(2.15rem, 6.2vw, 3.75rem); line-height: 1.24; margin-bottom: 16px; }
@@ -254,13 +289,8 @@
             margin-top: 28px;
         }
         @media (max-width: 600px) {
-            .hero-mini-cards {
-                grid-template-columns: 1fr 1fr;
-                gap: 10px;
-            }
-            .hero-mini-card.span-mobile {
-                grid-column: 1 / -1;
-            }
+            .hero-mini-cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .hero-mini-card.span-mobile { grid-column: 1 / -1; }
         }
         .hero-mini-card {
             position: relative;
@@ -277,12 +307,8 @@
             gap: 4px;
             transition: transform var(--transition-fast), border-color var(--transition-fast);
         }
-        .hero-mini-card.accent-red {
-            border-top-color: #E53322;
-        }
-        @media (max-width: 960px) {
-            .hero-mini-card { align-items: center; text-align: center; }
-        }
+        .hero-mini-card.accent-red { border-top-color: #E53322; }
+        @media (max-width: 960px) { .hero-mini-card { align-items: center; text-align: center; } }
         .hero-mini-card:hover { transform: translateY(-2px); border-color: rgba(229, 51, 34, 0.4); }
         .hero-stat-val { font-size: 1.42rem; font-weight: 900; color: var(--accent-primary); line-height: 1.15; letter-spacing: -0.3px; }
         .hero-stat-val.red { color: #E53322; }
@@ -293,8 +319,8 @@
         .hero-showcase-inner img { width: 100%; height: 100%; object-fit: cover; }
 
         /* Flash Sale Banner */
-        .flash-banner { background: #142744; color: #FDF6E3; border-radius: var(--radius-lg); padding: 30px 34px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 22px; box-shadow: var(--card-shadow-hover); border-inline-start: 6px solid #E53322; }
-        @media (max-width: 640px) { .flash-banner { padding: 24px 20px; text-align: center; justify-content: center; border-inline-start: none; border-top: 6px solid #E53322; } }
+        .flash-banner { background: #142744; color: #FDF6E3; border-radius: var(--radius-lg); padding: 30px 34px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 22px; box-shadow: var(--card-shadow-hover); border: 1px solid rgba(253, 246, 227, 0.14); }
+        @media (max-width: 640px) { .flash-banner { padding: 24px 20px; text-align: center; justify-content: center; } }
         .countdown-boxes { display: flex; gap: 10px; justify-content: center; }
         .time-box { background: rgba(253, 246, 227, 0.08); border: 1px solid rgba(253, 246, 227, 0.18); border-radius: 12px; padding: 10px 15px; text-align: center; min-width: 66px; }
         .time-val { font-size: 1.45rem; font-weight: 900; color: #FDF6E3; line-height: 1.1; }
@@ -303,7 +329,7 @@
         /* Catalog & Product Cards */
         .catalog-layout { display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: start; }
         @media (max-width: 960px) { .catalog-layout { grid-template-columns: 1fr; } }
-        .filter-sidebar { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 20px; position: sticky; top: 92px; box-shadow: var(--card-shadow); }
+        .filter-sidebar { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 20px; position: sticky; top: 86px; box-shadow: var(--card-shadow); }
         @media (max-width: 960px) { .filter-sidebar { position: static; } }
         .filter-block { padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--border-color); }
         .filter-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
@@ -328,7 +354,7 @@
         .p-badge.spice { background: #E53322; color: #FDF6E3; }
         .card-hover-actions { position: absolute; top: 10px; left: 10px; display: flex; flex-direction: column; gap: 6px; z-index: 2; }
         [dir="ltr"] .card-hover-actions { left: auto; right: 10px; }
-        .mini-circle-btn { width: 34px; height: 34px; border-radius: 50%; background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; box-shadow: var(--card-shadow); transition: all var(--transition-fast); }
+        .mini-circle-btn { width: 32px; height: 32px; border-radius: 50%; background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; box-shadow: var(--card-shadow); transition: all var(--transition-fast); }
         .mini-circle-btn:hover { background: #142744; color: #FDF6E3; border-color: #142744; }
         .mini-circle-btn.active { background: #E53322; color: #FDF6E3; border-color: #E53322; }
         .product-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
@@ -344,17 +370,12 @@
         .cooking-method-row { display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border-radius: 10px; background: var(--bg-secondary); border: 1px solid var(--border-color); font-size: 0.8rem; line-height: 1.55; }
         .cooking-method-row i { color: #E53322; margin-top: 3px; flex-shrink: 0; }
 
-        /* Grids & Timer */
+        /* Grids */
         .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
         .quickview-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; align-items: center; }
         .checkout-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         @media (max-width: 860px) { .split-grid, .quickview-grid { grid-template-columns: 1fr; } }
         @media (max-width: 520px) { .checkout-two-col { grid-template-columns: 1fr; gap: 0; } }
-        .timer-card { background: var(--bg-secondary); border: 1px solid var(--border-color); border-top: 5px solid #E53322; border-radius: var(--radius-lg); padding: 30px; max-width: 640px; margin: 0 auto; box-shadow: var(--card-shadow); }
-        @media (max-width: 480px) { .timer-card { padding: 22px 16px; } }
-        .timer-display { font-size: clamp(2.6rem, 8vw, 3.4rem); font-weight: 900; font-variant-numeric: tabular-nums; color: #E53322; text-align: center; margin: 16px 0; }
-        .timer-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-        .timer-actions .btn { flex: 1; min-width: 120px; }
 
         /* Forms & Payment */
         .form-group { margin-bottom: 14px; }
@@ -377,7 +398,7 @@
         .legal-section-item p { color: var(--text-secondary); font-size: 0.86rem; }
 
         /* Toast & Footer */
-        .toast-stack { position: fixed; bottom: 92px; right: 16px; left: 16px; z-index: 1400; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none; }
+        .toast-stack { position: fixed; bottom: 24px; right: 16px; left: 16px; z-index: 1400; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none; }
         .toast-item { background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color); border-inline-start: 4px solid #E53322; padding: 12px 16px; border-radius: var(--radius-md); box-shadow: var(--card-shadow-hover); display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.85rem; max-width: 100%; pointer-events: auto; }
         .site-footer { background: var(--bg-secondary); border-top: 3px solid #E53322; padding: 48px 0 28px; margin-top: auto; }
         .footer-cols { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 32px; margin-bottom: 32px; }
@@ -423,7 +444,7 @@
         </div>
     </div>
 
-    <!-- 2. Main Header -->
+    <!-- 2. Main Header (3 Unified Links on Desktop & Mobile + Compact Cart/Wishlist Icons) -->
     <header class="main-header">
         <div class="container header-inner">
             <a href="#home" class="logo" onclick="navigateTo('home'); return false;">
@@ -452,12 +473,6 @@
                             </button>
                         </div>
                     </div>
-                </div>
-
-                <div class="nav-item">
-                    <button class="nav-btn" data-route="recipes" onclick="navigateTo('recipes')">
-                        <span data-i18n="navRecipes">مؤقت الطهي</span>
-                    </button>
                 </div>
 
                 <div class="nav-item">
@@ -496,19 +511,19 @@
                 <div class="container hero-grid">
                     <div>
                         <div class="eyebrow-label hero-eyebrow" data-i18n="heroTag">تجميد سريع يحفظ الطزاجة 100%</div>
-                        <h1 class="hero-h1" data-i18n="heroHeading">تتبيلات المطاعم الشهيـ<span class="comb-letter-wrap">ه<svg class="comb-dots-svg" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg></span> <span class="highlight-red">جاهزة للطهي في مطبخك</span></h1>
+                        <h1 class="hero-h1" data-i18n="heroHeading">تتبيلات المطاعم <span class="comb-word-wrap">الشهيه<svg class="comb-dots-svg" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg></span> <span class="highlight-red">جاهزة للطهي في مطبخك</span></h1>
                         <p class="hero-p" data-i18n="heroSub">دجاج ملذّة الكامل المتبل مُجهز بـ 6 خلطات طبيعية متنوعة من البري بري والتندوري وحتى العسل الحار والتتبيلة العربية، للشوي أو الفرن بدون أي مواد حافظة.</p>
                         <div class="hero-btns">
                             <button class="btn btn-accent btn-lg btn-comb-peek" onclick="scrollToHomeMenu()">
                                 <svg class="peek-comb" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>
                                 <span data-i18n="ctaShop">اختر تتبيلتك</span>
                             </button>
-                            <button class="btn btn-secondary btn-lg" onclick="navigateTo('recipes')">
-                                <span data-i18n="ctaTimer">مؤقت الطهي</span>
+                            <button class="btn btn-secondary btn-lg" onclick="navigateTo('about')">
+                                <span data-i18n="ctaQuality">معايير الجودة</span>
                             </button>
                         </div>
 
-                        <!-- Editorial 3 Mini Feature Cards (Clean Typography, No AI Icons) -->
+                        <!-- Editorial 3 Mini Feature Cards -->
                         <div class="hero-mini-cards">
                             <div class="hero-mini-card">
                                 <div class="hero-stat-val">6</div>
@@ -536,6 +551,13 @@
                     </div>
                 </div>
             </section>
+
+            <!-- Decorative Rooster Comb Divider -->
+            <div class="comb-section-divider" aria-hidden="true">
+                <svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/>
+                </svg>
+            </div>
 
             <!-- Flash Sale Countdown -->
             <section class="container" style="margin-bottom: 44px;">
@@ -625,40 +647,7 @@
             </section>
         </div>
 
-        <!-- View 3: Cooking Timer -->
-        <div id="view-recipes" class="spa-view">
-            <section class="container section-pad" style="padding-top: 28px;">
-                <div class="section-head" style="justify-content: center; text-align: center;">
-                    <div style="display: flex; flex-direction: column; align-items: center;">
-                        <span class="eyebrow-label centered" data-i18n="recTag">مطبخ ملذّة</span>
-                        <h2 class="section-title" data-i18n="recTitle">دليل التسوية ومؤقت الطهي لجميع التتبيلات</h2>
-                    </div>
-                </div>
-
-                <div class="timer-card">
-                    <h3 style="margin-bottom: 10px; font-size: 1.25rem; font-weight: 800; text-align: center;" data-i18n="timerTitle">مؤقت التسوية الموحد</h3>
-                    <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px; text-align: center;" data-i18n="timerDesc">طريقة التسوية ثابتة لجميع تتبيلات ملذّة الستة — اختر وسيلة الطهي لضبط المؤقت:</p>
-                    <div class="form-group">
-                        <select id="timerPresetSelect" class="form-control" style="white-space: normal; height: auto; line-height: 1.5;" onchange="setTimerPreset()">
-                            <option value="2700|180°C|40 - 55 دقيقة" data-i18n="presetOven">الفرن • درجة حرارة 180°C لمدة من 40 إلى 55 دقيقة</option>
-                            <option value="1320|190°C (نار متوسطة)|20 - 25 دقيقة مع التقليب على الوجهين" data-i18n="presetPan">الطاسة • درجة حرارة 190°C على نار متوسطة لمدة من 20 إلى 25 دقيقة مع التقليب</option>
-                            <option value="1440|200°C|20 - 28 دقيقة حسب نوع القلاية ثم القلب على الوجهين" data-i18n="presetAir">القلاية الهوائية • درجة حرارة 200°C لمدة من 20 إلى 28 دقيقة ثم القلب على الوجهين</option>
-                        </select>
-                    </div>
-                    <div style="text-align: center; font-weight: 700; color: var(--accent-primary); font-size: 0.88rem; line-height: 1.6;" id="timerTempLabel"></div>
-                    <div class="timer-display" id="timerClock">45:00</div>
-                    <div class="timer-actions">
-                        <button class="btn btn-accent btn-comb-peek" id="timerStartBtn" onclick="toggleCookTimer()">
-                            <svg class="peek-comb" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>
-                            <i class="fa-solid fa-play"></i> <span data-i18n="startTimer">ابدأ المؤقت</span>
-                        </button>
-                        <button class="btn btn-secondary" onclick="resetCookTimer()"><i class="fa-solid fa-rotate-right"></i> <span data-i18n="resetTimer">إعادة</span></button>
-                    </div>
-                </div>
-            </section>
-        </div>
-
-        <!-- View 4: About, Quality & Contact -->
+        <!-- View 3: About, Quality & Contact -->
         <div id="view-about" class="spa-view">
             <section class="container section-pad" style="padding-top: 28px;">
                 <div class="section-head">
@@ -757,13 +746,12 @@
                     <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; color: var(--text-secondary);">
                         <button style="text-align: start;" onclick="navigateTo('home')" data-i18n="navHome">الرئيسية</button>
                         <button style="text-align: start;" onclick="navigateTo('shop')" data-i18n="navShop">المنيو</button>
-                        <button style="text-align: start;" onclick="navigateTo('recipes')" data-i18n="navRecipes">مؤقت الطهي</button>
+                        <button style="text-align: start;" onclick="navigateTo('about')" data-i18n="navAbout">الجودة وتواصل</button>
                     </div>
                 </div>
                 <div>
                     <h4 style="margin-bottom: 12px; color: var(--accent-primary); font-size: 0.95rem;" data-i18n="footerHelp">خدمات العملاء</h4>
                     <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; color: var(--text-secondary);">
-                        <button style="text-align: start;" onclick="navigateTo('about')" data-i18n="navAbout">الجودة وتواصل</button>
                         <button style="text-align: start;" onclick="openWishlistDrawer()" data-i18n="myWishlist">المفضلة</button>
                         <button style="text-align: start;" onclick="openCartDrawer()" data-i18n="cartTitle">سلة التسوق</button>
                         <button style="text-align: start;" onclick="openLegalModal('privacy')" data-i18n="privacyPolicy">سياسة الخصوصية</button>
@@ -797,26 +785,6 @@
             </div>
         </div>
     </footer>
-
-    <!-- Floating Pill Mobile Bottom Navigation (4 Items Only) -->
-    <nav class="mobile-bottom-nav" aria-label="قائمة الجوال السفلية">
-        <button class="bottom-nav-item active" data-route="home" onclick="navigateTo('home')">
-            <i class="fa-solid fa-house"></i>
-            <span data-i18n="navHome">الرئيسية</span>
-        </button>
-        <button class="bottom-nav-item" data-route="shop" onclick="navigateTo('shop')">
-            <i class="fa-solid fa-store"></i>
-            <span data-i18n="navShop">المنيو</span>
-        </button>
-        <button class="bottom-nav-item" data-route="recipes" onclick="navigateTo('recipes')">
-            <i class="fa-solid fa-fire-burner"></i>
-            <span data-i18n="recipesShort">المؤقت</span>
-        </button>
-        <button class="bottom-nav-item" data-route="about" onclick="navigateTo('about')">
-            <i class="fa-solid fa-award"></i>
-            <span data-i18n="navAboutShort">الجودة</span>
-        </button>
-    </nav>
 
     <!-- Cart Sidebar Drawer -->
     <div class="drawer-overlay" id="cartOverlay" onclick="closeCartDrawer()"></div>
@@ -1041,14 +1009,13 @@
         const i18n = {
             ar: {
                 brand: 'ملذّة', navHome: 'الرئيسية', navShop: 'المنيو',
-                navRecipes: 'مؤقت الطهي', recipesShort: 'المؤقت',
-                navAbout: 'الجودة وتواصل', navAboutShort: 'الجودة',
+                navAbout: 'الجودة وتواصل',
                 megaNote: 'دجاج كامل متبل جاهز للطهي', viewFullMenu: 'عرض المنيو الكامل',
                 searchHint: 'ابحث بالتتبيلة أو المكونات...', myWishlist: 'قائمة المفضلة',
                 heroTag: 'تجميد سريع يحفظ الطزاجة 100%',
-                heroHeading: `تتبيلات المطاعم الشهيـ<span class="comb-letter-wrap">ه${COMB_DOTS_SVG_HTML}</span> <span class="highlight-red">جاهزة للطهي في مطبخك</span>`,
+                heroHeading: `تتبيلات المطاعم <span class="comb-word-wrap">الشهيه${COMB_DOTS_SVG_HTML}</span> <span class="highlight-red">جاهزة للطهي في مطبخك</span>`,
                 heroSub: 'دجاج ملذّة الكامل المتبل مُجهز بـ 6 خلطات طبيعية متنوعة من البري بري والتندوري وحتى العسل الحار والتتبيلة العربية، للشوي أو الفرن بدون أي مواد حافظة.',
-                ctaShop: 'اختر تتبيلتك', ctaTimer: 'مؤقت الطهي',
+                ctaShop: 'اختر تتبيلتك', ctaQuality: 'معايير الجودة',
                 stat1: 'تتبيلات عالمية وعربية', stat2Big: 'إنتاجنا', stat2: 'دواجن من مزارعنا الخاصة', stat3: 'حلال وبدون مواد حافظة',
                 flashTag: 'عروض نهاية الأسبوع', flashTitle: 'توصيل مبرد مجاني على الطلبات فوق 500 ج.م',
                 flashSub: 'اطلب الآن واستخدم كود MALAZZA10 لخصم 10% أو FREE50 للشحن المجاني',
@@ -1060,12 +1027,6 @@
                 filterMaxPrice: 'الحد الأقصى للسعر', filterSpice: 'درجة الحرارة والنكهة',
                 spiceReg: 'نكهة متوازنة وعطرية', spiceHot: 'نكهة حارة / سويت تشيللي',
                 filterPrep: 'طريقة التسوية', prepAir: 'فرن / طاسة / قلاية هوائية',
-                recTag: 'مطبخ ملذّة', recTitle: 'دليل التسوية ومؤقت الطهي لجميع التتبيلات',
-                timerTitle: 'مؤقت التسوية الموحد', timerDesc: 'طريقة التسوية ثابتة لجميع تتبيلات ملذّة الستة — اختر وسيلة الطهي لضبط المؤقت:',
-                presetOven: 'الفرن • درجة حرارة 180°C لمدة من 40 إلى 55 دقيقة',
-                presetPan: 'الطاسة • درجة حرارة 190°C على نار متوسطة لمدة من 20 إلى 25 دقيقة مع التقليب',
-                presetAir: 'القلاية الهوائية • درجة حرارة 200°C لمدة من 20 إلى 28 دقيقة ثم القلب على الوجهين',
-                startTimer: 'ابدأ المؤقت', resetTimer: 'إعادة',
                 qualTag: 'التزامنا بالجودة', qualTitle: 'عن ملذّة، معايير الجودة والتواصل',
                 cert1Title: 'خالي تماماً من المواد الحافظة', cert1Desc: 'تتبيلات طبيعية 100% وخالية من الألوان الصناعية والمواد الحافظة.',
                 cert2Title: 'حلال 100%', cert2Desc: 'ذبح وفقاً للشريعة الإسلامية من دواجن مزارعنا المغذاة على أعلاف نباتية.',
@@ -1092,14 +1053,13 @@
             },
             en: {
                 brand: 'Malazza', navHome: 'Home', navShop: 'Menu',
-                navRecipes: 'Cooking Timer', recipesShort: 'Timer',
-                navAbout: 'Quality & Contact', navAboutShort: 'Quality',
+                navAbout: 'Quality & Contact',
                 megaNote: 'Whole marinated chicken ready to cook', viewFullMenu: 'View Full Menu',
                 searchHint: 'Search by marinade or ingredient...', myWishlist: 'My Wishlist',
                 heroTag: 'Flash-Freezing Tech - 100% Fresh',
-                heroHeading: `Signatur<span class="comb-letter-wrap">e${COMB_E_SVG_HTML}</span> Marinades <span class="highlight-red">Ready to Cook in Your Kitchen</span>`,
+                heroHeading: `<span class="comb-word-wrap">Signature${COMB_E_SVG_HTML}</span> Marinades <span class="highlight-red">Ready to Cook in Your Kitchen</span>`,
                 heroSub: 'Malazza marinated whole butterfly chicken crafted in 6 natural recipes — from Peri Peri and Tandoori to Hot Honey and Arabic style — preservative-free and ready for oven or grill.',
-                ctaShop: 'Choose Your Marinade', ctaTimer: 'Cooking Timer',
+                ctaShop: 'Choose Your Marinade', ctaQuality: 'Quality Standards',
                 stat1: 'World & Arabic Marinades', stat2Big: 'Our Farms', stat2: 'Poultry from our own farms', stat3: 'Halal & Preservative-Free',
                 flashTag: 'Weekend Flash Deals', flashTitle: 'Free Cold Delivery on Orders Over 500 EGP',
                 flashSub: 'Order now and use promo code MALAZZA10 for 10% OFF or FREE50 for free shipping',
@@ -1111,12 +1071,6 @@
                 filterMaxPrice: 'Max Price', filterSpice: 'Flavor Profile',
                 spiceReg: 'Balanced & Aromatic', spiceHot: 'Spicy / Sweet Chili',
                 filterPrep: 'Cooking Method', prepAir: 'Oven / Pan / Air Fryer',
-                recTag: 'Malazza Kitchen', recTitle: 'Cooking Guide & Timer for All Marinades',
-                timerTitle: 'Standard Cooking Timer', timerDesc: 'Cooking instructions are identical for all 6 Malazza marinades — select your appliance to start the timer:',
-                presetOven: 'Oven • 180°C for 40 to 55 minutes',
-                presetPan: 'Pan • 190°C over medium heat for 20 to 25 minutes, flipping both sides',
-                presetAir: 'Air Fryer • 200°C for 20 to 28 minutes depending on fryer, flipping halfway',
-                startTimer: 'Start Timer', resetTimer: 'Reset',
                 qualTag: 'Our Quality Promise', qualTitle: 'About Malazza, Quality & Contact',
                 cert1Title: '100% Preservative-Free', cert1Desc: 'Natural marinades completely free from artificial colors and preservatives.',
                 cert2Title: '100% Halal', cert2Desc: 'Slaughtered according to Islamic Sharia from farm-raised vegetarian-fed poultry.',
@@ -1249,7 +1203,7 @@
         function closeLegalModal() { document.getElementById('legalModal').classList.remove('open'); }
 
         function navigateTo(route, skipLoader = false) {
-            if (!['home', 'shop', 'recipes', 'about'].includes(route)) route = 'home';
+            if (!['home', 'shop', 'about'].includes(route)) route = 'home';
             const routeChanged = state.route !== route;
             if (!skipLoader && routeChanged) showBrandLoader(380);
             state.route = route;
@@ -1257,7 +1211,7 @@
             document.querySelectorAll('.spa-view').forEach(v => v.classList.remove('active'));
             const targetView = document.getElementById(`view-${route}`);
             if (targetView) targetView.classList.add('active');
-            document.querySelectorAll('.nav-btn, .bottom-nav-item').forEach(btn => {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.route === route);
             });
             if (route === 'shop') applyCatalogFilters();
@@ -1620,35 +1574,6 @@
         function openWishlistDrawer() { renderWishlistDrawer(); document.getElementById('wishDrawer').classList.add('open'); document.getElementById('wishOverlay').classList.add('open'); }
         function closeWishlistDrawer() { document.getElementById('wishDrawer').classList.remove('open'); document.getElementById('wishOverlay').classList.remove('open'); }
 
-        let timerSeconds = 2700, timerInterval = null;
-        function setTimerPreset() {
-            clearInterval(timerInterval); timerInterval = null;
-            const parts = document.getElementById('timerPresetSelect').value.split('|');
-            timerSeconds = parseInt(parts[0]);
-            const labelPrefix = state.lang === 'ar' ? 'درجة الحرارة:' : 'Temperature:';
-            document.getElementById('timerTempLabel').textContent = `${labelPrefix} ${parts[1]}${parts[2] ? ' • ' + parts[2] : ''}`;
-            updateTimerDisplay();
-        }
-        function updateTimerDisplay() {
-            const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
-            const s = String(timerSeconds % 60).padStart(2, '0');
-            document.getElementById('timerClock').textContent = `${m}:${s}`;
-        }
-        function toggleCookTimer() {
-            const isAr = state.lang === 'ar';
-            if (timerInterval) {
-                clearInterval(timerInterval); timerInterval = null;
-                document.getElementById('timerStartBtn').innerHTML = `${COMB_SVG_HTML}<i class="fa-solid fa-play"></i> ${isAr ? 'استكمال' : 'Resume'}`;
-            } else {
-                document.getElementById('timerStartBtn').innerHTML = `${COMB_SVG_HTML}<i class="fa-solid fa-pause"></i> ${isAr ? 'إيقاف مؤقت' : 'Pause'}`;
-                timerInterval = setInterval(() => {
-                    if (timerSeconds > 0) { timerSeconds--; updateTimerDisplay(); }
-                    else { clearInterval(timerInterval); timerInterval = null; showToast(isAr ? '🔔 انتهى وقت التسوية! دجاج ملذّة المتبل جاهز للتقديم الآن.' : '🔔 Cooking done! Malazza marinated chicken is ready.'); }
-                }, 1000);
-            }
-        }
-        function resetCookTimer() { setTimerPreset(); document.getElementById('timerStartBtn').innerHTML = `${COMB_SVG_HTML}<i class="fa-solid fa-play"></i> ${i18n[state.lang].startTimer}`; }
-
         const searchInput = document.getElementById('globalSearchInput');
         const searchDropdown = document.getElementById('globalSearchDropdown');
         searchInput.addEventListener('input', () => {
@@ -1676,7 +1601,7 @@
                     <div class="mega-flavor-thumb"><img src="${p.image}" alt="${lang === 'ar' ? p.shortNameAr : p.shortNameEn}"></div>
                     <div style="min-width: 0;"><div style="font-weight: 800; font-size: 0.85rem; color: var(--text-primary);">${lang === 'ar' ? p.shortNameAr : p.shortNameEn}</div><div style="font-size: 0.76rem; color: #E53322; font-weight: 700;">${formatMoney(p.price)}</div></div>
                 </button>`).join('');
-            updatePriceRangeLabel(); setTimerPreset(); renderSidebarFilters(); syncCart(); navigateTo(state.route, true);
+            updatePriceRangeLabel(); renderSidebarFilters(); syncCart(); navigateTo(state.route, true);
         }
         document.getElementById('langSwitchBtn').addEventListener('click', () => applyLanguage(state.lang === 'ar' ? 'en' : 'ar'));
 
@@ -1714,7 +1639,7 @@
             if (footerWaIcon) footerWaIcon.href = waUrl;
             if (footerWaText) footerWaText.href = waUrl;
             const initialHash = window.location.hash.replace('#', '');
-            if (['home', 'shop', 'recipes', 'about'].includes(initialHash)) state.route = initialHash;
+            if (['home', 'shop', 'about'].includes(initialHash)) state.route = initialHash;
             applyLanguage(state.lang);
             document.getElementById('wishlistBadge').textContent = state.wishlist.length;
         });
