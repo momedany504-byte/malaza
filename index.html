@@ -3,79 +3,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#142744" id="metaThemeColor">
-    <link rel="canonical" href="https://malazza.vercel.app/">
-    <meta property="og:url" content="https://malazza.vercel.app/">
-    <meta property="og:title" content="ملذّة - Malazza | كل ما لذ وطاب">
-    <title>ملذّة - Malazza | دجاج كامل متبل جاهز للطهي</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cpath d='M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z' fill='%23E53322'/%3E%3C/svg%3E">
+    <title>ملذّة | Malazza - كل ما لذ وطاب</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&family=Lalezar&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Lalezar&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        :root, [data-theme="light"] {
-            --bg-primary: #FDF6E3; --bg-secondary: #FFFFFF; --bg-tertiary: #F5ECD5;
-            --header-bg: rgba(255, 255, 255, 0.94); --text-primary: #142744; --text-secondary: #334663;
-            --text-muted: #64748B; --accent-primary: #142744; --accent-hover: #0D1B30;
-            --accent-light: rgba(20, 39, 68, 0.06); --accent-secondary: #E53322;
-            --accent-secondary-hover: #C92616; --accent-secondary-light: rgba(229, 51, 34, 0.08);
-            --accent-glow: rgba(20, 39, 68, 0.16); --border-color: rgba(20, 39, 68, 0.1);
-            --card-shadow: 0 4px 24px rgba(20, 39, 68, 0.05); --card-shadow-hover: 0 14px 32px rgba(20, 39, 68, 0.12);
-            --radius-sm: 10px; --radius-md: 16px; --radius-lg: 24px;
-            --transition-fast: 0.2s ease; --transition-normal: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        :root {
+            --bg-primary: #FDF9F0;
+            --bg-secondary: #FFFFFF;
+            --bg-tertiary: #F5EFE0;
+            --text-primary: #142744;
+            --text-secondary: #3B4D6B;
+            --text-muted: #6C7C96;
+            --accent-primary: #142744;
+            --accent-light: rgba(20, 39, 68, 0.06);
+            --accent-glow: rgba(20, 39, 68, 0.16);
+            --accent-secondary: #E53322;
+            --accent-secondary-light: rgba(229, 51, 34, 0.09);
+            --border-color: rgba(20, 39, 68, 0.11);
+            --header-bg: rgba(255, 255, 255, 0.9);
+            --card-shadow: 0 8px 26px rgba(20, 39, 68, 0.05);
+            --card-shadow-hover: 0 14px 36px rgba(20, 39, 68, 0.11);
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 22px;
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        [data-theme="dark"] {
-            --bg-primary: #0B1526; --bg-secondary: #13223B; --bg-tertiary: #1B2E4D;
-            --header-bg: rgba(19, 34, 59, 0.94); --text-primary: #FDF6E3; --text-secondary: #E6DEC8;
-            --text-muted: #A3B1C6; --accent-primary: #FDF6E3; --accent-hover: #F5ECD5;
-            --accent-light: rgba(253, 246, 227, 0.08); --accent-secondary: #E53322;
-            --accent-secondary-hover: #F04332; --accent-secondary-light: rgba(229, 51, 34, 0.16);
-            --accent-glow: rgba(229, 51, 34, 0.28); --border-color: rgba(253, 246, 227, 0.11);
-            --card-shadow: 0 6px 24px rgba(0, 0, 0, 0.32); --card-shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.48);
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; background-color: var(--bg-primary); }
-        body {
-            font-family: 'Alexandria', sans-serif; background-color: var(--bg-primary); color: var(--text-primary);
-            line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden;
-            -webkit-font-smoothing: antialiased; transition: background-color var(--transition-normal), color var(--transition-normal);
-        }
-        @media (max-width: 768px) { body { padding-bottom: 88px; } }
 
-        /* Loader */
-        .malazza-loader-overlay {
-            position: fixed; inset: 0; z-index: 9999; background: var(--bg-primary);
-            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-            opacity: 1; visibility: visible; transition: opacity 0.32s ease, visibility 0.32s ease;
+        [data-theme="dark"] {
+            --bg-primary: #0B1526;
+            --bg-secondary: #12213A;
+            --bg-tertiary: #192D4E;
+            --text-primary: #FDF6E3;
+            --text-secondary: #D4DCE8;
+            --text-muted: #93A4BE;
+            --accent-primary: #FDF6E3;
+            --accent-light: rgba(253, 246, 227, 0.08);
+            --accent-glow: rgba(229, 51, 34, 0.22);
+            --accent-secondary: #E53322;
+            --accent-secondary-light: rgba(229, 51, 34, 0.16);
+            --border-color: rgba(253, 246, 227, 0.12);
+            --header-bg: rgba(18, 33, 58, 0.92);
+            --card-shadow: 0 8px 26px rgba(0, 0, 0, 0.3);
+            --card-shadow-hover: 0 14px 36px rgba(0, 0, 0, 0.45);
         }
-        .malazza-loader-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-        .loader-circle-wrap { position: relative; width: 82px; height: 82px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
-        .loader-spinner-ring {
-            position: absolute; inset: -5px; border-radius: 50%; border: 3.5px solid rgba(229, 51, 34, 0.18);
-            border-top-color: #E53322; border-right-color: var(--accent-primary); animation: malazzaSpin 0.85s linear infinite;
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            transition: background-color var(--transition-normal), color var(--transition-normal);
         }
-        .loader-logo-circle { width: 74px; height: 74px; border-radius: 50%; overflow: hidden; background: #FFFFFF; border: 2px solid var(--border-color); box-shadow: 0 6px 20px rgba(20, 39, 68, 0.14); animation: malazzaPulse 1.6s ease-in-out infinite; }
-        .loader-logo-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .loader-slogan-text { font-family: 'Lalezar', 'Alexandria', sans-serif; font-size: 1.65rem; color: var(--text-primary); text-align: center; }
-        .loader-slogan-text span { color: #E53322; }
-        @keyframes malazzaSpin { to { transform: rotate(360deg); } }
-        @keyframes malazzaPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.95); } }
+        @media (max-width: 768px) { body { padding-bottom: 86px; } }
 
         a { color: inherit; text-decoration: none; }
-        button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+        button { font-family: inherit; border: none; background: none; cursor: pointer; color: inherit; }
         img { max-width: 100%; display: block; }
-        .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
-        @media (max-width: 640px) { .container { padding: 0 18px; } }
-        .hero-h1, .promo-display { font-family: 'Lalezar', 'Alexandria', sans-serif; font-weight: 400; letter-spacing: 0.3px; }
 
-        /* Comb Accents */
+        .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+        .hero-h1, .promo-display { font-family: 'Lalezar', 'Cairo', sans-serif; font-weight: 400; letter-spacing: 0.2px; }
+
+        /* Brand Loading Screen */
+        .malazza-loader-overlay {
+            position: fixed; inset: 0; z-index: 9999;
+            background: #142744; color: #FDF6E3;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+        .malazza-loader-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .loader-circle-wrap { position: relative; width: 112px; height: 112px; display: flex; align-items: center; justify-content: center; }
+        .loader-spinner-ring {
+            position: absolute; inset: 0; border-radius: 50%;
+            border: 4px solid rgba(253, 246, 227, 0.14);
+            border-top-color: #E53322; border-right-color: #FDF6E3;
+            animation: spinLoader 0.95s linear infinite;
+        }
+        .loader-logo-circle {
+            width: 88px; height: 88px; border-radius: 50%; overflow: hidden;
+            border: 3px solid #FDF6E3; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+        }
+        .loader-logo-circle img { width: 100%; height: 100%; object-fit: cover; }
+        .loader-slogan-text { font-family: 'Lalezar', 'Cairo', sans-serif; font-size: 1.65rem; letter-spacing: 0.5px; color: #FDF6E3; }
+        .loader-slogan-text span { color: #E53322; }
+        @keyframes spinLoader { to { transform: rotate(360deg); } }
+
+        /* Rooster Comb Signature Motifs */
         .comb-letter-wrap { position: relative; display: inline-block; }
-        .comb-dots-svg { position: absolute; top: 3px; left: 52%; width: 32px; height: 21px; transform: translateX(-50%) rotate(-6deg); pointer-events: none; filter: drop-shadow(0 2px 4px rgba(229, 51, 34, 0.22)); }
-        .comb-e-svg { position: absolute; top: 5px; left: 52%; width: 28px; height: 18px; transform: translateX(-50%) rotate(-6deg); pointer-events: none; filter: drop-shadow(0 2px 4px rgba(229, 51, 34, 0.22)); }
-        @media (max-width: 640px) { .comb-dots-svg { top: 2px; width: 24px; height: 16px; } .comb-e-svg { top: 3px; width: 21px; height: 14px; } }
+        .comb-dots-svg {
+            position: absolute; top: -0.34em; left: 50%; transform: translateX(-50%) rotate(-6deg);
+            width: 0.62em; height: auto; pointer-events: none;
+        }
+        .comb-e-svg {
+            position: absolute; top: -0.3em; right: -0.08em; transform: scaleX(-1) rotate(-8deg);
+            width: 0.56em; height: auto; pointer-events: none;
+        }
         .btn-comb-peek { position: relative; overflow: visible; }
-        .btn-comb-peek .peek-comb { position: absolute; top: -13px; right: 14px; width: 26px; height: 17px; opacity: 0; transform: translateY(7px) rotate(8deg) scale(0.8); transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; z-index: 2; }
+        .btn-comb-peek .peek-comb {
+            position: absolute; top: -15px; right: 14px; width: 26px; height: auto;
+            opacity: 0; transform: translateY(7px) rotate(8deg) scale(0.8);
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none;
+        }
         [dir="ltr"] .btn-comb-peek .peek-comb { right: auto; left: 14px; transform: translateY(7px) scaleX(-1) rotate(8deg) scale(0.8); }
         .btn-comb-peek:hover .peek-comb { opacity: 1; transform: translateY(0) rotate(8deg) scale(1); }
         [dir="ltr"] .btn-comb-peek:hover .peek-comb { transform: translateY(0) scaleX(-1) rotate(8deg) scale(1); }
@@ -136,7 +172,7 @@
         @media (max-width: 1120px) { .primary-nav { display: none; } .header-search { max-width: 220px; } }
         @media (max-width: 640px) { .header-search { display: none; } }
 
-        /* Floating Pill Mobile Bottom Nav (4 items, no "More") */
+        /* Floating Pill Mobile Bottom Nav (4 items) */
         .mobile-bottom-nav {
             display: none; position: fixed; bottom: 14px; left: 16px; right: 16px; height: 64px;
             background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 99px;
@@ -198,7 +234,7 @@
         .spa-view.active { display: block; }
         @keyframes viewFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Hero Section & 3 Mini Feature Cards */
+        /* Hero Section & Clean Editorial Mini Cards (No AI Icons) */
         .hero-section { padding: 48px 0 56px; background: radial-gradient(circle at 18% 20%, rgba(229, 51, 34, 0.05) 0%, transparent 48%), radial-gradient(circle at 82% 80%, rgba(20, 39, 68, 0.05) 0%, transparent 48%); }
         @media (max-width: 768px) { .hero-section { padding: 28px 0 38px; } }
         .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
@@ -210,7 +246,7 @@
         .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
         @media (max-width: 960px) { .hero-btns { justify-content: center; } }
 
-        /* 3 Mini Cards Grid */
+        /* Editorial 3 Mini Cards Grid */
         .hero-mini-cards {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -227,71 +263,34 @@
             }
         }
         .hero-mini-card {
+            position: relative;
             background: var(--bg-secondary);
             border: 1px solid var(--border-color);
+            border-top: 3px solid var(--accent-primary);
             border-radius: var(--radius-md);
-            padding: 14px 14px;
+            padding: 15px 14px;
             box-shadow: var(--card-shadow);
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            gap: 6px;
+            justify-content: center;
+            gap: 4px;
             transition: transform var(--transition-fast), border-color var(--transition-fast);
+        }
+        .hero-mini-card.accent-red {
+            border-top-color: #E53322;
         }
         @media (max-width: 960px) {
             .hero-mini-card { align-items: center; text-align: center; }
         }
-        .hero-mini-card:hover { transform: translateY(-2px); border-color: rgba(229, 51, 34, 0.35); }
-        .mini-card-top { display: flex; align-items: center; gap: 8px; }
-        .mini-card-ico {
-            width: 32px; height: 32px; border-radius: 10px;
-            background: var(--accent-secondary-light); color: #E53322;
-            display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0;
-        }
-        .mini-card-ico.navy { background: var(--accent-light); color: var(--accent-primary); }
-        .hero-stat-val { font-size: 1.25rem; font-weight: 900; color: var(--accent-primary); line-height: 1.15; }
+        .hero-mini-card:hover { transform: translateY(-2px); border-color: rgba(229, 51, 34, 0.4); }
+        .hero-stat-val { font-size: 1.42rem; font-weight: 900; color: var(--accent-primary); line-height: 1.15; letter-spacing: -0.3px; }
         .hero-stat-val.red { color: #E53322; }
-        .hero-stat-lbl { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; line-height: 1.4; }
+        .hero-stat-lbl { font-size: 0.77rem; color: var(--text-muted); font-weight: 600; line-height: 1.4; }
 
         .hero-showcase-frame { position: relative; border-radius: var(--radius-lg); width: 100%; aspect-ratio: 1 / 0.95; max-width: 460px; margin: 0 auto; background: var(--bg-secondary); border: 1px solid var(--border-color); box-shadow: var(--card-shadow-hover); padding: 12px; display: flex; align-items: center; justify-content: center; }
         .hero-showcase-inner { width: 100%; height: 100%; border-radius: calc(var(--radius-lg) - 8px); background: #FDF6E3; border: 1px solid var(--border-color); overflow: hidden; }
         .hero-showcase-inner img { width: 100%; height: 100%; object-fit: cover; }
-
-        /* Quick Flavor Bar (Horizontal Scrollable Pills) */
-        .quick-flavor-bar {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            overflow-x: auto;
-            padding: 4px 2px 14px;
-            margin-bottom: 18px;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-        }
-        .quick-flavor-bar::-webkit-scrollbar { display: none; }
-        .flavor-pill-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 7px 14px 7px 8px;
-            border-radius: 99px;
-            background: var(--bg-secondary);
-            border: 1.5px solid var(--border-color);
-            box-shadow: 0 3px 10px rgba(20, 39, 68, 0.04);
-            white-space: nowrap;
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            flex-shrink: 0;
-            transition: all var(--transition-fast);
-        }
-        [dir="ltr"] .flavor-pill-btn { padding: 7px 8px 7px 14px; }
-        .flavor-pill-btn:hover { border-color: #E53322; color: #E53322; transform: translateY(-2px); }
-        .flavor-pill-thumb {
-            width: 28px; height: 28px; border-radius: 50%; overflow: hidden;
-            border: 1px solid var(--border-color); flex-shrink: 0; background: #FDF6E3;
-        }
-        .flavor-pill-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
         /* Flash Sale Banner */
         .flash-banner { background: #142744; color: #FDF6E3; border-radius: var(--radius-lg); padding: 30px 34px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 22px; box-shadow: var(--card-shadow-hover); border-inline-start: 6px solid #E53322; }
@@ -509,29 +508,20 @@
                             </button>
                         </div>
 
-                        <!-- 3 Mini Feature Cards -->
+                        <!-- Editorial 3 Mini Feature Cards (Clean Typography, No AI Icons) -->
                         <div class="hero-mini-cards">
                             <div class="hero-mini-card">
-                                <div class="mini-card-top">
-                                    <span class="mini-card-ico navy"><i class="fa-solid fa-fire-flame-curved"></i></span>
-                                    <div class="hero-stat-val">6</div>
-                                </div>
+                                <div class="hero-stat-val">6</div>
                                 <div class="hero-stat-lbl" data-i18n="stat1">تتبيلات عالمية وعربية</div>
                             </div>
 
-                            <div class="hero-mini-card">
-                                <div class="mini-card-top">
-                                    <span class="mini-card-ico"><i class="fa-solid fa-wheat-awn"></i></span>
-                                    <div class="hero-stat-val red" data-i18n="stat2Big">إنتاجنا</div>
-                                </div>
+                            <div class="hero-mini-card accent-red">
+                                <div class="hero-stat-val red" data-i18n="stat2Big">إنتاجنا</div>
                                 <div class="hero-stat-lbl" data-i18n="stat2">دواجن من مزارعنا الخاصة</div>
                             </div>
 
                             <div class="hero-mini-card span-mobile">
-                                <div class="mini-card-top">
-                                    <span class="mini-card-ico navy"><i class="fa-solid fa-shield-halved"></i></span>
-                                    <div class="hero-stat-val" dir="ltr">100%</div>
-                                </div>
+                                <div class="hero-stat-val" dir="ltr">100%</div>
                                 <div class="hero-stat-lbl" data-i18n="stat3">حلال وبدون مواد حافظة</div>
                             </div>
                         </div>
@@ -575,8 +565,6 @@
                         <h2 class="section-title" data-i18n="featuredTitle">دجاج ملذّة الكامل المتبل</h2>
                     </div>
                 </div>
-                <!-- Quick Flavor Bar -->
-                <div class="quick-flavor-bar" id="homeQuickFlavorBar"></div>
                 <div class="products-grid" id="homeFeaturedGrid"></div>
             </section>
         </div>
@@ -599,9 +587,6 @@
                         <button class="icon-btn" id="listViewBtn" onclick="setCatalogView('list')"><i class="fa-solid fa-list"></i></button>
                     </div>
                 </div>
-
-                <!-- Quick Flavor Bar -->
-                <div class="quick-flavor-bar" id="shopQuickFlavorBar"></div>
 
                 <div class="catalog-layout">
                     <aside class="filter-sidebar">
@@ -1288,20 +1273,6 @@
             applyCatalogFilters();
         }
 
-        function renderQuickFlavorBars() {
-            const isAr = state.lang === 'ar';
-            const html = productsData.map(p => `
-                <button class="flavor-pill-btn" onclick="openQuickView(${p.id})">
-                    <span class="flavor-pill-thumb"><img src="${p.image}" alt="${isAr ? p.shortNameAr : p.shortNameEn}"></span>
-                    <span>${isAr ? p.shortNameAr : p.shortNameEn}</span>
-                </button>
-            `).join('');
-            const homeBar = document.getElementById('homeQuickFlavorBar');
-            const shopBar = document.getElementById('shopQuickFlavorBar');
-            if (homeBar) homeBar.innerHTML = html;
-            if (shopBar) shopBar.innerHTML = html;
-        }
-
         function createProductCardHTML(p) {
             const isAr = state.lang === 'ar';
             const name = isAr ? p.nameAr : p.nameEn;
@@ -1705,7 +1676,7 @@
                     <div class="mega-flavor-thumb"><img src="${p.image}" alt="${lang === 'ar' ? p.shortNameAr : p.shortNameEn}"></div>
                     <div style="min-width: 0;"><div style="font-weight: 800; font-size: 0.85rem; color: var(--text-primary);">${lang === 'ar' ? p.shortNameAr : p.shortNameEn}</div><div style="font-size: 0.76rem; color: #E53322; font-weight: 700;">${formatMoney(p.price)}</div></div>
                 </button>`).join('');
-            renderQuickFlavorBars(); updatePriceRangeLabel(); setTimerPreset(); renderSidebarFilters(); syncCart(); navigateTo(state.route, true);
+            updatePriceRangeLabel(); setTimerPreset(); renderSidebarFilters(); syncCart(); navigateTo(state.route, true);
         }
         document.getElementById('langSwitchBtn').addEventListener('click', () => applyLanguage(state.lang === 'ar' ? 'en' : 'ar'));
 
