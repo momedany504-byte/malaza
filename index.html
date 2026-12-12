@@ -140,12 +140,8 @@
             text-align: center;
             line-height: 1.3;
         }
-        .loader-slogan-text span {
-            color: #E53322;
-        }
-        @keyframes malazzaSpin {
-            to { transform: rotate(360deg); }
-        }
+        .loader-slogan-text span { color: #E53322; }
+        @keyframes malazzaSpin { to { transform: rotate(360deg); } }
         @keyframes malazzaPulse {
             0%, 100% { transform: scale(1); }
             50% { transform: scale(0.95); }
@@ -165,10 +161,7 @@
         }
 
         /* Rooster Comb sitting directly in place of the two dots on الشهيـه and above 'e' */
-        .comb-letter-wrap {
-            position: relative;
-            display: inline-block;
-        }
+        .comb-letter-wrap { position: relative; display: inline-block; }
         .comb-dots-svg {
             position: absolute;
             top: 3px;
@@ -190,22 +183,11 @@
             filter: drop-shadow(0 2px 4px rgba(229, 51, 34, 0.22));
         }
         @media (max-width: 640px) {
-            .comb-dots-svg {
-                top: 2px;
-                width: 24px;
-                height: 16px;
-            }
-            .comb-e-svg {
-                top: 3px;
-                width: 21px;
-                height: 14px;
-            }
+            .comb-dots-svg { top: 2px; width: 24px; height: 16px; }
+            .comb-e-svg { top: 3px; width: 21px; height: 14px; }
         }
 
-        .btn-comb-peek {
-            position: relative;
-            overflow: visible;
-        }
+        .btn-comb-peek { position: relative; overflow: visible; }
         .btn-comb-peek .peek-comb {
             position: absolute;
             top: -13px;
@@ -579,35 +561,27 @@
             color: #FDF6E3;
             box-shadow: 0 4px 14px var(--accent-glow);
         }
-        .btn-primary:hover {
-            background: #0D1B30;
-            transform: translateY(-2px);
-        }
-        [data-theme="dark"] .btn-primary {
-            background: #E53322;
-            color: #FDF6E3;
-        }
-        [data-theme="dark"] .btn-primary:hover {
-            background: #F04332;
-        }
+        .btn-primary:hover { background: #0D1B30; transform: translateY(-2px); }
+        [data-theme="dark"] .btn-primary { background: #E53322; color: #FDF6E3; }
+        [data-theme="dark"] .btn-primary:hover { background: #F04332; }
         .btn-accent {
             background: #E53322;
             color: #FDF6E3;
             box-shadow: 0 6px 18px rgba(229, 51, 34, 0.25);
         }
-        .btn-accent:hover {
-            background: #C92616;
-            transform: translateY(-2px);
+        .btn-accent:hover { background: #C92616; transform: translateY(-2px); }
+        .btn-whatsapp {
+            background: #16A34A;
+            color: #FFFFFF;
+            box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28);
         }
+        .btn-whatsapp:hover { background: #15803D; transform: translateY(-2px); }
         .btn-secondary {
             background: var(--bg-secondary);
             color: var(--accent-primary);
             border: 1.5px solid var(--border-color);
         }
-        .btn-secondary:hover {
-            border-color: var(--accent-primary);
-            background: var(--accent-light);
-        }
+        .btn-secondary:hover { border-color: var(--accent-primary); background: var(--accent-light); }
         .btn-sm { padding: 7px 14px; font-size: 0.8rem; border-radius: var(--radius-sm); }
         .btn-lg { padding: 14px 28px; font-size: 0.96rem; }
 
@@ -722,7 +696,7 @@
         @media (max-width: 960px) { .hero-stats-bar { justify-content: center; } }
         .hero-stat-item { text-align: start; }
         @media (max-width: 960px) { .hero-stat-item { text-align: center; } }
-        .hero-stat-val { font-size: 1.35rem; font-weight: 900; color: var(--accent-primary); line-height: 1.2; }
+        .hero-stat-val { font-size: 1.3rem; font-weight: 900; color: var(--accent-primary); line-height: 1.2; }
         .hero-stat-val.red { color: #E53322; }
         .hero-stat-lbl { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
         .hero-stat-divider { width: 1px; height: 32px; background: var(--border-color); }
@@ -847,9 +821,7 @@
             justify-content: center;
             transition: transform 0.35s ease;
         }
-        .product-card:hover .product-thumb-zoom {
-            transform: scale(1.03);
-        }
+        .product-card:hover .product-thumb-zoom { transform: scale(1.03); }
         .product-thumb-zoom img {
             width: 100%;
             height: 100%;
@@ -892,35 +864,11 @@
         .price-box .now { font-size: 1.15rem; font-weight: 900; color: var(--accent-primary); }
 
         /* Responsive Grids */
-        .split-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-            align-items: start;
-        }
-        .quickview-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.25fr;
-            gap: 24px;
-            align-items: center;
-        }
-        .checkout-two-col {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-        @media (max-width: 860px) {
-            .split-grid,
-            .quickview-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-        @media (max-width: 520px) {
-            .checkout-two-col {
-                grid-template-columns: 1fr;
-                gap: 0;
-            }
-        }
+        .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+        .quickview-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; align-items: center; }
+        .checkout-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media (max-width: 860px) { .split-grid, .quickview-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 520px) { .checkout-two-col { grid-template-columns: 1fr; gap: 0; } }
 
         .timer-card {
             background: var(--bg-secondary);
@@ -1047,11 +995,42 @@
             gap: 5px;
         }
         .footer-legal-btn:hover { color: #E53322; text-decoration: underline; }
+
+        /* Social Media Icons Bar in Footer */
+        .social-links-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .social-circle-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            color: var(--accent-primary);
+            font-size: 1.05rem;
+            transition: all 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 3px 10px rgba(20, 39, 68, 0.06);
+        }
+        .social-circle-btn:hover {
+            transform: translateY(-3px) scale(1.06);
+            color: #FFFFFF;
+            border-color: transparent;
+        }
+        .social-circle-btn.fb:hover { background: #1877F2; box-shadow: 0 6px 16px rgba(24, 119, 242, 0.3); }
+        .social-circle-btn.ig:hover { background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF); box-shadow: 0 6px 16px rgba(221, 42, 123, 0.3); }
+        .social-circle-btn.tt:hover { background: #111111; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); }
+        .social-circle-btn.wa:hover { background: #16A34A; box-shadow: 0 6px 16px rgba(22, 163, 74, 0.3); }
     </style>
 </head>
 <body>
 
-    <!-- Brand Loading Screen (Initial Load & Page Transitions) -->
+    <!-- Brand Loading Screen -->
     <div class="malazza-loader-overlay" id="malazzaLoader" role="status" aria-live="polite" aria-label="جاري التحميل - كل ما لذ وطاب">
         <div class="loader-circle-wrap">
             <div class="loader-spinner-ring"></div>
@@ -1199,8 +1178,8 @@
                             </div>
                             <div class="hero-stat-divider"></div>
                             <div class="hero-stat-item">
-                                <div class="hero-stat-val red" dir="ltr">22.5g</div>
-                                <div class="hero-stat-lbl" data-i18n="stat2">بروتين لكل 100 جم</div>
+                                <div class="hero-stat-val red" data-i18n="stat2Big">إنتاجنا</div>
+                                <div class="hero-stat-lbl" data-i18n="stat2">دواجن من مزارعنا الخاصة</div>
                             </div>
                             <div class="hero-stat-divider"></div>
                             <div class="hero-stat-item">
@@ -1400,22 +1379,23 @@
                     </div>
 
                     <form id="contactUsForm" style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--card-shadow);">
-                        <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 16px;" data-i18n="contactFormTitle">أرسل استفسارك</h3>
+                        <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 16px;" data-i18n="contactFormTitle">أرسل استفسارك على واتساب</h3>
                         <div class="form-group">
                             <label class="form-label" data-i18n="fullName">الاسم بالكامل *</label>
-                            <input type="text" class="form-control" required>
+                            <input type="text" id="contactName" class="form-control" required>
                         </div>
                         <div class="form-group">
-                            <label class="form-label" data-i18n="emailAddr">البريد الإلكتروني أو الهاتف *</label>
-                            <input type="text" class="form-control" required>
+                            <label class="form-label" data-i18n="emailAddr">رقم الهاتف أو البريد الإلكتروني *</label>
+                            <input type="text" id="contactPhoneOrEmail" class="form-control" required>
                         </div>
                         <div class="form-group">
                             <label class="form-label" data-i18n="msgBody">الرسالة *</label>
-                            <textarea class="form-control" rows="3" required></textarea>
+                            <textarea id="contactMsg" class="form-control" rows="3" required></textarea>
                         </div>
-                        <button type="submit" class="btn btn-accent btn-comb-peek" style="width: 100%;">
+                        <button type="submit" class="btn btn-whatsapp btn-comb-peek" style="width: 100%;">
                             <svg class="peek-comb" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>
-                            <span data-i18n="sendBtn">إرسال الرسالة</span>
+                            <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i>
+                            <span data-i18n="sendBtn">أرسل استفسارك على واتساب</span>
                         </button>
                     </form>
                 </div>
@@ -1433,6 +1413,20 @@
                         <img src="https://i.ibb.co/zWChwfND/935564284-4258107327828191-106496407505356425-n.jpg" alt="ملذّة - Malazza" class="brand-logo-img" style="height: 64px; width: 64px;">
                     </a>
                     <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;" data-i18n="footerBio">كل ما لذ وطاب — دجاج كامل متبل جاهز للطهي بـ 6 تتبيلات طبيعية 100% بدون مواد حافظة أو ألوان صناعية.</p>
+                    <div class="social-links-bar" aria-label="حسابات التواصل الاجتماعي">
+                        <a href="https://facebook.com" target="_blank" rel="noopener" class="social-circle-btn fb" aria-label="فيسبوك" title="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener" class="social-circle-btn ig" aria-label="إنستجرام" title="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://tiktok.com" target="_blank" rel="noopener" class="social-circle-btn tt" aria-label="تيك توك" title="TikTok">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+                        <a href="https://wa.me/201000000000" id="footerWhatsappIcon" target="_blank" rel="noopener" class="social-circle-btn wa" aria-label="واتساب" title="WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
                 </div>
                 <div>
                     <h4 style="margin-bottom: 12px; color: var(--accent-primary); font-size: 0.95rem;" data-i18n="footerPages">صفحات الموقع</h4>
@@ -1455,7 +1449,7 @@
                 <div>
                     <h4 style="margin-bottom: 12px; color: var(--accent-primary); font-size: 0.95rem;" data-i18n="footerPromo">كود خصم ترحيبي</h4>
                     <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 10px;" data-i18n="footerPromoDesc">استخدم <strong style="color: #E53322;">MALAZZA10</strong> في السلة لخصم 10% فوري.</p>
-                    <a href="https://wa.me/201000000000" target="_blank" rel="noopener" style="font-weight: 700; font-size: 0.86rem; color: var(--accent-primary); display: inline-flex; align-items: center; gap: 6px;">
+                    <a href="https://wa.me/201000000000" id="footerWhatsappTextLink" target="_blank" rel="noopener" style="font-weight: 700; font-size: 0.86rem; color: var(--accent-primary); display: inline-flex; align-items: center; gap: 6px;">
                         <i class="fa-brands fa-whatsapp" style="color: #16A34A; font-size: 1.1rem;"></i>
                         <span data-i18n="hotlineText">تواصل واتساب مباشر</span>
                     </a>
@@ -1617,7 +1611,7 @@
                 <div id="dynamicPaymentContainer"></div>
 
                 <div id="checkoutFinalSummary" style="background: var(--bg-tertiary); padding: 14px; border-radius: 12px; margin-bottom: 16px;"></div>
-                <button type="submit" class="btn" style="width: 100%; background: #16A34A; color: #FFFFFF; box-shadow: 0 4px 14px rgba(22,163,74,0.3);">
+                <button type="submit" class="btn btn-whatsapp" style="width: 100%;">
                     <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i>
                     <span data-i18n="confirmOrderBtn">تأكيد الطلب وإرساله واتساب</span>
                 </button>
@@ -1628,8 +1622,10 @@
     <div class="toast-stack" id="toastStack"></div>
 
     <script>
+        /* ضع رقم الواتساب الخاص بالمتجر هنا بصيغة دولية بدون + */
         const STORE_WHATSAPP = "201000000000";
         const INSTAPAY_ADDRESS = "malazza@instapay";
+
         const COMB_SVG_HTML = `<svg class="peek-comb" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>`;
         const COMB_DOTS_SVG_HTML = `<svg class="comb-dots-svg" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>`;
         const COMB_E_SVG_HTML = `<svg class="comb-e-svg" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>`;
@@ -1646,9 +1642,7 @@
             clearTimeout(loaderTimeout);
             loader.classList.remove('hidden');
             if (durationMs > 0) {
-                loaderTimeout = setTimeout(() => {
-                    hideBrandLoader();
-                }, durationMs);
+                loaderTimeout = setTimeout(() => { hideBrandLoader(); }, durationMs);
             }
         }
         function hideBrandLoader() {
@@ -1825,7 +1819,7 @@
                 heroHeading: `تتبيلات المطاعم الشهيـ<span class="comb-letter-wrap">ه${COMB_DOTS_SVG_HTML}</span> <span class="highlight-red">جاهزة للطهي في مطبخك</span>`,
                 heroSub: 'دجاج ملذّة الكامل المتبل مُجهز بـ 6 خلطات طبيعية متنوعة من البري بري والتندوري وحتى العسل الحار والتتبيلة العربية، للشوي أو الفرن بدون أي مواد حافظة.',
                 ctaShop: 'شوف التتبيلات الـ 6', ctaTimer: 'مؤقت الطهي',
-                stat1: 'تتبيلات عالمية وعربية', stat2: 'بروتين لكل 100 جم', stat3: 'حلال وبدون مواد حافظة',
+                stat1: 'تتبيلات عالمية وعربية', stat2Big: 'إنتاجنا', stat2: 'دواجن من مزارعنا الخاصة', stat3: 'حلال وبدون مواد حافظة',
                 flashTag: 'عروض نهاية الأسبوع', flashTitle: 'توصيل مبرد مجاني على الطلبات فوق 500 ج.م',
                 flashSub: 'اطلب الآن واستخدم كود MALAZZA10 لخصم 10% أو FREE50 للشحن المجاني',
                 hours: 'ساعة', mins: 'دقيقة', secs: 'ثانية', grabDeal: 'اطلب الآن',
@@ -1855,8 +1849,8 @@
                 br1Title: 'التوصيل المبرد السريع', br1Desc: 'توصيل مبرد لباب البيت مع الحفاظ على درجة التجميد الكاملة (-18°C).',
                 br2Title: 'مواعيد استقبال الطلبات', br2Desc: 'يومياً من الساعة 10 صباحاً حتى 11 مساءً طوال أيام الأسبوع.',
                 br3Title: 'التواصل المباشر عبر واتساب', br3Desc: 'فريقنا جاهز للرد على استفساراتكم وتأكيد الطلبات فوراً.',
-                contactFormTitle: 'أرسل استفسارك', fullName: 'الاسم بالكامل *',
-                emailAddr: 'البريد الإلكتروني أو الهاتف *', msgBody: 'الرسالة *', sendBtn: 'إرسال الرسالة',
+                contactFormTitle: 'أرسل استفسارك على واتساب', fullName: 'الاسم بالكامل *',
+                emailAddr: 'رقم الهاتف أو البريد الإلكتروني *', msgBody: 'الرسالة *', sendBtn: 'أرسل استفسارك على واتساب',
                 footerBio: 'كل ما لذ وطاب — دجاج كامل متبل جاهز للطهي بـ 6 تتبيلات طبيعية 100% بدون مواد حافظة أو ألوان صناعية.',
                 footerPages: 'صفحات الموقع', footerHelp: 'خدمات العملاء', footerPromo: 'كود خصم ترحيبي',
                 footerPromoDesc: 'استخدم <strong style="color: #E53322;">MALAZZA10</strong> في السلة لخصم 10% فوري.',
@@ -1888,7 +1882,7 @@
                 heroHeading: `Signatur<span class="comb-letter-wrap">e${COMB_E_SVG_HTML}</span> Marinades <span class="highlight-red">Ready to Cook in Your Kitchen</span>`,
                 heroSub: 'Malazza marinated whole butterfly chicken crafted in 6 natural recipes — from Peri Peri and Tandoori to Hot Honey and Arabic style — preservative-free and ready for oven or grill.',
                 ctaShop: 'Explore 6 Marinades', ctaTimer: 'Cooking Timer',
-                stat1: 'World & Arabic Marinades', stat2: 'Protein per 100g', stat3: 'Halal & Preservative-Free',
+                stat1: 'World & Arabic Marinades', stat2Big: 'Our Farms', stat2: 'Poultry from our own farms', stat3: 'Halal & Preservative-Free',
                 flashTag: 'Weekend Flash Deals', flashTitle: 'Free Cold Delivery on Orders Over 500 EGP',
                 flashSub: 'Order now and use promo code MALAZZA10 for 10% OFF or FREE50 for free shipping',
                 hours: 'Hours', mins: 'Mins', secs: 'Secs', grabDeal: 'Order Now',
@@ -1918,8 +1912,8 @@
                 br1Title: 'Fast Cold-Chain Delivery', br1Desc: 'Doorstep cold delivery maintaining optimal -18°C freezing temperature.',
                 br2Title: 'Order Reception Hours', br2Desc: 'Daily from 10:00 AM to 11:00 PM, 7 days a week.',
                 br3Title: 'Direct WhatsApp Support', br3Desc: 'Our team is ready to answer inquiries and confirm orders instantly.',
-                contactFormTitle: 'Send Your Inquiry', fullName: 'Full Name *',
-                emailAddr: 'Email or Phone Number *', msgBody: 'Message *', sendBtn: 'Send Message',
+                contactFormTitle: 'Send Your Inquiry via WhatsApp', fullName: 'Full Name *',
+                emailAddr: 'Phone or Email Address *', msgBody: 'Message *', sendBtn: 'Send Inquiry via WhatsApp',
                 footerBio: 'All that is delicious — Marinated whole butterfly chicken ready to cook in 6 natural recipes, 100% free from preservatives and artificial colors.',
                 footerPages: 'Site Pages', footerHelp: 'Customer Service', footerPromo: 'Welcome Promo Code',
                 footerPromoDesc: 'Use <strong style="color: #E53322;">MALAZZA10</strong> at checkout for 10% instant OFF.',
@@ -2716,9 +2710,25 @@ ${discount > 0 ? `الخصم (${state.coupon}): -${discount} ج.م\n` : ''}ال�
             applyTheme(state.theme === 'light' ? 'dark' : 'light');
         });
 
+        /* Send Contact Form Inquiry directly to WhatsApp */
         document.getElementById('contactUsForm').addEventListener('submit', (e) => {
             e.preventDefault();
-            showToast(state.lang === 'ar' ? 'شكراً لتواصلك مع ملذّة! تم استلام رسالتك بنجاح.' : 'Thank you for contacting Malazza! Your message has been received.');
+            const isAr = state.lang === 'ar';
+            const name = document.getElementById('contactName').value.trim();
+            const contact = document.getElementById('contactPhoneOrEmail').value.trim();
+            const message = document.getElementById('contactMsg').value.trim();
+
+            const whatsappInquiry =
+`استفسار جديد من موقع ملذّة 🍗
+------------------------
+الاسم: ${name}
+بيانات التواصل: ${contact}
+------------------------
+الرسالة:
+${message}`;
+
+            window.open(`https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(whatsappInquiry)}`, '_blank');
+            showToast(isAr ? 'تم تحويلك إلى واتساب لإرسال استفسارك!' : 'Redirecting to WhatsApp to send your inquiry!');
             e.target.reset();
         });
 
@@ -2734,6 +2744,12 @@ ${discount > 0 ? `الخصم (${state.coupon}): -${discount} ج.م\n` : ''}ال�
 
         window.addEventListener('DOMContentLoaded', () => {
             applyTheme(state.theme);
+            const waUrl = `https://wa.me/${STORE_WHATSAPP}`;
+            const footerWaIcon = document.getElementById('footerWhatsappIcon');
+            const footerWaText = document.getElementById('footerWhatsappTextLink');
+            if (footerWaIcon) footerWaIcon.href = waUrl;
+            if (footerWaText) footerWaText.href = waUrl;
+
             const initialHash = window.location.hash.replace('#', '');
             if (['home', 'shop', 'recipes', 'about'].includes(initialHash)) {
                 state.route = initialHash;
@@ -2743,9 +2759,7 @@ ${discount > 0 ? `الخصم (${state.coupon}): -${discount} ج.م\n` : ''}ال�
         });
 
         window.addEventListener('load', () => {
-            setTimeout(() => {
-                hideBrandLoader();
-            }, 550);
+            setTimeout(() => { hideBrandLoader(); }, 550);
         });
     </script>
 </body>
