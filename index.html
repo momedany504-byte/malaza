@@ -339,15 +339,31 @@
         .mega-cat-item:hover { background: var(--accent-light); transform: translateX(-3px); }
         [dir="ltr"] .mega-cat-item:hover { transform: translateX(3px); }
         .mega-cat-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: #142744;
-            color: #FDF6E3;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            padding: 7px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+        .mega-cat-icon.comb-spicy {
+            background: rgba(229, 51, 34, 0.14);
+            border: 1.5px solid rgba(229, 51, 34, 0.35);
+        }
+        .mega-cat-icon.comb-oriental {
+            background: rgba(217, 119, 6, 0.14);
+            border: 1.5px solid rgba(217, 119, 6, 0.35);
+        }
+        .mega-cat-icon.comb-asian {
+            background: rgba(20, 39, 68, 0.12);
+            border: 1.5px solid rgba(20, 39, 68, 0.3);
+        }
+        [data-theme="dark"] .mega-cat-icon.comb-asian {
+            background: rgba(253, 246, 227, 0.12);
+            border: 1.5px solid rgba(253, 246, 227, 0.28);
         }
         .mega-promo-card {
             background: #142744;
@@ -746,23 +762,6 @@
             object-position: center;
             image-rendering: -webkit-optimize-contrast;
         }
-        .hero-corner-pill {
-            position: absolute;
-            bottom: 22px;
-            right: 22px;
-            background: #142744;
-            color: #FDF6E3;
-            padding: 7px 14px;
-            border-radius: 99px;
-            font-size: 0.76rem;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            box-shadow: 0 6px 16px rgba(20, 39, 68, 0.25);
-        }
-        [dir="ltr"] .hero-corner-pill { right: auto; left: 22px; }
-        .hero-corner-pill i { color: #E53322; }
 
         /* Flash Sale Banner */
         .flash-banner {
@@ -1107,9 +1106,6 @@
                                 <button class="btn btn-sm btn-secondary" onclick="filterAndGoShop('all', 'bestseller')">
                                     <i class="fa-solid fa-star" style="color: #E53322;"></i> <span data-i18n="bestSellers">الأكثر طلباً</span>
                                 </button>
-                                <button class="btn btn-sm btn-secondary" onclick="filterAndGoShop('all', 'airfryer')">
-                                    <i class="fa-solid fa-fire-burner" style="color: var(--accent-primary);"></i> <span data-i18n="airFryerReady">فرن وشواية وإير فراير</span>
-                                </button>
                             </div>
                         </div>
                         <div class="mega-promo-card">
@@ -1218,10 +1214,6 @@
                         <div class="hero-showcase-frame">
                             <div class="hero-showcase-inner">
                                 <img src="https://i.ibb.co/BVFP5mDQ/Gemini-Generated-Image-iq2625iq2625iq26-5.jpg" alt="دجاجة كاملة بالتتبيلة العربية - ملذّة">
-                            </div>
-                            <div class="hero-corner-pill">
-                                <i class="fa-solid fa-shield-halved"></i>
-                                <span data-i18n="heroBadgePill">حلال 100% • بدون مواد حافظة أو ألوان صناعية</span>
                             </div>
                         </div>
                     </div>
@@ -1549,7 +1541,7 @@
 
         <div style="padding: 16px 20px; border-top: 1px solid var(--border-color); background: var(--bg-tertiary);">
             <div style="display: flex; gap: 8px; margin-bottom: 12px;">
-                <input type="text" id="couponInput" class="form-control" data-i18n-placeholder="couponHint" placeholder="كود الخصم (MALAZZA10 أو FREE50)" style="padding: 8px 12px; font-size: 0.82rem;">
+                <input type="text" id="couponInput" class="form-control" data-i18n-placeholder="couponHint" placeholder="كود الخصم" style="padding: 8px 12px; font-size: 0.82rem;">
                 <button class="btn btn-secondary btn-sm" onclick="applyCouponCode()" data-i18n="applyCoupon">تطبيق</button>
             </div>
             <div id="cartTotalsBox" style="font-size: 0.86rem; margin-bottom: 12px;"></div>
@@ -1595,7 +1587,7 @@
                 <div class="checkout-two-col">
                     <div class="form-group">
                         <label class="form-label" data-i18n="phoneLbl">رقم الهاتف *</label>
-                        <input type="tel" id="chkPhone" class="form-control" required placeholder="01000000000">
+                        <input type="tel" id="chkPhone" class="form-control" required>
                     </div>
                     <div class="form-group">
                         <label class="form-label" data-i18n="cityLbl">المدينة *</label>
@@ -1642,6 +1634,10 @@
         const COMB_DOTS_SVG_HTML = `<svg class="comb-dots-svg" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>`;
         const COMB_E_SVG_HTML = `<svg class="comb-e-svg" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>`;
 
+        function getCategoryCombSvg(colorHex) {
+            return `<svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 24px; height: 17px;"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="${colorHex}"/></svg>`;
+        }
+
         /* Brand Loader Controller */
         let loaderTimeout = null;
         function showBrandLoader(durationMs = 450) {
@@ -1661,9 +1657,9 @@
         }
 
         const categoriesData = [
-            { id: 'spicy', nameAr: 'تتبيلات حارة ومدخنة (بري بري وعسل حار)', nameEn: 'Spicy & Bold (Peri Peri & Hot Honey)', icon: 'fa-pepper-hot', count: 2 },
-            { id: 'oriental', nameAr: 'تتبيلات شرقية وهندية (عربية وتندوري)', nameEn: 'Oriental & Indian (Arabic & Tandoori)', icon: 'fa-bowl-food', count: 2 },
-            { id: 'asian', nameAr: 'تتبيلات آسيوية واستوائية (آسيوية وكوكو تشيللي)', nameEn: 'Asian & Tropical (Asian & Coco Chilli)', icon: 'fa-utensils', count: 2 }
+            { id: 'spicy', nameAr: 'تتبيلات حارة ومدخنة (بري بري وعسل حار)', nameEn: 'Spicy & Bold (Peri Peri & Hot Honey)', badgeClass: 'comb-spicy', combColor: '#E53322', count: 2 },
+            { id: 'oriental', nameAr: 'تتبيلات شرقية وهندية (عربية وتندوري)', nameEn: 'Oriental & Indian (Arabic & Tandoori)', badgeClass: 'comb-oriental', combColor: '#D97706', count: 2 },
+            { id: 'asian', nameAr: 'تتبيلات آسيوية واستوائية (آسيوية وكوكو تشيللي)', nameEn: 'Asian & Tropical (Asian & Coco Chilli)', badgeClass: 'comb-asian', combColor: 'currentColor', count: 2 }
         ];
 
         const productsData = [
@@ -1819,7 +1815,7 @@
                 navHome: 'الرئيسية', navShop: 'المتجر والمنتجات', navShopShort: 'المتجر',
                 navRecipes: 'الوصفات ومؤقت الطهي', recipesShort: 'الوصفات',
                 navAbout: 'الجودة وتواصل', navAboutShort: 'الجودة', moreMenu: 'المزيد', drawerMenuTitle: 'قائمة ملذّة',
-                megaCatsTitle: 'تصفح حسب طابع التتبيلة', bestSellers: 'الأكثر طلباً', airFryerReady: 'فرن وشواية وإير فراير',
+                megaCatsTitle: 'تصفح حسب طابع التتبيلة', bestSellers: 'الأكثر طلباً',
                 megaOfferTag: 'تشكيلة الـ 6 تتبيلات', megaOfferTitle: 'دجاجة كاملة متبلة',
                 megaOfferDesc: 'دجاج كامل متبل بخلطات طبيعية 100% وجاهز للطهي مباشرة.', shopPacks: 'اكتشف التتبيلات الستة',
                 searchHint: 'ابحث بالتتبيلة أو المكونات...',
@@ -1828,7 +1824,6 @@
                 heroTag: 'تجميد سريع يحفظ الطزاجة 100%',
                 heroHeading: `تتبيلات المطاعم الشهيـ<span class="comb-letter-wrap">ه${COMB_DOTS_SVG_HTML}</span> <span class="highlight-red">جاهزة للطهي في مطبخك</span>`,
                 heroSub: 'دجاج ملذّة الكامل المتبل مُجهز بـ 6 خلطات طبيعية متنوعة من البري بري والتندوري وحتى العسل الحار والتتبيلة العربية، للشوي أو الفرن بدون أي مواد حافظة.',
-                heroBadgePill: 'حلال 100% • بدون مواد حافظة أو ألوان صناعية',
                 ctaShop: 'شوف التتبيلات الـ 6', ctaTimer: 'مؤقت الطهي',
                 stat1: 'تتبيلات عالمية وعربية', stat2: 'بروتين لكل 100 جم', stat3: 'حلال وبدون مواد حافظة',
                 flashTag: 'عروض نهاية الأسبوع', flashTitle: 'توصيل مبرد مجاني على الطلبات فوق 500 ج.م',
@@ -1870,7 +1865,7 @@
                 footerBadges: 'بدون مواد حافظة • حلال 100% • توصيل مبرد',
                 privacyPolicy: 'سياسة الخصوصية', termsConditions: 'الشروط والأحكام',
                 cartTitle: 'سلة التسوق', proceedCheckout: 'إتمام الطلب والدفع', applyCoupon: 'تطبيق',
-                couponHint: 'كود الخصم (MALAZZA10 أو FREE50)',
+                couponHint: 'كود الخصم',
                 checkoutTitle: 'إتمام الطلب والتوصيل المبرد', confirmOrderBtn: 'تأكيد الطلب وإرساله واتساب',
                 phoneLbl: 'رقم الهاتف *', cityLbl: 'المدينة *', addressLbl: 'العنوان التفصيلي *',
                 addressPlaceholder: 'اسم الشارع، رقم العمارة، الدور، علامة مميزة',
@@ -1883,7 +1878,7 @@
                 navHome: 'Home', navShop: 'Shop & Menu', navShopShort: 'Shop',
                 navRecipes: 'Recipes & Timer', recipesShort: 'Recipes',
                 navAbout: 'Quality & Contact', navAboutShort: 'Quality', moreMenu: 'More', drawerMenuTitle: 'Malazza Menu',
-                megaCatsTitle: 'Browse by Marinade Style', bestSellers: 'Most Popular', airFryerReady: 'Oven, Grill & Air Fryer',
+                megaCatsTitle: 'Browse by Marinade Style', bestSellers: 'Most Popular',
                 megaOfferTag: '6 Signature Marinades', megaOfferTitle: 'Marinated Whole Chicken',
                 megaOfferDesc: 'Whole butterfly chicken marinated with 100% natural herbs and spices, ready to cook.', shopPacks: 'Explore All 6 Marinades',
                 searchHint: 'Search by marinade or ingredient...',
@@ -1892,7 +1887,6 @@
                 heroTag: 'Flash-Freezing Tech - 100% Fresh',
                 heroHeading: `Signatur<span class="comb-letter-wrap">e${COMB_E_SVG_HTML}</span> Marinades <span class="highlight-red">Ready to Cook in Your Kitchen</span>`,
                 heroSub: 'Malazza marinated whole butterfly chicken crafted in 6 natural recipes — from Peri Peri and Tandoori to Hot Honey and Arabic style — preservative-free and ready for oven or grill.',
-                heroBadgePill: '100% Halal • Zero Preservatives or Artificial Colors',
                 ctaShop: 'Explore 6 Marinades', ctaTimer: 'Cooking Timer',
                 stat1: 'World & Arabic Marinades', stat2: 'Protein per 100g', stat3: 'Halal & Preservative-Free',
                 flashTag: 'Weekend Flash Deals', flashTitle: 'Free Cold Delivery on Orders Over 500 EGP',
@@ -1934,7 +1928,7 @@
                 footerBadges: 'Preservative-Free • 100% Halal • Cold Delivery',
                 privacyPolicy: 'Privacy Policy', termsConditions: 'Terms & Conditions',
                 cartTitle: 'Shopping Cart', proceedCheckout: 'Proceed to Checkout', applyCoupon: 'Apply',
-                couponHint: 'Promo code (MALAZZA10 or FREE50)',
+                couponHint: 'Promo code',
                 checkoutTitle: 'Cold-Chain Checkout', confirmOrderBtn: 'Confirm & Send via WhatsApp',
                 phoneLbl: 'Phone Number *', cityLbl: 'City *', addressLbl: 'Detailed Address *',
                 addressPlaceholder: 'Street name, building no., floor, landmark',
@@ -1942,6 +1936,14 @@
                 payMethodLbl: 'Payment Method', payCod: 'Cash on Delivery',
                 payCard: 'Credit Card (Visa / Mastercard)', payInsta: 'Instant InstaPay Transfer'
             }
+        };
+
+        let savedCustomerInfo = JSON.parse(localStorage.getItem('malazza_customer_info_v1')) || {
+            name: '',
+            phone: '',
+            city: '',
+            address: '',
+            mapLink: ''
         };
 
         let state = {
@@ -1954,7 +1956,7 @@
             selectedCategory: 'all',
             specialFilter: 'all',
             viewMode: 'grid',
-            customerMapLink: ''
+            customerMapLink: savedCustomerInfo.mapLink || ''
         };
 
         function formatMoney(num) {
@@ -2042,7 +2044,7 @@
                         <i class="fa-solid fa-map-pin"></i>
                         ${isAr ? 'تم فتح خرائط جوجل: انسخ رابط موقعك من الخريطة والصقه هنا ليُحفظ مع طلبك:' : 'Google Maps opened: copy your pin link from Maps and paste it here:'}
                     </div>
-                    <input type="url" id="customMapLinkInput" class="form-control" style="padding: 7px 10px; font-size: 0.82rem;" placeholder="https://maps.app.goo.gl/..." dir="ltr" oninput="handleManualMapLink(this.value)">
+                    <input type="url" id="customMapLinkInput" class="form-control" style="padding: 7px 10px; font-size: 0.82rem;" dir="ltr" oninput="handleManualMapLink(this.value)">
                 </div>
             `;
         }
@@ -2320,7 +2322,7 @@
                 showToast(state.lang === 'ar' ? `تم تفعيل كود الخصم ${code} بنجاح!` : `Promo code ${code} applied!`);
                 renderCartUI();
             } else {
-                showToast(state.lang === 'ar' ? 'كود الخصم غير صالح. جرب MALAZZA10 أو FREE50' : 'Invalid code. Try MALAZZA10 or FREE50');
+                showToast(state.lang === 'ar' ? 'كود الخصم غير صالح' : 'Invalid promo code');
             }
         }
 
@@ -2411,20 +2413,20 @@
                         </div>
                         <div class="form-group">
                             <label class="form-label">${isAr ? 'الاسم على البطاقة *' : 'Cardholder Name *'}</label>
-                            <input type="text" id="cardHolder" class="form-control" required placeholder="MOHAMED AHMED">
+                            <input type="text" id="cardHolder" class="form-control" required>
                         </div>
                         <div class="form-group">
                             <label class="form-label">${isAr ? 'رقم البطاقة (16 رقم) *' : 'Card Number (16 digits) *'}</label>
-                            <input type="text" id="cardNumber" class="form-control" required maxlength="19" placeholder="4532 •••• •••• ••••" dir="ltr">
+                            <input type="text" id="cardNumber" class="form-control" required maxlength="19" dir="ltr">
                         </div>
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                             <div class="form-group" style="margin-bottom:0;">
                                 <label class="form-label">${isAr ? 'تاريخ الانتهاء *' : 'Expiry Date *'}</label>
-                                <input type="text" id="cardExpiry" class="form-control" required maxlength="5" placeholder="MM/YY" dir="ltr">
+                                <input type="text" id="cardExpiry" class="form-control" required maxlength="5" dir="ltr">
                             </div>
                             <div class="form-group" style="margin-bottom:0;">
                                 <label class="form-label">CVV *</label>
-                                <input type="password" id="cardCvv" class="form-control" required maxlength="4" placeholder="123" dir="ltr">
+                                <input type="password" id="cardCvv" class="form-control" required maxlength="4" dir="ltr">
                             </div>
                         </div>
                     </div>
@@ -2447,7 +2449,7 @@
                         </div>
                         <div class="form-group" style="margin-bottom:0;">
                             <label class="form-label">${isAr ? 'اسم حساب InstaPay المحوِّل منه (اختياري)' : 'Sender InstaPay Handle (Optional)'}</label>
-                            <input type="text" id="instaSender" class="form-control" placeholder="username@instapay" dir="ltr">
+                            <input type="text" id="instaSender" class="form-control" dir="ltr">
                         </div>
                     </div>
                 `;
@@ -2461,6 +2463,15 @@
             const { total } = getCartCalculations();
             const isAr = state.lang === 'ar';
             const count = state.cart.reduce((s, i) => s + i.qty, 0);
+
+            if (savedCustomerInfo.name) document.getElementById('chkName').value = savedCustomerInfo.name;
+            if (savedCustomerInfo.phone) document.getElementById('chkPhone').value = savedCustomerInfo.phone;
+            if (savedCustomerInfo.city) document.getElementById('chkCity').value = savedCustomerInfo.city;
+            if (savedCustomerInfo.address) document.getElementById('chkAddress').value = savedCustomerInfo.address;
+            if (savedCustomerInfo.mapLink && !state.customerMapLink) {
+                state.customerMapLink = savedCustomerInfo.mapLink;
+            }
+
             document.getElementById('checkoutFinalSummary').innerHTML = `
                 <div style="display: flex; justify-content: space-between; font-weight: 800; flex-wrap: wrap; gap: 8px; font-size: 0.9rem;">
                     <span>${isAr ? 'عدد العبوات:' : 'Total Packs:'} ${count}</span>
@@ -2483,6 +2494,15 @@
             const custCity = document.getElementById('chkCity').value.trim();
             const custAddress = document.getElementById('chkAddress').value.trim();
             const payMethod = document.getElementById('chkPayMethod').value;
+
+            savedCustomerInfo = {
+                name: custName,
+                phone: custPhone,
+                city: custCity,
+                address: custAddress,
+                mapLink: state.customerMapLink
+            };
+            localStorage.setItem('malazza_customer_info_v1', JSON.stringify(savedCustomerInfo));
 
             let paymentNote = 'الدفع عند الاستلام (نقدي)';
             if (payMethod === 'card') {
@@ -2522,7 +2542,6 @@ ${discount > 0 ? `الخصم (${state.coupon}): -${discount} ج.م\n` : ''}ال�
 
             state.cart = [];
             state.coupon = null;
-            state.customerMapLink = '';
             syncCart();
             closeCheckoutModal();
             showToast(isAr ? `تم تجهيز طلبك ${orderRef} وتحويلك للواتساب للإرسال!` : `Order ${orderRef} ready! Opening WhatsApp...`);
@@ -2668,7 +2687,7 @@ ${discount > 0 ? `الخصم (${state.coupon}): -${discount} ج.م\n` : ''}ال�
 
             document.getElementById('megaCatsList').innerHTML = categoriesData.map(c => `
                 <button class="mega-cat-item" onclick="filterAndGoShop('${c.id}', 'all')">
-                    <div class="mega-cat-icon"><i class="fa-solid ${c.icon}"></i></div>
+                    <div class="mega-cat-icon ${c.badgeClass}">${getCategoryCombSvg(c.combColor)}</div>
                     <div>
                         <div style="font-weight: 700; font-size: 0.86rem;">${lang === 'ar' ? c.nameAr : c.nameEn}</div>
                         <div style="font-size: 0.74rem; color: var(--text-muted);">${c.count} ${lang === 'ar' ? 'تتبيلات' : 'marinades'}</div>
