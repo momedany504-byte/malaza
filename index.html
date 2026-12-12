@@ -1,310 +1,622 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ملذّة | كل ما لذ وطاب - دجاج متبل جاهز للطهي</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>ملذّة | Malazza - كل ما لذ وطاب</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cpath d='M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z' fill='%23E53322'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/zWChwfND/935564284-4258107327828191-106496407505356425-n.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Lalezar&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
-            --bg-primary: #FDF6E3;
+            --bg-primary: #FDF9F0;
             --bg-secondary: #FFFFFF;
-            --bg-tertiary: #F5EBD0;
+            --bg-tertiary: #F5EFE0;
             --text-primary: #142744;
-            --text-secondary: #344767;
-            --text-muted: #68768E;
-            --border-color: rgba(20, 39, 68, 0.14);
+            --text-secondary: #3B4D6B;
+            --text-muted: #6C7C96;
             --accent-primary: #142744;
-            --accent-red: #E53322;
             --accent-light: rgba(20, 39, 68, 0.06);
-            --card-shadow: 0 6px 24px rgba(20, 39, 68, 0.07);
-            --card-shadow-hover: 0 14px 34px rgba(20, 39, 68, 0.14);
+            --accent-glow: rgba(20, 39, 68, 0.16);
+            --accent-secondary: #E53322;
+            --accent-secondary-light: rgba(229, 51, 34, 0.09);
+            --border-color: rgba(20, 39, 68, 0.11);
+            --header-bg: rgba(255, 255, 255, 0.92);
+            --card-shadow: 0 8px 26px rgba(20, 39, 68, 0.05);
+            --card-shadow-hover: 0 14px 36px rgba(20, 39, 68, 0.11);
             --radius-sm: 10px;
             --radius-md: 16px;
             --radius-lg: 22px;
-            --transition-fast: 0.18s ease;
-            --transition-normal: 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         [data-theme="dark"] {
-            --bg-primary: #0D1B30;
-            --bg-secondary: #142744;
-            --bg-tertiary: #1B3358;
+            --bg-primary: #0B1526;
+            --bg-secondary: #12213A;
+            --bg-tertiary: #192D4E;
             --text-primary: #FDF6E3;
-            --text-secondary: #E8DEC8;
-            --text-muted: #A9B8CE;
-            --border-color: rgba(253, 246, 227, 0.14);
+            --text-secondary: #D4DCE8;
+            --text-muted: #93A4BE;
             --accent-primary: #FDF6E3;
             --accent-light: rgba(253, 246, 227, 0.08);
-            --card-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
-            --card-shadow-hover: 0 14px 36px rgba(0, 0, 0, 0.5);
+            --accent-glow: rgba(229, 51, 34, 0.22);
+            --accent-secondary: #E53322;
+            --accent-secondary-light: rgba(229, 51, 34, 0.16);
+            --border-color: rgba(253, 246, 227, 0.12);
+            --header-bg: rgba(18, 33, 58, 0.92);
+            --card-shadow: 0 8px 26px rgba(0, 0, 0, 0.3);
+            --card-shadow-hover: 0 14px 36px rgba(0, 0, 0, 0.45);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
+        html {
+            scroll-behavior: smooth;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
         body {
             font-family: 'Cairo', sans-serif;
             background-color: var(--bg-primary);
             color: var(--text-primary);
             line-height: 1.65;
+            width: 100%;
+            max-width: 100%;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
+            position: relative;
+            transition: background-color var(--transition-normal), color var(--transition-normal);
         }
-        [dir="ltr"] body { font-family: 'Poppins', 'Cairo', sans-serif; }
-        a { text-decoration: none; color: inherit; }
-        button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
-        .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; width: 100%; }
 
-        /* Brand Loader */
+        a { color: inherit; text-decoration: none; }
+        button { font-family: inherit; border: none; background: none; cursor: pointer; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+        @media (max-width: 480px) { .container { padding: 0 14px; } }
+        .hero-h1, .promo-display { font-family: 'Lalezar', 'Cairo', sans-serif; font-weight: 400; letter-spacing: 0.2px; }
+
+        /* Brand Loading Screen */
         .malazza-loader-overlay {
-            position: fixed; inset: 0; background: #FDF6E3; z-index: 9999;
-            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
-            transition: opacity 0.35s ease, visibility 0.35s ease;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            z-index: 9999;
+            background: #142744;
+            color: #FDF6E3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            text-align: center;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
         }
         .malazza-loader-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-        .loader-circle-wrap { position: relative; width: 112px; height: 112px; display: flex; align-items: center; justify-content: center; }
+        .loader-circle-wrap { position: relative; width: 112px; height: 112px; display: flex; align-items: center; justify-content: center; margin: 0 auto; }
         .loader-spinner-ring {
             position: absolute; inset: 0; border-radius: 50%;
-            border: 4px solid rgba(20, 39, 68, 0.12); border-top-color: #E53322;
-            animation: spinRing 0.85s linear infinite;
+            border: 4px solid rgba(253, 246, 227, 0.14);
+            border-top-color: #E53322; border-right-color: #FDF6E3;
+            animation: spinLoader 0.95s linear infinite;
         }
-        .loader-logo-circle { width: 92px; height: 92px; border-radius: 50%; overflow: hidden; box-shadow: 0 8px 24px rgba(20, 39, 68, 0.16); }
+        .loader-logo-circle {
+            width: 88px; height: 88px; border-radius: 50%; overflow: hidden;
+            border: 3px solid #FDF6E3; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+        }
         .loader-logo-circle img { width: 100%; height: 100%; object-fit: cover; }
-        .loader-slogan-text { font-weight: 900; font-size: 1.2rem; color: #142744; }
+        .loader-slogan-text { font-family: 'Lalezar', 'Cairo', sans-serif; font-size: 1.65rem; letter-spacing: 0.5px; color: #FDF6E3; }
         .loader-slogan-text span { color: #E53322; }
-        @keyframes spinRing { to { transform: rotate(360deg); } }
+        @keyframes spinLoader { to { transform: rotate(360deg); } }
+
+        /* Rooster Comb Signature Motifs */
+        .comb-word-wrap { position: relative; display: inline-block; }
+        .comb-dots-svg {
+            position: absolute;
+            top: 0.03em;
+            left: 0.03em;
+            transform: rotate(-6deg);
+            width: 0.5em;
+            height: auto;
+            pointer-events: none;
+        }
+        .comb-e-svg {
+            position: absolute;
+            top: 3px;
+            inset-inline-start: auto;
+            inset-inline-end: -4px;
+            width: 28px;
+            height: 19px;
+            transform: rotate(10deg);
+            pointer-events: none;
+            filter: drop-shadow(0 2px 4px rgba(229, 51, 34, 0.25));
+        }
+        @media (max-width: 768px) {
+            .comb-e-svg {
+                top: -4px;
+                inset-inline-end: -5px;
+                width: 24px;
+                height: 16px;
+            }
+        }
+        .btn-comb-peek { position: relative; overflow: visible; }
+        .btn-comb-peek .peek-comb {
+            position: absolute; top: -15px; right: 14px; width: 26px; height: auto;
+            opacity: 0; transform: translateY(7px) rotate(8deg) scale(0.8);
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none;
+        }
+        [dir="ltr"] .btn-comb-peek .peek-comb { right: auto; left: 14px; transform: translateY(7px) scaleX(-1) rotate(8deg) scale(0.8); }
+        .btn-comb-peek:hover .peek-comb { opacity: 1; transform: translateY(0) rotate(8deg) scale(1); }
+        [dir="ltr"] .btn-comb-peek:hover .peek-comb { transform: translateY(0) scaleX(-1) rotate(8deg) scale(1); }
+
+        /* Decorative Section Divider with Red Rooster Comb */
+        .comb-section-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin: 4px auto 34px;
+            max-width: 540px;
+            padding: 0 20px;
+        }
+        .comb-section-divider::before,
+        .comb-section-divider::after {
+            content: '';
+            flex: 1;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, rgba(20, 39, 68, 0.16), rgba(229, 51, 34, 0.4), rgba(20, 39, 68, 0.16), transparent);
+        }
+        [data-theme="dark"] .comb-section-divider::before,
+        [data-theme="dark"] .comb-section-divider::after {
+            background: linear-gradient(90deg, transparent, rgba(253, 246, 227, 0.15), rgba(229, 51, 34, 0.55), rgba(253, 246, 227, 0.15), transparent);
+        }
+        .comb-section-divider svg {
+            width: 28px;
+            height: auto;
+            flex-shrink: 0;
+            transform: rotate(-6deg);
+        }
 
         /* Top Utility Bar */
-        .top-utility-bar { background: #142744; color: #FDF6E3; padding: 6px 0; font-size: 0.8rem; border-bottom: 2px solid #E53322; }
-        .utility-inner { display: flex; justify-content: flex-end; align-items: center; }
+        .top-utility-bar { background: #142744; color: #FDF6E3; font-size: 0.78rem; padding: 6px 0; border-bottom: 2px solid #E53322; width: 100%; }
+        .utility-inner { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
         .utility-links { display: flex; align-items: center; gap: 10px; }
-        .utility-link {
-            display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
-            border-radius: 99px; background: rgba(253, 246, 227, 0.1); color: #FDF6E3; font-weight: 700; font-size: 0.78rem;
-            transition: background var(--transition-fast);
-        }
-        .utility-link:hover { background: #E53322; }
+        .utility-link { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; padding: 3px 9px; border-radius: 6px; transition: background var(--transition-fast); }
+        .utility-link:hover { background: rgba(253, 246, 227, 0.14); }
 
         /* Main Header */
-        .main-header {
-            background: var(--bg-secondary); border-bottom: 1px solid var(--border-color);
-            position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 18px rgba(20, 39, 68, 0.05);
-        }
-        .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px; }
+        .main-header { position: sticky; top: 0; z-index: 1000; width: 100%; background: var(--header-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-color); box-shadow: 0 2px 18px rgba(20, 39, 68, 0.04); }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 68px; }
         .logo { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
-        .brand-logo-img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 2px solid #E53322; }
+        .brand-logo-img { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; border: 2px solid #E53322; background: var(--bg-tertiary); }
 
-        .primary-nav { display: flex; align-items: center; gap: 8px; }
-        .nav-item { position: relative; }
-        .nav-btn {
-            padding: 9px 16px; border-radius: 99px; font-weight: 800; font-size: 0.92rem;
-            color: var(--text-primary); display: inline-flex; align-items: center; gap: 6px;
-            transition: all var(--transition-fast);
-        }
-        .nav-btn:hover, .nav-btn.active { background: #142744; color: #FDF6E3; }
-        [data-theme="dark"] .nav-btn:hover, [data-theme="dark"] .nav-btn.active { background: #E53322; color: #FFFFFF; }
-        .nav-chevron { font-size: 0.72rem; }
+        .primary-nav { display: flex; align-items: center; gap: 26px; }
+        .nav-item { position: relative; height: 68px; display: flex; align-items: center; }
+        .nav-btn { position: relative; display: inline-flex; align-items: center; gap: 5px; padding: 8px 2px; font-weight: 700; font-size: 0.94rem; color: var(--text-secondary); white-space: nowrap; transition: color var(--transition-fast); }
+        .nav-btn::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 3px; border-radius: 99px; background: #E53322; transform: scaleX(0); transform-origin: center; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+        .nav-btn:hover, .nav-btn.active { color: var(--accent-primary); }
+        .nav-btn.active { font-weight: 800; }
+        .nav-btn.active::after, .nav-item:hover .nav-btn::after { transform: scaleX(1); }
+        .nav-chevron { font-size: 0.65rem; opacity: 0.75; transition: transform 0.25s ease; }
+        .nav-item:hover .nav-chevron { transform: rotate(180deg); color: #E53322; }
 
-        /* Mega Menu */
-        .mega-menu {
-            position: absolute; top: calc(100% + 10px); right: 0; width: 460px; max-width: 92vw;
-            background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg);
-            box-shadow: var(--card-shadow-hover); padding: 16px; opacity: 0; visibility: hidden;
-            transform: translateY(8px); transition: all var(--transition-normal); z-index: 1050;
+        @media (max-width: 768px) {
+            .header-inner { height: 62px; gap: 6px; }
+            .brand-logo-img { width: 38px; height: 38px; border-radius: 10px; }
+            .primary-nav { gap: 13px; }
+            .nav-item { height: 62px; }
+            .nav-btn { font-size: 0.8rem; }
+            .nav-chevron { display: none; }
         }
-        [dir="ltr"] .mega-menu { right: auto; left: 0; }
-        .nav-item:hover .mega-menu { opacity: 1; visibility: visible; transform: translateY(0); }
-        .mega-flavors-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-        .mega-flavor-item {
-            display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: var(--radius-sm);
-            border: 1px solid var(--border-color); background: var(--bg-primary); text-align: start;
-            transition: all var(--transition-fast);
+        @media (max-width: 370px) {
+            .primary-nav { gap: 9px; }
+            .nav-btn { font-size: 0.75rem; }
         }
-        .mega-flavor-item:hover { border-color: #E53322; transform: translateY(-2px); }
-        .mega-flavor-thumb { width: 44px; height: 42px; border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+
+        /* Mega Menu (Desktop Hover) */
+        .mega-menu { position: absolute; top: calc(100% + 4px); right: -40px; width: 540px; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); box-shadow: var(--card-shadow-hover); padding: 18px; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1); z-index: 1050; }
+        [dir="ltr"] .mega-menu { right: auto; left: -40px; }
+        @media (min-width: 961px) {
+            .nav-item:hover .mega-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        }
+        .mega-flavors-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .mega-flavor-item { display: flex; align-items: center; gap: 11px; padding: 8px 10px; border-radius: 12px; background: var(--bg-primary); border: 1px solid transparent; text-align: start; transition: all var(--transition-fast); }
+        .mega-flavor-item:hover { border-color: rgba(229, 51, 34, 0.35); background: var(--bg-tertiary); transform: translateY(-2px); }
+        .mega-flavor-thumb { width: 46px; height: 44px; border-radius: 10px; overflow: hidden; flex-shrink: 0; border: 1px solid var(--border-color); background: #FDF6E3; }
         .mega-flavor-thumb img { width: 100%; height: 100%; object-fit: cover; }
-        .mega-menu-footer {
-            display: flex; justify-content: space-between; align-items: center;
-            padding-top: 10px; border-top: 1px solid var(--border-color);
-        }
-        .mega-all-link { color: #E53322; font-weight: 800; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 6px; }
+        .mega-menu-footer { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+        .mega-all-link { display: inline-flex; align-items: center; gap: 7px; font-size: 0.84rem; font-weight: 800; color: #E53322; transition: gap var(--transition-fast); }
+        .mega-all-link:hover { gap: 11px; }
 
         /* Search */
-        .header-search { position: relative; flex: 1; max-width: 300px; }
-        .search-ico { position: absolute; top: 50%; right: 13px; transform: translateY(-50%); color: var(--text-muted); font-size: 0.85rem; }
-        [dir="ltr"] .search-ico { right: auto; left: 13px; }
-        .header-search input {
-            width: 100%; padding: 9px 36px 9px 14px; border-radius: 99px; border: 1px solid var(--border-color);
-            background: var(--bg-primary); color: var(--text-primary); font-family: inherit; font-size: 0.84rem;
-        }
-        [dir="ltr"] .header-search input { padding: 9px 14px 9px 36px; }
-        .header-search input:focus { outline: none; border-color: #E53322; }
-        .search-results-dropdown {
-            position: absolute; top: calc(100% + 8px); inset-inline: 0; background: var(--bg-secondary);
-            border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--card-shadow-hover);
-            max-height: 300px; overflow-y: auto; display: none; z-index: 1100;
-        }
+        .header-search { position: relative; flex: 1; max-width: 250px; }
+        .header-search input { width: 100%; padding: 8px 36px 8px 14px; border-radius: 99px; border: 1px solid var(--border-color); background: var(--bg-tertiary); color: var(--text-primary); font-family: inherit; font-size: 0.8rem; transition: all var(--transition-fast); }
+        [dir="ltr"] .header-search input { padding: 8px 14px 8px 36px; }
+        .header-search input:focus { outline: none; border-color: #E53322; background: var(--bg-secondary); box-shadow: 0 0 0 3px var(--accent-secondary-light); }
+        .header-search .search-ico { position: absolute; top: 50%; right: 13px; transform: translateY(-50%); color: var(--text-muted); font-size: 0.8rem; }
+        [dir="ltr"] .header-search .search-ico { right: auto; left: 13px; }
+        .search-results-dropdown { position: absolute; top: calc(100% + 8px); left: 0; right: 0; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: var(--card-shadow-hover); max-height: 340px; overflow-y: auto; display: none; z-index: 1020; }
         .search-results-dropdown.open { display: block; }
-        .search-result-row {
-            display: flex; align-items: center; gap: 10px; padding: 10px 12px;
-            border-bottom: 1px solid var(--border-color); cursor: pointer;
-        }
+        .search-result-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--border-color); cursor: pointer; }
         .search-result-row:hover { background: var(--accent-light); }
+        @media (max-width: 960px) { .header-search { display: none; } }
 
-        /* Header Icons */
-        .header-actions { display: flex; align-items: center; gap: 10px; }
-        .icon-btn {
-            position: relative; width: 40px; height: 40px; border-radius: 50%; background: var(--bg-primary);
-            border: 1px solid var(--border-color); display: inline-flex; align-items: center; justify-content: center;
-            font-size: 1rem; transition: all var(--transition-fast);
-        }
-        .icon-btn:hover { background: #142744; color: #FDF6E3; border-color: #142744; }
-        .badge-count {
-            position: absolute; top: -4px; right: -4px; min-width: 19px; height: 19px; padding: 0 5px;
-            border-radius: 99px; background: #E53322; color: #FFFFFF; font-size: 0.7rem; font-weight: 800;
-            display: flex; align-items: center; justify-content: center;
-        }
+        /* Compact Header Action Icons */
+        .header-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+        .icon-btn { width: 35px; height: 35px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: var(--bg-tertiary); border: 1px solid var(--border-color); color: var(--text-primary); font-size: 0.88rem; position: relative; flex-shrink: 0; transition: all var(--transition-fast); }
+        .icon-btn:hover { border-color: #E53322; color: #E53322; transform: translateY(-1px); }
+        .badge-count { position: absolute; top: -4px; right: -4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px; background: #E53322; color: #FDF6E3; font-size: 0.62rem; font-weight: 800; display: flex; align-items: center; justify-content: center; line-height: 1; }
 
-        @media (max-width: 820px) {
-            .header-inner { flex-wrap: wrap; }
-            .header-search { order: 3; max-width: 100%; width: 100%; flex-basis: 100%; }
-        }
-
-        /* SPA Views */
-        .spa-view { display: none; animation: fadeInView 0.25s ease; }
-        .spa-view.active { display: block; }
-        @keyframes fadeInView { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* Buttons & Comb Peek */
-        .btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            padding: 11px 22px; border-radius: 99px; font-weight: 800; font-size: 0.9rem;
-            transition: all var(--transition-fast); position: relative;
-        }
-        .btn-lg { padding: 14px 30px; font-size: 1rem; }
-        .btn-sm { padding: 7px 14px; font-size: 0.8rem; }
-        .btn-primary { background: #142744; color: #FDF6E3; }
-        .btn-primary:hover { background: #E53322; color: #FFFFFF; }
-        .btn-accent { background: #E53322; color: #FDF6E3; box-shadow: 0 6px 18px rgba(229, 51, 34, 0.28); }
-        .btn-accent:hover { background: #c92616; transform: translateY(-2px); }
-        .btn-secondary { background: var(--bg-primary); color: var(--text-primary); border: 1px solid var(--border-color); }
-        .btn-secondary:hover { border-color: #142744; }
-        .btn-whatsapp { background: #16A34A; color: #FFFFFF; box-shadow: 0 6px 18px rgba(22, 163, 74, 0.26); }
+        /* Buttons */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border-radius: var(--radius-md); font-weight: 700; font-size: 0.88rem; transition: all var(--transition-fast); cursor: pointer; }
+        .btn-primary { background: #142744; color: #FDF6E3; box-shadow: 0 4px 14px var(--accent-glow); }
+        .btn-primary:hover { background: #0D1B30; transform: translateY(-2px); }
+        [data-theme="dark"] .btn-primary { background: #E53322; color: #FDF6E3; }
+        [data-theme="dark"] .btn-primary:hover { background: #F04332; }
+        .btn-accent { background: #E53322; color: #FDF6E3; box-shadow: 0 6px 18px rgba(229, 51, 34, 0.25); }
+        .btn-accent:hover { background: #C92616; transform: translateY(-2px); }
+        .btn-whatsapp { background: #16A34A; color: #FFFFFF; box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28); }
         .btn-whatsapp:hover { background: #15803D; transform: translateY(-2px); }
-        .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        .btn-secondary { background: var(--bg-secondary); color: var(--accent-primary); border: 1.5px solid var(--border-color); }
+        .btn-secondary:hover { border-color: var(--accent-primary); background: var(--accent-light); }
+        .btn-sm { padding: 7px 14px; font-size: 0.8rem; border-radius: var(--radius-sm); }
+        .btn-lg { padding: 14px 30px; font-size: 0.98rem; }
 
-        .btn-comb-peek .peek-comb {
-            position: absolute; top: -13px; left: 50%; transform: translateX(-50%) scale(0.85);
-            width: 34px; height: 22px; opacity: 0; pointer-events: none; transition: all 0.22s ease;
-        }
-        .btn-comb-peek:hover .peek-comb { opacity: 1; transform: translateX(-50%) scale(1); }
-
-        /* Typography & Eyebrows */
-        .eyebrow-label {
-            display: inline-block; padding: 4px 14px; border-radius: 99px; background: rgba(229, 51, 34, 0.12);
-            color: #E53322; font-weight: 800; font-size: 0.78rem; margin-bottom: 10px;
-        }
-        .section-pad { padding: 44px 0; }
-        .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
-        .section-title { font-size: clamp(1.45rem, 2.8vw, 2rem); font-weight: 900; line-height: 1.25; }
-
-        /* Hero Section */
-        .hero-section { padding: 46px 0 32px; }
-        .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
-        @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; text-align: center; } .hero-btns { justify-content: center; } }
-        .hero-h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 900; line-height: 1.22; margin-bottom: 16px; }
-        .highlight-red { color: #E53322; }
-        .comb-word-wrap { position: relative; display: inline-block; }
-        .comb-dots-svg { position: absolute; bottom: -14px; left: 50%; transform: translateX(-50%); width: 32px; height: 20px; }
-        .comb-e-svg { position: absolute; top: -15px; right: -6px; width: 28px; height: 18px; }
-        .hero-p { font-size: 1.02rem; color: var(--text-secondary); margin-bottom: 26px; max-width: 560px; }
-        @media (max-width: 860px) { .hero-p { margin-inline: auto; } }
-        .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
-        .hero-showcase-frame {
-            background: var(--bg-secondary); padding: 14px; border-radius: 28px;
-            border: 2px solid rgba(229, 51, 34, 0.25); box-shadow: var(--card-shadow-hover);
-        }
-        .hero-showcase-inner { border-radius: 20px; overflow: hidden; aspect-ratio: 1 / 0.92; background: #FDF6E3; }
-        .hero-showcase-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-        .comb-section-divider { display: flex; justify-content: center; padding: 8px 0 24px; }
-        .comb-section-divider svg { width: 42px; height: 28px; }
-
-        /* Flash Banner */
-        .flash-banner {
-            background: linear-gradient(135deg, #142744 0%, #1E3A63 100%); color: #FDF6E3;
-            border-radius: var(--radius-lg); padding: 28px 32px; display: flex;
-            align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
-            border: 2px solid #E53322; box-shadow: var(--card-shadow-hover);
-        }
-        .countdown-boxes { display: flex; gap: 10px; }
-        .time-box {
-            background: rgba(253, 246, 227, 0.1); border: 1px solid rgba(253, 246, 227, 0.2);
-            border-radius: 12px; padding: 10px 14px; text-align: center; min-width: 66px;
-        }
-        .time-val { font-size: 1.45rem; font-weight: 900; color: #FDF6E3; line-height: 1.1; }
-        .time-lbl { font-size: 0.72rem; color: #E8DEC8; margin-top: 2px; }
-
-        /* Visual Story Strip (Quality Page) */
-        .visual-story-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 36px; }
-        @media (max-width: 960px) { .visual-story-grid { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 520px) { .visual-story-grid { grid-template-columns: 1fr; } }
-        .story-photo-card {
-            background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg);
-            overflow: hidden; box-shadow: var(--card-shadow); cursor: pointer;
-        }
-        .story-photo-frame { position: relative; aspect-ratio: 1 / 0.95; overflow: hidden; }
-        .story-photo-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
-        .story-photo-card:hover .story-photo-frame img { transform: scale(1.04); }
-        .story-step-pill {
-            position: absolute; top: 12px; right: 12px; background: #E53322; color: #FDF6E3;
-            font-weight: 900; font-size: 0.8rem; padding: 4px 11px; border-radius: 99px; z-index: 2;
-        }
-        .story-photo-overlay {
-            position: absolute; inset: 0; background: rgba(20, 39, 68, 0.88); color: #FDF6E3;
-            padding: 18px; display: flex; flex-direction: column; justify-content: center;
-            opacity: 0; transition: opacity 0.25s ease;
-        }
-        .story-photo-card:hover .story-photo-overlay, .story-photo-card.expanded .story-photo-overlay { opacity: 1; }
-        .story-overlay-tag { color: #E53322; font-weight: 800; font-size: 0.76rem; margin-bottom: 6px; }
-        .story-overlay-desc { font-size: 0.82rem; line-height: 1.6; }
-        .story-caption-below { padding: 14px 16px; }
-        .story-caption-title { font-size: 0.92rem; font-weight: 800; line-height: 1.4; }
-
-        /* Editorial Info Rows */
-        .editorial-info-list { display: grid; gap: 16px; }
-        .editorial-info-row { display: flex; align-items: flex-start; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border-color); }
-        .editorial-info-row:last-child { border-bottom: none; padding-bottom: 0; }
-        .editorial-info-ico {
-            width: 40px; height: 40px; border-radius: 12px; background: var(--accent-light);
-            color: #E53322; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;
-        }
-
-        /* Location Pin Row */
+        /* Location Pin */
         .address-input-row { display: flex; gap: 8px; align-items: stretch; }
-        .btn-location {
-            display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: var(--radius-sm);
-            background: #142744; color: #FDF6E3; font-weight: 700; font-size: 0.8rem; white-space: nowrap;
-        }
-        .btn-location.pinned { background: #16A34A; color: #FFFFFF; }
-        .location-status-card {
-            margin-top: 8px; padding: 10px 12px; border-radius: var(--radius-sm);
-            background: var(--accent-light); border: 1px solid var(--border-color); display: grid; gap: 8px; font-size: 0.8rem;
-        }
-        .location-status-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .address-input-row .form-control { flex: 1; min-width: 0; }
+        @media (max-width: 480px) { .address-input-row { flex-direction: column; } .btn-location { padding: 10px 14px; } }
+        .btn-location { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 15px; border-radius: var(--radius-sm); background: #142744; color: #FDF6E3; font-weight: 700; font-size: 0.82rem; white-space: nowrap; box-shadow: 0 4px 12px var(--accent-glow); transition: all var(--transition-fast); flex-shrink: 0; }
+        .btn-location:hover { background: #E53322; transform: translateY(-1px); }
+        .btn-location.pinned { background: #16A34A; color: #FFFFFF; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28); }
+        .location-status-card { margin-top: 8px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--accent-light); border: 1px solid var(--border-color); font-size: 0.8rem; display: flex; flex-direction: column; gap: 8px; }
+        .location-status-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
-        /* Catalog Layout */
-        .catalog-layout { display: grid; grid-template-columns: 270px 1fr; gap: 26px; align-items: start; }
-        @media (max-width: 880px) { .catalog-layout { grid-template-columns: 1fr; } }
-        .filter-sidebar {
-            background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg);
-            padding: 20px; box-shadow: var(--card-shadow);
+        /* Section Eyebrows */
+        .section-pad { padding: 54px 0; }
+        @media (max-width: 768px) { .section-pad { padding: 36px 0; } }
+        .section-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; }
+        .eyebrow-label { display: inline-flex; align-items: center; gap: 10px; font-size: 0.8rem; font-weight: 800; color: #E53322; letter-spacing: 0.4px; margin-bottom: 8px; }
+        .eyebrow-label::before { content: ''; width: 24px; height: 2.5px; border-radius: 99px; background: #E53322; flex-shrink: 0; }
+        .eyebrow-label.centered::after { content: ''; width: 24px; height: 2.5px; border-radius: 99px; background: #E53322; flex-shrink: 0; }
+        @media (max-width: 960px) { .hero-eyebrow::after { content: ''; width: 24px; height: 2.5px; border-radius: 99px; background: #E53322; flex-shrink: 0; } }
+        @media (max-width: 768px) {
+            .section-head { flex-direction: column; align-items: center; text-align: center; }
+            .section-head > div { width: 100%; display: flex; flex-direction: column; align-items: center; }
+            .eyebrow-label::after { content: ''; width: 24px; height: 2.5px; border-radius: 99px; background: #E53322; flex-shrink: 0; }
+            .shop-toolbar-controls { justify-content: center !important; width: 100% !important; }
         }
-        .filter-block { margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--border-color); }
+        .section-title { font-size: clamp(1.32rem, 4.6vw, 2.05rem); font-weight: 800; line-height: 1.35; letter-spacing: -0.2px; }
+
+        .spa-view { display: none; width: 100%; animation: viewFadeIn 0.35s ease; }
+        .spa-view.active { display: block; }
+        @keyframes viewFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Clean 100% Pure Hero Section */
+        .hero-section { padding: 52px 0 42px; background: transparent; width: 100%; }
+        @media (max-width: 768px) { .hero-section { padding: 30px 0 28px; } }
+        .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
+        @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 28px; } }
+        .hero-h1 { font-size: clamp(2.15rem, 6.2vw, 3.75rem); line-height: 1.24; margin-bottom: 18px; }
+        .hero-h1 .highlight-red { color: #E53322; }
+        .hero-p { font-size: 1.02rem; color: var(--text-secondary); margin-bottom: 28px; max-width: 530px; font-weight: 500; }
+        @media (max-width: 960px) { .hero-p { margin-inline: auto; font-size: 0.95rem; padding-inline: 6px; } }
+        .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+        @media (max-width: 960px) { .hero-btns { justify-content: center; } }
+
+        .hero-showcase-frame { position: relative; border-radius: var(--radius-lg); width: 100%; aspect-ratio: 1 / 0.95; max-width: 460px; margin: 0 auto; background: var(--bg-secondary); border: 1px solid var(--border-color); box-shadow: var(--card-shadow-hover); padding: 12px; display: flex; align-items: center; justify-content: center; }
+        .hero-showcase-inner { width: 100%; height: 100%; border-radius: calc(var(--radius-lg) - 8px); background: #FDF6E3; border: 1px solid var(--border-color); overflow: hidden; }
+        .hero-showcase-inner img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Flash Sale Banner */
+        .flash-banner { background: #142744; color: #FDF6E3; border-radius: var(--radius-lg); padding: 30px 34px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 22px; box-shadow: var(--card-shadow-hover); border: 1px solid rgba(253, 246, 227, 0.14); }
+        @media (max-width: 640px) { .flash-banner { padding: 24px 20px; text-align: center; justify-content: center; } }
+        .countdown-boxes { display: flex; gap: 10px; justify-content: center; }
+        .time-box { background: rgba(253, 246, 227, 0.08); border: 1px solid rgba(253, 246, 227, 0.18); border-radius: 12px; padding: 10px 15px; text-align: center; min-width: 66px; }
+        .time-val { font-size: 1.45rem; font-weight: 900; color: #FDF6E3; line-height: 1.1; }
+        .time-lbl { font-size: 0.7rem; color: #E8DEC8; font-weight: 600; margin-top: 2px; }
+
+        /* =====================================================================
+           CUSTOM EDITORIAL & TACTILE CRAFT DESIGN FOR QUALITY & CONTACT VIEW
+           (Bespoke Layout: Heritage Factory Stamp + Split Ledger + Direct Desk)
+           ===================================================================== */
+        .quality-editorial-hero {
+            position: relative;
+            background: #142744;
+            color: #FDF6E3;
+            border-radius: 26px;
+            padding: 40px 44px;
+            margin-bottom: 34px;
+            overflow: hidden;
+            border: 1.5px solid rgba(253, 246, 227, 0.14);
+            box-shadow: 0 18px 44px rgba(20, 39, 68, 0.18);
+            display: grid;
+            grid-template-columns: 1.35fr 0.65fr;
+            gap: 28px;
+            align-items: center;
+        }
+        [data-theme="dark"] .quality-editorial-hero {
+            background: #0F1C33;
+            border-color: rgba(253, 246, 227, 0.16);
+        }
+        .quality-editorial-hero::before {
+            content: '';
+            position: absolute;
+            inset: 10px;
+            border: 1px dashed rgba(253, 246, 227, 0.22);
+            border-radius: 18px;
+            pointer-events: none;
+        }
+        @media (max-width: 860px) {
+            .quality-editorial-hero {
+                grid-template-columns: 1fr;
+                padding: 30px 22px;
+                text-align: center;
+            }
+        }
+        .quality-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #FDF6E3;
+            background: #E53322;
+            padding: 4px 14px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+            letter-spacing: 0.3px;
+        }
+        .quality-hero-title {
+            font-family: 'Lalezar', 'Cairo', sans-serif;
+            font-size: clamp(1.85rem, 4.2vw, 2.75rem);
+            line-height: 1.25;
+            color: #FDF6E3;
+            margin-bottom: 12px;
+        }
+        .quality-hero-lead {
+            font-size: 0.94rem;
+            color: #E2D9C5;
+            line-height: 1.75;
+            max-width: 600px;
+        }
+        @media (max-width: 860px) { .quality-hero-lead { margin-inline: auto; } }
+
+        /* Tactile Butcher / Factory Guarantee Seal */
+        .factory-seal-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+        .factory-seal-ring {
+            width: 168px;
+            height: 168px;
+            border-radius: 50%;
+            border: 3px solid #E53322;
+            background: rgba(253, 246, 227, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            text-align: center;
+            position: relative;
+            transform: rotate(-4deg);
+            box-shadow: inset 0 0 0 5px #142744, inset 0 0 0 6.5px rgba(253, 246, 227, 0.35);
+        }
+        .factory-seal-ring .seal-temp {
+            font-family: 'Lalezar', 'Cairo', sans-serif;
+            font-size: 2.2rem;
+            line-height: 1;
+            color: #E53322;
+            margin: 4px 0;
+        }
+        .factory-seal-ring .seal-top {
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            color: #FDF6E3;
+            opacity: 0.85;
+        }
+        .factory-seal-ring .seal-bottom {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #FDF6E3;
+            border-top: 1px solid rgba(253, 246, 227, 0.25);
+            padding-top: 4px;
+            margin-top: 4px;
+        }
+
+        /* Editorial 2-Column Manifesto + Craft Specs Ledger */
+        .craft-ledger-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 28px;
+            margin-bottom: 38px;
+            align-items: stretch;
+        }
+        @media (max-width: 900px) { .craft-ledger-grid { grid-template-columns: 1fr; } }
+
+        .craft-story-panel {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 22px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .craft-story-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--accent-primary);
+        }
+        .craft-story-header h3 {
+            font-size: 1.22rem;
+            font-weight: 900;
+            color: var(--text-primary);
+        }
+        .craft-spec-rows {
+            display: flex;
+            flex-direction: column;
+        }
+        .craft-spec-row {
+            display: grid;
+            grid-template-columns: 44px 1fr;
+            gap: 14px;
+            padding: 16px 0;
+            border-bottom: 1px dashed var(--border-color);
+            align-items: start;
+        }
+        .craft-spec-row:last-child { border-bottom: none; padding-bottom: 0; }
+        .craft-spec-row:first-child { padding-top: 0; }
+        .craft-spec-num {
+            font-family: 'Lalezar', 'Cairo', sans-serif;
+            font-size: 1.45rem;
+            line-height: 1.1;
+            color: #E53322;
+            background: var(--accent-secondary-light);
+            height: 40px;
+            width: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .craft-spec-content h4 {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+        .craft-spec-content p {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        /* Factory Origin & Cold-Chain Ticket Panel */
+        .origin-ticket-panel {
+            background: var(--bg-tertiary);
+            border: 1.5px solid var(--border-color);
+            border-radius: 22px;
+            padding: 30px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .origin-badge-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--bg-secondary);
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+        }
+        .origin-fact-list {
+            display: grid;
+            gap: 12px;
+        }
+        .origin-fact-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border-inline-start: 4px solid #142744;
+            font-size: 0.85rem;
+        }
+        [data-theme="dark"] .origin-fact-item { border-inline-start-color: #E53322; }
+        .origin-fact-item span:first-child { color: var(--text-muted); font-weight: 700; }
+        .origin-fact-item strong { color: var(--text-primary); font-weight: 800; text-align: end; }
+
+        /* Direct Concierge Contact Desk */
+        .contact-desk-wrapper {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            box-shadow: var(--card-shadow-hover);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+        }
+        @media (max-width: 860px) { .contact-desk-wrapper { grid-template-columns: 1fr; } }
+
+        .contact-desk-info {
+            background: #142744;
+            color: #FDF6E3;
+            padding: 34px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        .desk-channel-list {
+            display: grid;
+            gap: 16px;
+        }
+        .desk-channel-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(253, 246, 227, 0.12);
+        }
+        .desk-channel-item:last-child { border-bottom: none; padding-bottom: 0; }
+        .desk-channel-ico {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(253, 246, 227, 0.1);
+            color: #E53322;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .desk-channel-ico.wa { background: rgba(22, 163, 74, 0.2); color: #4ADE80; }
+        .contact-desk-form {
+            padding: 34px 32px;
+        }
+        @media (max-width: 520px) {
+            .contact-desk-info, .contact-desk-form { padding: 24px 20px; }
+        }
+        .desk-input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        @media (max-width: 560px) { .desk-input-row { grid-template-columns: 1fr; gap: 0; } }
+
+        /* Catalog & Product Cards */
+        .catalog-layout { display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: start; }
+        @media (max-width: 960px) { .catalog-layout { grid-template-columns: 1fr; } }
+        .filter-sidebar { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 20px; position: sticky; top: 86px; box-shadow: var(--card-shadow); }
+        @media (max-width: 960px) { .filter-sidebar { position: static; } }
+        .filter-block { padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--border-color); }
         .filter-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
         .filter-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 10px; display: flex; justify-content: space-between; }
         .filter-option { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 0.85rem; color: var(--text-secondary); cursor: pointer; }
@@ -344,10 +656,9 @@
         .cooking-method-row i { color: #E53322; margin-top: 3px; flex-shrink: 0; }
 
         /* Grids */
-        .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
         .quickview-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; align-items: center; }
         .checkout-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        @media (max-width: 860px) { .split-grid, .quickview-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 860px) { .quickview-grid { grid-template-columns: 1fr; } }
         @media (max-width: 520px) { .checkout-two-col { grid-template-columns: 1fr; gap: 0; } }
 
         /* Forms & Payment */
@@ -478,7 +789,7 @@
     <!-- Main SPA Views -->
     <main style="flex: 1; width: 100%;">
 
-        <!-- View 1: Home -->
+        <!-- View 1: Home (Hero + Flash Deal Only — 3-Step Section Removed) -->
         <div id="view-home" class="spa-view active">
             <section class="hero-section">
                 <div class="container hero-grid">
@@ -512,7 +823,7 @@
             </div>
 
             <!-- Flash Sale Countdown -->
-            <section class="container" style="margin-bottom: 54px;">
+            <section class="container" style="margin-bottom: 58px;">
                 <div class="flash-banner">
                     <div>
                         <span style="background: #E53322; color: #FDF6E3; padding: 4px 12px; border-radius: 99px; font-size: 0.74rem; font-weight: 700;" data-i18n="flashTag">عروض نهاية الأسبوع</span>
@@ -532,7 +843,7 @@
             </section>
         </div>
 
-        <!-- View 2: Shop & Catalog -->
+        <!-- View 2: Shop & Catalog (All 6 Marinades Here) -->
         <div id="view-shop" class="spa-view">
             <section class="container section-pad" style="padding-top: 28px;">
                 <div class="section-head">
@@ -588,72 +899,166 @@
             </section>
         </div>
 
-        <!-- View 3: About, Quality & Contact -->
+        <!-- View 3: Bespoke Craft Quality & Concierge Contact (No Generic Template Cards) -->
         <div id="view-about" class="spa-view">
             <section class="container section-pad" style="padding-top: 28px;">
-                <div class="section-head">
-                    <div>
-                        <span class="eyebrow-label" data-i18n="qualTag">رحلة الجودة</span>
-                        <h2 class="section-title" data-i18n="qualTitle">من مزارعنا إلى سفرتك بأعلى معايير الجودة</h2>
+
+                <!-- 1. Editorial Brand Quality Banner with Tactile Cold-Chain Seal -->
+                <div class="quality-editorial-hero">
+                    <div style="position: relative; z-index: 2;">
+                        <span class="quality-kicker" data-i18n="qualTag">ميثاق ملذّة للجودة والطزاجة</span>
+                        <h2 class="quality-hero-title" data-i18n="qualHeroTitle">من المزرعة للتتبيل الطبيعي.. ثم التجميد الفوري</h2>
+                        <p class="quality-hero-lead" data-i18n="qualHeroDesc">في ملذّة، نؤمن أن الطعم الأصيل لا يحتاج لمواد حافظة أو مكسبات صناعية. نختار دواجن طازجة مغذاة على أعلاف نباتية 100%، ونجهزها بخلطاتنا الطبيعية في مصنع وادي النيل وفق المواصفات القياسية المصرية.</p>
                     </div>
-                    <div style="font-size: 0.82rem; color: var(--text-muted); font-weight: 700;" data-i18n="storyHoverHint">مرر الماوس أو اضغط على أي صورة لعرض التفاصيل</div>
+                    <div class="factory-seal-wrap">
+                        <div class="factory-seal-ring">
+                            <span class="seal-top" data-i18n="sealTop">سلسلة تبريد متكاملة</span>
+                            <div class="seal-temp" dir="ltr">-18°C</div>
+                            <span class="seal-bottom" data-i18n="sealBot">حلال 100% • بدون إضافات</span>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Visual Story Strip -->
-                <div class="visual-story-grid" id="visualStoryGrid"></div>
-
-                <!-- Editorial Delivery & Direct WhatsApp Contact -->
-                <div class="split-grid">
-                    <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--card-shadow);">
-                        <span class="eyebrow-label" data-i18n="deliveryEyebrow">خدمة التوصيل</span>
-                        <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 14px;" data-i18n="branchesTitle">نطاق التوصيل وخدمة العملاء</h3>
-                        <div class="editorial-info-list">
-                            <div class="editorial-info-row">
-                                <div class="editorial-info-ico"><i class="fa-solid fa-truck-fast"></i></div>
-                                <div>
-                                    <strong style="font-size: 0.94rem; display: block; margin-bottom: 3px;" data-i18n="br1Title">التوصيل المبرد السريع</strong>
-                                    <div style="font-size: 0.84rem; color: var(--text-secondary);" data-i18n="br1Desc">توصيل مبرد لباب البيت مع الحفاظ على درجة التجميد الكاملة (-18°C).</div>
-                                </div>
+                <!-- 2. Split Craft Ledger & Factory Origin Ticket -->
+                <div class="craft-ledger-grid">
+                    <!-- Left/Right: Numbered Craft Ledger (No Boxy 4-Column Grid) -->
+                    <div class="craft-story-panel">
+                        <div>
+                            <div class="craft-story-header">
+                                <h3 data-i18n="ledgerHeading">معايير التجهيز والتعبئة</h3>
+                                <svg width="26" height="18" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>
                             </div>
-                            <div class="editorial-info-row">
-                                <div class="editorial-info-ico"><i class="fa-solid fa-clock"></i></div>
-                                <div>
-                                    <strong style="font-size: 0.94rem; display: block; margin-bottom: 3px;" data-i18n="br2Title">مواعيد استقبال الطلبات</strong>
-                                    <div style="font-size: 0.84rem; color: var(--text-secondary);" data-i18n="br2Desc">يومياً من الساعة 10 صباحاً حتى 11 مساءً طوال أيام الأسبوع.</div>
+                            <div class="craft-spec-rows">
+                                <div class="craft-spec-row">
+                                    <div class="craft-spec-num">٠١</div>
+                                    <div class="craft-spec-content">
+                                        <h4 data-i18n="cert1Title">تتبيلات طبيعية 100% بلا مواد حافظة</h4>
+                                        <p data-i18n="cert1Desc">نستخدم الثوم والزنجبيل الطازج، دبس الرمان، العسل الطبيعي، والتوابل الكاملة دون أي ألوان صناعية أو مواد حافظة.</p>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="editorial-info-row">
-                                <div class="editorial-info-ico" style="color: #16A34A;"><i class="fa-brands fa-whatsapp"></i></div>
-                                <div>
-                                    <strong style="font-size: 0.94rem; display: block; margin-bottom: 3px;" data-i18n="br3Title">التواصل المباشر عبر واتساب</strong>
-                                    <div style="font-size: 0.84rem; color: var(--text-secondary);" data-i18n="br3Desc">فريقنا جاهز للرد على استفساراتكم وتأكيد الطلبات فوراً.</div>
+                                <div class="craft-spec-row">
+                                    <div class="craft-spec-num">٠٢</div>
+                                    <div class="craft-spec-content">
+                                        <h4 data-i18n="cert2Title">ذبح حلال 100% وأعلاف نباتية</h4>
+                                        <p data-i18n="cert2Desc">دواجن مختارة بعناية من مزارعنا، مذبوحة وفق الشريعة الإسلامية ومغذاة على أعلاف نباتية خالصة.</p>
+                                    </div>
+                                </div>
+                                <div class="craft-spec-row">
+                                    <div class="craft-spec-num">٠٣</div>
+                                    <div class="craft-spec-content">
+                                        <h4 data-i18n="cert3Title">تجميد سريع يحفظ العصارة والألياف</h4>
+                                        <p data-i18n="cert3Desc">تُحفظ كل دجاجة متبلة عند درجة -18 تحت الصفر وتصلك في سيارة مبردة لتحافظ على طراوتها عند الطهي.</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <form id="contactUsForm" style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--card-shadow);">
-                        <span class="eyebrow-label" data-i18n="contactEyebrow">تواصل معنا</span>
-                        <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 16px;" data-i18n="contactFormTitle">أرسل استفسارك على واتساب</h3>
-                        <div class="form-group">
-                            <label class="form-label" data-i18n="fullName">الاسم بالكامل *</label>
-                            <input type="text" id="contactName" class="form-control" required>
+                    <!-- Origin & Production Fact Sheet -->
+                    <div class="origin-ticket-panel">
+                        <div>
+                            <div class="origin-badge-strip">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <i class="fa-solid fa-industry" style="color: #E53322; font-size: 1.25rem;"></i>
+                                    <div>
+                                        <div style="font-weight: 800; font-size: 0.94rem;" data-i18n="originTitle">بطاقة المنشأ والتصنيع</div>
+                                        <div style="font-size: 0.76rem; color: var(--text-muted);" data-i18n="originSub">بيانات الجودة المعتمدة على العبوة</div>
+                                    </div>
+                                </div>
+                                <span style="background: #16A34A; color: #fff; font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 99px;" data-i18n="verifiedTag">معتمد</span>
+                            </div>
+
+                            <div class="origin-fact-list" style="margin-top: 16px;">
+                                <div class="origin-fact-item">
+                                    <span data-i18n="fact1Lbl">جهة التصنيع</span>
+                                    <strong data-i18n="fact1Val">مصنع وادي النيل للحوم والدواجن المصنعة</strong>
+                                </div>
+                                <div class="origin-fact-item">
+                                    <span data-i18n="fact2Lbl">المواصفات القياسية</span>
+                                    <strong data-i18n="fact2Val">مطابق للمواصفات القياسية المصرية</strong>
+                                </div>
+                                <div class="origin-fact-item">
+                                    <span data-i18n="fact3Lbl">التقطيع والتجهيز</span>
+                                    <strong data-i18n="fact3Val">دجاجة كاملة تقطيعة فراشة متبلة</strong>
+                                </div>
+                                <div class="origin-fact-item">
+                                    <span data-i18n="fact4Lbl">درجة الحفظ والنقل</span>
+                                    <strong dir="ltr">-18°C Frozen Cold-Chain</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="padding-top: 12px; border-top: 1px dashed var(--border-color); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+                            <span style="font-size: 0.82rem; font-weight: 700; color: var(--text-secondary);" data-i18n="readyTastePrompt">جاهز تجرب تتبيلاتنا في مطبخك؟</span>
+                            <button class="btn btn-accent btn-sm btn-comb-peek" onclick="navigateTo('shop')">
+                                <svg class="peek-comb" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>
+                                <span data-i18n="browse6Btn">تصفح الـ 6 تتبيلات</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Unified Direct Concierge Contact Desk -->
+                <div class="contact-desk-wrapper">
+                    <div class="contact-desk-info">
+                        <div>
+                            <span style="display: inline-block; font-size: 0.76rem; font-weight: 800; color: #E53322; letter-spacing: 0.5px; margin-bottom: 8px;" data-i18n="deskKicker">مكتب خدمة عملاء ملذّة</span>
+                            <h3 style="font-family: 'Lalezar', 'Cairo', sans-serif; font-size: 1.85rem; line-height: 1.25; margin-bottom: 10px;" data-i18n="branchesTitle">تواصل معنا مباشرة</h3>
+                            <p style="font-size: 0.86rem; color: #D4DCE8; line-height: 1.7;" data-i18n="deskIntro">سواء كنت تستفسر عن مكونات التتبيلات، مواعيد التوصيل المبرد لمنطقتك، أو طلبات العزومات والكميات، فريقنا معك خطوة بخطوة.</p>
+                        </div>
+
+                        <div class="desk-channel-list">
+                            <div class="desk-channel-item">
+                                <div class="desk-channel-ico"><i class="fa-solid fa-truck-fast"></i></div>
+                                <div>
+                                    <strong style="display: block; font-size: 0.92rem; margin-bottom: 2px;" data-i18n="br1Title">التوصيل المبرد السريع</strong>
+                                    <span style="font-size: 0.81rem; color: #CBD5E1;" data-i18n="br1Desc">توصيل مبرد لباب البيت مع الحفاظ على درجة التجميد الكاملة (-18°C).</span>
+                                </div>
+                            </div>
+                            <div class="desk-channel-item">
+                                <div class="desk-channel-ico"><i class="fa-solid fa-clock"></i></div>
+                                <div>
+                                    <strong style="display: block; font-size: 0.92rem; margin-bottom: 2px;" data-i18n="br2Title">مواعيد استقبال الطلبات</strong>
+                                    <span style="font-size: 0.81rem; color: #CBD5E1;" data-i18n="br2Desc">يومياً من الساعة 10 صباحاً حتى 11 مساءً طوال أيام الأسبوع.</span>
+                                </div>
+                            </div>
+                            <div class="desk-channel-item">
+                                <div class="desk-channel-ico wa"><i class="fa-brands fa-whatsapp"></i></div>
+                                <div>
+                                    <strong style="display: block; font-size: 0.92rem; margin-bottom: 2px;" data-i18n="br3Title">رد فوري عبر واتساب</strong>
+                                    <span style="font-size: 0.81rem; color: #CBD5E1;" data-i18n="br3Desc">تأكيد الطلبات ومتابعة خط سير المندوب مباشرة على واتساب.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="contactUsForm" class="contact-desk-form">
+                        <div style="margin-bottom: 20px;">
+                            <span class="eyebrow-label" data-i18n="directMsgTag">رسالة مباشرة</span>
+                            <h3 style="font-size: 1.28rem; font-weight: 800;" data-i18n="contactFormTitle">أرسل استفسارك على واتساب</h3>
+                        </div>
+                        <div class="desk-input-row">
+                            <div class="form-group">
+                                <label class="form-label" data-i18n="fullName">الاسم بالكامل *</label>
+                                <input type="text" id="contactName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" data-i18n="emailAddr">رقم الهاتف أو البريد الإلكتروني *</label>
+                                <input type="text" id="contactPhoneOrEmail" class="form-control" required>
+                            </div>
                         </div>
                         <div class="form-group">
-                            <label class="form-label" data-i18n="emailAddr">رقم الهاتف أو البريد الإلكتروني *</label>
-                            <input type="text" id="contactPhoneOrEmail" class="form-control" required>
+                            <label class="form-label" data-i18n="msgBody">الرسالة أو الاستفسار *</label>
+                            <textarea id="contactMsg" class="form-control" rows="4" required></textarea>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label" data-i18n="msgBody">الرسالة *</label>
-                            <textarea id="contactMsg" class="form-control" rows="3" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-whatsapp btn-comb-peek" style="width: 100%;">
+                        <button type="submit" class="btn btn-whatsapp btn-lg btn-comb-peek" style="width: 100%; margin-top: 6px;">
                             <svg class="peek-comb" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>
-                            <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i>
-                            <span data-i18n="sendBtn">أرسل استفسارك على واتساب</span>
+                            <i class="fa-brands fa-whatsapp" style="font-size: 1.25rem;"></i>
+                            <span data-i18n="sendBtn">إرسال الرسالة عبر واتساب</span>
                         </button>
                     </form>
                 </div>
+
             </section>
         </div>
 
@@ -834,71 +1239,6 @@
         const COMB_DOTS_SVG_HTML = `<svg class="comb-dots-svg" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>`;
         const COMB_E_SVG_HTML = `<svg class="comb-e-svg" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>`;
 
-        /* Visual Story Strip Data (4 Photo Cards for Quality Page) */
-        const visualStoryData = [
-            {
-                step: '01',
-                image: 'https://i.ibb.co/BVFP5mDQ/Gemini-Generated-Image-iq2625iq2625iq26-5.jpg',
-                tagAr: 'مزارعنا وحلال 100%',
-                tagEn: '100% Halal Farms',
-                titleAr: 'دواجن مزارعنا المغذاة على أعلاف نباتية 100%',
-                titleEn: 'Farm-Raised Poultry on 100% Vegetarian Feed',
-                descAr: 'نبدأ من المصدر باختيار أجود الدواجن من مزارعنا المغذاة على أعلاف نباتية طبيعية 100%، ومذبوحة وفقاً لأحكام الشريعة الإسلامية.',
-                descEn: 'Selected from our own farms fed on 100% natural vegetarian feed and slaughtered according to Islamic Sharia.'
-            },
-            {
-                step: '02',
-                image: 'https://i.ibb.co/ZzzGgW6Z/Gemini-Generated-Image-iq2625iq2625iq26-2.jpg',
-                tagAr: 'تتبيل طبيعي طازج',
-                tagEn: 'Fresh Natural Marinade',
-                titleAr: '6 تتبيلات طبيعية 100% بدون أي مواد حافظة',
-                titleEn: '6 Natural Marinades Free from Preservatives',
-                descAr: 'تُقطع الدجاجة فراشة وتُتبل بخلطاتنا الطازجة من الثوم والزنجبيل وعسل النحل ودبس الرمان والزبادي، خالية تماماً من الألوان الصناعية.',
-                descEn: 'Butterfly-cut and infused with fresh garlic, ginger, pure honey, pomegranate molasses, and yogurt — zero artificial dyes.'
-            },
-            {
-                step: '03',
-                image: 'https://i.ibb.co/vFLmSLm/Gemini-Generated-Image-iq2625iq2625iq26-3.jpg',
-                tagAr: 'تجميد سريع -18°C',
-                tagEn: 'Flash-Frozen -18°C',
-                titleAr: 'تجهيز وتجميد فوري بمصنع وادي النيل',
-                titleEn: 'Flash-Frozen at Wadi El Nile Facility',
-                descAr: 'تُجهز وتُغلف في مصنع وادي النيل للحوم والدواجن المصنعة طبقاً للمواصفات القياسية المصرية، وتُجمد فوراً عند -18°C لحفظ الطزاجة.',
-                descEn: 'Prepared at Wadi El Nile Meat & Processed Poultry Factory to Egyptian standard specs and flash-frozen at -18°C.'
-            },
-            {
-                step: '04',
-                image: 'https://i.ibb.co/4ZHXShK4/Gemini-Generated-Image-iq2625iq2625iq26-4.jpg',
-                tagAr: 'توصيل مبرد لبابك',
-                tagEn: 'Cold Doorstep Delivery',
-                titleAr: 'توصيل مبرد متكامل من الفريزر لفرن بيتك',
-                titleEn: 'Unbroken Cold-Chain Straight to Your Kitchen',
-                descAr: 'تخرج طلباتك في حافظات مبردة تحافظ على درجة التجميد الكاملة (-18°C) حتى باب بيتك، جاهزة للشوي أو القلاية الهوائية في دقائق.',
-                descEn: 'Delivered in insulated cold transport maintaining -18°C to your door, ready for oven or air fryer in minutes.'
-            }
-        ];
-
-        function renderVisualStoryStrip() {
-            const grid = document.getElementById('visualStoryGrid');
-            if (!grid) return;
-            const isAr = state.lang === 'ar';
-            grid.innerHTML = visualStoryData.map((item) => `
-                <article class="story-photo-card" onclick="this.classList.toggle('expanded')">
-                    <div class="story-photo-frame">
-                        <span class="story-step-pill">${item.step}</span>
-                        <img src="${item.image}" alt="${isAr ? item.titleAr : item.titleEn}" loading="lazy">
-                        <div class="story-photo-overlay">
-                            <span class="story-overlay-tag">${isAr ? item.tagAr : item.tagEn}</span>
-                            <p class="story-overlay-desc">${isAr ? item.descAr : item.descEn}</p>
-                        </div>
-                    </div>
-                    <div class="story-caption-below">
-                        <h3 class="story-caption-title">${isAr ? item.titleAr : item.titleEn}</h3>
-                    </div>
-                </article>
-            `).join('');
-        }
-
         let loaderTimeout = null;
         function showBrandLoader(durationMs = 450) {
             const loader = document.getElementById('malazzaLoader');
@@ -1018,16 +1358,30 @@
                 filterMaxPrice: 'الحد الأقصى للسعر', filterSpice: 'درجة الحرارة والنكهة',
                 spiceReg: 'نكهة متوازنة وعطرية', spiceHot: 'نكهة حارة / سويت تشيللي',
                 filterPrep: 'طريقة التسوية', prepAir: 'فرن / طاسة / قلاية هوائية',
-                qualTag: 'رحلة الجودة', qualTitle: 'من مزارعنا إلى سفرتك بأعلى معايير الجودة',
-                storyHoverHint: 'مرر الماوس أو اضغط على أي صورة لعرض التفاصيل',
-                deliveryEyebrow: 'خدمة التوصيل',
-                branchesTitle: 'نطاق التوصيل وخدمة العملاء',
+                qualTag: 'ميثاق ملذّة للجودة والطزاجة',
+                qualHeroTitle: 'من المزرعة للتتبيل الطبيعي.. ثم التجميد الفوري',
+                qualHeroDesc: 'في ملذّة، نؤمن أن الطعم الأصيل لا يحتاج لمواد حافظة أو مكسبات صناعية. نختار دواجن طازجة مغذاة على أعلاف نباتية 100%، ونجهزها بخلطاتنا الطبيعية في مصنع وادي النيل وفق المواصفات القياسية المصرية.',
+                sealTop: 'سلسلة تبريد متكاملة',
+                sealBot: 'حلال 100% • بدون إضافات',
+                ledgerHeading: 'معايير التجهيز والتعبئة',
+                cert1Title: 'تتبيلات طبيعية 100% بلا مواد حافظة', cert1Desc: 'نستخدم الثوم والزنجبيل الطازج، دبس الرمان، العسل الطبيعي، والتوابل الكاملة دون أي ألوان صناعية أو مواد حافظة.',
+                cert2Title: 'ذبح حلال 100% وأعلاف نباتية', cert2Desc: 'دواجن مختارة بعناية من مزارعنا، مذبوحة وفق الشريعة الإسلامية ومغذاة على أعلاف نباتية خالصة.',
+                cert3Title: 'تجميد سريع يحفظ العصارة والألياف', cert3Desc: 'تُحفظ كل دجاجة متبلة عند درجة -18 تحت الصفر وتصلك في سيارة مبردة لتحافظ على طراوتها عند الطهي.',
+                originTitle: 'بطاقة المنشأ والتصنيع', originSub: 'بيانات الجودة المعتمدة على العبوة', verifiedTag: 'معتمد',
+                fact1Lbl: 'جهة التصنيع', fact1Val: 'مصنع وادي النيل للحوم والدواجن المصنعة',
+                fact2Lbl: 'المواصفات القياسية', fact2Val: 'مطابق للمواصفات القياسية المصرية',
+                fact3Lbl: 'التقطيع والتجهيز', fact3Val: 'دجاجة كاملة تقطيعة فراشة متبلة',
+                fact4Lbl: 'درجة الحفظ والنقل',
+                readyTastePrompt: 'جاهز تجرب تتبيلاتنا في مطبخك؟', browse6Btn: 'تصفح الـ 6 تتبيلات',
+                deskKicker: 'مكتب خدمة عملاء ملذّة',
+                branchesTitle: 'تواصل معنا مباشرة',
+                deskIntro: 'سواء كنت تستفسر عن مكونات التتبيلات، مواعيد التوصيل المبرد لمنطقتك، أو طلبات العزومات والكميات، فريقنا معك خطوة بخطوة.',
                 br1Title: 'التوصيل المبرد السريع', br1Desc: 'توصيل مبرد لباب البيت مع الحفاظ على درجة التجميد الكاملة (-18°C).',
                 br2Title: 'مواعيد استقبال الطلبات', br2Desc: 'يومياً من الساعة 10 صباحاً حتى 11 مساءً طوال أيام الأسبوع.',
-                br3Title: 'التواصل المباشر عبر واتساب', br3Desc: 'فريقنا جاهز للرد على استفساراتكم وتأكيد الطلبات فوراً.',
-                contactEyebrow: 'تواصل معنا',
+                br3Title: 'رد فوري عبر واتساب', br3Desc: 'تأكيد الطلبات ومتابعة خط سير المندوب مباشرة على واتساب.',
+                directMsgTag: 'رسالة مباشرة',
                 contactFormTitle: 'أرسل استفسارك على واتساب', fullName: 'الاسم بالكامل *',
-                emailAddr: 'رقم الهاتف أو البريد الإلكتروني *', msgBody: 'الرسالة *', sendBtn: 'أرسل استفسارك على واتساب',
+                emailAddr: 'رقم الهاتف أو البريد الإلكتروني *', msgBody: 'الرسالة أو الاستفسار *', sendBtn: 'إرسال الرسالة عبر واتساب',
                 footerBio: 'كل ما لذ وطاب — دجاج كامل متبل جاهز للطهي بـ 6 تتبيلات طبيعية 100% بدون مواد حافظة أو ألوان صناعية.',
                 footerPages: 'صفحات الموقع', footerHelp: 'خدمات العملاء', footerPromo: 'كود خصم ترحيبي',
                 footerPromoDesc: 'استخدم <strong style="color: #E53322;">MALAZZA10</strong> في السلة لخصم 10% فوري.',
@@ -1059,16 +1413,30 @@
                 filterMaxPrice: 'Max Price', filterSpice: 'Flavor Profile',
                 spiceReg: 'Balanced & Aromatic', spiceHot: 'Spicy / Sweet Chili',
                 filterPrep: 'Cooking Method', prepAir: 'Oven / Pan / Air Fryer',
-                qualTag: 'Quality Journey', qualTitle: 'From Our Farms to Your Table with Strict Standards',
-                storyHoverHint: 'Hover or tap any photo card to reveal details',
-                deliveryEyebrow: 'Delivery Service',
-                branchesTitle: 'Delivery Coverage & Customer Care',
+                qualTag: 'Malazza Quality & Freshness Charter',
+                qualHeroTitle: 'From Farm to Natural Marinade.. Then Flash-Frozen',
+                qualHeroDesc: 'At Malazza, we believe authentic flavor needs zero preservatives or artificial enhancers. We select vegetarian-fed poultry and marinate them with 100% natural ingredients at Wadi El Nile Factory to Egyptian standards.',
+                sealTop: 'Full Cold-Chain',
+                sealBot: '100% Halal • Zero Additives',
+                ledgerHeading: 'Preparation & Packaging Standards',
+                cert1Title: '100% Natural Marinades, Zero Preservatives', cert1Desc: 'Crafted with fresh garlic, ginger, pomegranate molasses, pure honey, and whole spices — no artificial colors or preservatives.',
+                cert2Title: '100% Halal & Vegetarian-Fed Poultry', cert2Desc: 'Carefully selected farm-raised poultry slaughtered according to Islamic Sharia on pure vegetarian feed.',
+                cert3Title: 'Flash-Freezing Locks in Juiciness', cert3Desc: 'Stored at -18°C and delivered in refrigerated transport so every bird cooks tender and juicy.',
+                originTitle: 'Origin & Manufacturing Sheet', originSub: 'Certified pack specifications', verifiedTag: 'Verified',
+                fact1Lbl: 'Manufacturer', fact1Val: 'Wadi El Nile Meat & Processed Poultry Factory',
+                fact2Lbl: 'Standards', fact2Val: 'Compliant with Egyptian Standard Specs',
+                fact3Lbl: 'Cut & Prep', fact3Val: 'Marinated Whole Butterfly Chicken',
+                fact4Lbl: 'Storage & Transit',
+                readyTastePrompt: 'Ready to bring restaurant marinades home?', browse6Btn: 'Browse All 6 Marinades',
+                deskKicker: 'Malazza Customer Concierge',
+                branchesTitle: 'Reach Out Directly',
+                deskIntro: 'Whether you are asking about marinade ingredients, cold-chain delivery schedules in your area, or bulk orders, our team is ready to help.',
                 br1Title: 'Fast Cold-Chain Delivery', br1Desc: 'Doorstep cold delivery maintaining optimal -18°C freezing temperature.',
                 br2Title: 'Order Reception Hours', br2Desc: 'Daily from 10:00 AM to 11:00 PM, 7 days a week.',
-                br3Title: 'Direct WhatsApp Support', br3Desc: 'Our team is ready to answer inquiries and confirm orders instantly.',
-                contactEyebrow: 'Get in Touch',
+                br3Title: 'Instant WhatsApp Support', br3Desc: 'Order confirmation and live courier coordination directly on WhatsApp.',
+                directMsgTag: 'Direct Message',
                 contactFormTitle: 'Send Your Inquiry via WhatsApp', fullName: 'Full Name *',
-                emailAddr: 'Phone or Email Address *', msgBody: 'Message *', sendBtn: 'Send Inquiry via WhatsApp',
+                emailAddr: 'Phone or Email Address *', msgBody: 'Message or Inquiry *', sendBtn: 'Send Message via WhatsApp',
                 footerBio: 'All that is delicious — Marinated whole butterfly chicken ready to cook in 6 natural recipes, 100% free from preservatives and artificial colors.',
                 footerPages: 'Site Pages', footerHelp: 'Customer Service', footerPromo: 'Welcome Promo Code',
                 footerPromoDesc: 'Use <strong style="color: #E53322;">MALAZZA10</strong> at checkout for 10% instant OFF.',
@@ -1202,7 +1570,6 @@
                 btn.classList.toggle('active', btn.dataset.route === route);
             });
             if (route === 'shop') applyCatalogFilters();
-            if (route === 'about') renderVisualStoryStrip();
             if (!skipLoader) window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -1588,7 +1955,6 @@
                     <div class="mega-flavor-thumb"><img src="${p.image}" alt="${lang === 'ar' ? p.shortNameAr : p.shortNameEn}"></div>
                     <div style="min-width: 0;"><div style="font-weight: 800; font-size: 0.85rem; color: var(--text-primary);">${lang === 'ar' ? p.shortNameAr : p.shortNameEn}</div><div style="font-size: 0.76rem; color: #E53322; font-weight: 700;">${formatMoney(p.price)}</div></div>
                 </button>`).join('');
-            renderVisualStoryStrip();
             updatePriceRangeLabel(); renderSidebarFilters(); syncCart(); navigateTo(state.route, true);
         }
         document.getElementById('langSwitchBtn').addEventListener('click', () => applyLanguage(state.lang === 'ar' ? 'en' : 'ar'));
