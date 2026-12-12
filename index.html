@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#142744" id="metaThemeColor">
+    <link rel="canonical" href="https://malazza.vercel.app/">
+    <meta property="og:url" content="https://malazza.vercel.app/">
+    <meta property="og:title" content="ملذّة - Malazza | كل ما لذ وطاب">
     <title>ملذّة - Malazza | دجاج كامل متبل جاهز للطهي</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cpath d='M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z' fill='%23E53322'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,6 +75,81 @@
             transition: background-color var(--transition-normal), color var(--transition-normal);
         }
         @media (max-width: 768px) { body { padding-bottom: 72px; } }
+
+        /* Custom Brand Loader Overlay */
+        .malazza-loader-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--bg-primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.32s ease, visibility 0.32s ease;
+        }
+        .malazza-loader-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .loader-circle-wrap {
+            position: relative;
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .loader-spinner-ring {
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            border: 3.5px solid rgba(229, 51, 34, 0.18);
+            border-top-color: #E53322;
+            border-right-color: var(--accent-primary);
+            animation: malazzaSpin 0.85s linear infinite;
+        }
+        .loader-logo-circle {
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #FFFFFF;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 6px 20px rgba(20, 39, 68, 0.14);
+            animation: malazzaPulse 1.6s ease-in-out infinite;
+        }
+        .loader-logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+        .loader-slogan-text {
+            font-family: 'Lalezar', 'Alexandria', sans-serif;
+            font-size: 1.65rem;
+            font-weight: 400;
+            letter-spacing: 0.4px;
+            color: var(--text-primary);
+            text-align: center;
+            line-height: 1.3;
+        }
+        .loader-slogan-text span {
+            color: #E53322;
+        }
+        @keyframes malazzaSpin {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes malazzaPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+        }
 
         a { color: inherit; text-decoration: none; }
         button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
@@ -715,7 +793,7 @@
         .time-val { font-size: 1.45rem; font-weight: 900; color: #FDF6E3; line-height: 1.1; }
         .time-lbl { font-size: 0.7rem; color: #E8DEC8; font-weight: 600; margin-top: 2px; }
 
-        /* Product Cards & Catalog - Unified High-Resolution Framing */
+        /* Product Cards & Catalog */
         .catalog-layout { display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: start; }
         @media (max-width: 960px) { .catalog-layout { grid-template-columns: 1fr; } }
 
@@ -974,6 +1052,17 @@
 </head>
 <body>
 
+    <!-- Brand Loading Screen (Initial Load & Page Transitions) -->
+    <div class="malazza-loader-overlay" id="malazzaLoader" role="status" aria-live="polite" aria-label="جاري التحميل - كل ما لذ وطاب">
+        <div class="loader-circle-wrap">
+            <div class="loader-spinner-ring"></div>
+            <div class="loader-logo-circle">
+                <img src="https://i.ibb.co/zWChwfND/935564284-4258107327828191-106496407505356425-n.jpg" alt="ملذّة - Malazza">
+            </div>
+        </div>
+        <div class="loader-slogan-text">كل ما <span>لذ</span> وطاب</div>
+    </div>
+
     <!-- 1. Top Utility Bar -->
     <div class="top-utility-bar">
         <div class="container utility-inner">
@@ -1159,7 +1248,7 @@
                 </div>
             </section>
 
-            <!-- Featured Products Grid (All 6 Marinades - Unified High-Res Dish Framing) -->
+            <!-- Featured Products Grid -->
             <section class="container section-pad" style="padding-top: 10px;">
                 <div class="section-head">
                     <div>
@@ -1552,6 +1641,24 @@
         const COMB_SVG_HTML = `<svg class="peek-comb" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>`;
         const COMB_DOTS_SVG_HTML = `<svg class="comb-dots-svg" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>`;
         const COMB_E_SVG_HTML = `<svg class="comb-e-svg" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>`;
+
+        /* Brand Loader Controller */
+        let loaderTimeout = null;
+        function showBrandLoader(durationMs = 450) {
+            const loader = document.getElementById('malazzaLoader');
+            if (!loader) return;
+            clearTimeout(loaderTimeout);
+            loader.classList.remove('hidden');
+            if (durationMs > 0) {
+                loaderTimeout = setTimeout(() => {
+                    hideBrandLoader();
+                }, durationMs);
+            }
+        }
+        function hideBrandLoader() {
+            const loader = document.getElementById('malazzaLoader');
+            if (loader) loader.classList.add('hidden');
+        }
 
         const categoriesData = [
             { id: 'spicy', nameAr: 'تتبيلات حارة ومدخنة (بري بري وعسل حار)', nameEn: 'Spicy & Bold (Peri Peri & Hot Honey)', icon: 'fa-pepper-hot', count: 2 },
@@ -2004,8 +2111,12 @@
         }
         function closeLegalModal() { document.getElementById('legalModal').classList.remove('open'); }
 
-        function navigateTo(route) {
+        function navigateTo(route, skipLoader = false) {
             if (!['home', 'shop', 'recipes', 'about'].includes(route)) route = 'home';
+            const routeChanged = state.route !== route;
+            if (!skipLoader && routeChanged) {
+                showBrandLoader(380);
+            }
             state.route = route;
             window.location.hash = route;
             document.querySelectorAll('.spa-view').forEach(v => v.classList.remove('active'));
@@ -2569,7 +2680,7 @@ ${discount > 0 ? `الخصم (${state.coupon}): -${discount} ج.م\n` : ''}ال�
             setTimerPreset();
             renderSidebarFilters();
             syncCart();
-            navigateTo(state.route);
+            navigateTo(state.route, true);
         }
 
         document.getElementById('langSwitchBtn').addEventListener('click', () => {
@@ -2610,6 +2721,12 @@ ${discount > 0 ? `الخصم (${state.coupon}): -${discount} ج.م\n` : ''}ال�
             }
             applyLanguage(state.lang);
             document.getElementById('wishlistBadge').textContent = state.wishlist.length;
+        });
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                hideBrandLoader();
+            }, 550);
         });
     </script>
 </body>
