@@ -2,8 +2,10 @@
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>ملذّة | Malazza - كل ما لذ وطاب</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cpath d='M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z' fill='%23E53322'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/zWChwfND/935564284-4258107327828191-106496407505356425-n.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Lalezar&display=swap" rel="stylesheet">
@@ -51,16 +53,24 @@
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
         body {
             font-family: 'Cairo', sans-serif;
             background-color: var(--bg-primary);
             color: var(--text-primary);
             line-height: 1.65;
+            width: 100%;
+            max-width: 100%;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
+            position: relative;
             transition: background-color var(--transition-normal), color var(--transition-normal);
         }
 
@@ -72,15 +82,27 @@
         @media (max-width: 480px) { .container { padding: 0 14px; } }
         .hero-h1, .promo-display { font-family: 'Lalezar', 'Cairo', sans-serif; font-weight: 400; letter-spacing: 0.2px; }
 
-        /* Brand Loading Screen */
+        /* Brand Loading Screen (Centered & Locked to Mobile Viewport) */
         .malazza-loader-overlay {
-            position: fixed; inset: 0; z-index: 9999;
-            background: #142744; color: #FDF6E3;
-            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            z-index: 9999;
+            background: #142744;
+            color: #FDF6E3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            text-align: center;
             transition: opacity 0.4s ease, visibility 0.4s ease;
         }
         .malazza-loader-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-        .loader-circle-wrap { position: relative; width: 112px; height: 112px; display: flex; align-items: center; justify-content: center; }
+        .loader-circle-wrap { position: relative; width: 112px; height: 112px; display: flex; align-items: center; justify-content: center; margin: 0 auto; }
         .loader-spinner-ring {
             position: absolute; inset: 0; border-radius: 50%;
             border: 4px solid rgba(253, 246, 227, 0.14);
@@ -96,23 +118,23 @@
         .loader-slogan-text span { color: #E53322; }
         @keyframes spinLoader { to { transform: rotate(360deg); } }
 
-        /* Rooster Comb Signature Motifs (Connected Word + Comb as Taa Marbuta Dots) */
+        /* Rooster Comb Signature Motifs (Lowered Comb on Taa Marbuta) */
         .comb-word-wrap { position: relative; display: inline-block; }
         .comb-dots-svg {
             position: absolute;
-            top: -0.25em;
-            left: 0.01em;
+            top: -0.14em;
+            left: 0.02em;
             transform: rotate(-6deg);
-            width: 0.55em;
+            width: 0.52em;
             height: auto;
             pointer-events: none;
         }
         .comb-e-svg {
             position: absolute;
-            top: -0.28em;
-            right: -0.05em;
+            top: -0.22em;
+            right: -0.04em;
             transform: scaleX(-1) rotate(-8deg);
-            width: 0.54em;
+            width: 0.52em;
             height: auto;
             pointer-events: none;
         }
@@ -155,14 +177,14 @@
         }
 
         /* Top Utility Bar */
-        .top-utility-bar { background: #142744; color: #FDF6E3; font-size: 0.78rem; padding: 6px 0; border-bottom: 2px solid #E53322; }
+        .top-utility-bar { background: #142744; color: #FDF6E3; font-size: 0.78rem; padding: 6px 0; border-bottom: 2px solid #E53322; width: 100%; }
         .utility-inner { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
         .utility-links { display: flex; align-items: center; gap: 10px; }
         .utility-link { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; padding: 3px 9px; border-radius: 6px; transition: background var(--transition-fast); }
         .utility-link:hover { background: rgba(253, 246, 227, 0.14); }
 
         /* Main Header (Unified Top Navigation for Desktop & Mobile) */
-        .main-header { position: sticky; top: 0; z-index: 1000; background: var(--header-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-color); box-shadow: 0 2px 18px rgba(20, 39, 68, 0.04); }
+        .main-header { position: sticky; top: 0; z-index: 1000; width: 100%; background: var(--header-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-color); box-shadow: 0 2px 18px rgba(20, 39, 68, 0.04); }
         .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 68px; }
         .logo { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
         .brand-logo-img { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; border: 2px solid #E53322; background: var(--bg-tertiary); }
@@ -265,12 +287,12 @@
         }
         .section-title { font-size: clamp(1.32rem, 4.6vw, 2.05rem); font-weight: 800; line-height: 1.35; letter-spacing: -0.2px; }
 
-        .spa-view { display: none; animation: viewFadeIn 0.35s ease; }
+        .spa-view { display: none; width: 100%; animation: viewFadeIn 0.35s ease; }
         .spa-view.active { display: block; }
         @keyframes viewFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
         /* Hero Section (Seamless Single Background Color) */
-        .hero-section { padding: 48px 0 38px; background: transparent; }
+        .hero-section { padding: 48px 0 38px; background: transparent; width: 100%; }
         @media (max-width: 768px) { .hero-section { padding: 28px 0 26px; } }
         .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
         @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 28px; } }
@@ -337,7 +359,7 @@
         .filter-option { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 0.85rem; color: var(--text-secondary); cursor: pointer; }
         .filter-option input[type="checkbox"], .filter-option input[type="radio"] { accent-color: #E53322; width: 16px; height: 16px; flex-shrink: 0; }
 
-        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
         .products-grid.list-view { grid-template-columns: 1fr; }
         .products-grid.list-view .product-card { display: grid; grid-template-columns: 260px 1fr; }
         @media (max-width: 600px) { .products-grid.list-view .product-card { grid-template-columns: 1fr; } }
@@ -400,7 +422,7 @@
         /* Toast & Footer */
         .toast-stack { position: fixed; bottom: 24px; right: 16px; left: 16px; z-index: 1400; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none; }
         .toast-item { background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color); border-inline-start: 4px solid #E53322; padding: 12px 16px; border-radius: var(--radius-md); box-shadow: var(--card-shadow-hover); display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.85rem; max-width: 100%; pointer-events: auto; }
-        .site-footer { background: var(--bg-secondary); border-top: 3px solid #E53322; padding: 48px 0 28px; margin-top: auto; }
+        .site-footer { background: var(--bg-secondary); border-top: 3px solid #E53322; padding: 48px 0 28px; margin-top: auto; width: 100%; }
         .footer-cols { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 32px; margin-bottom: 32px; }
         @media (max-width: 900px) { .footer-cols { grid-template-columns: 1fr 1fr; } }
         @media (max-width: 560px) { .footer-cols { grid-template-columns: 1fr; gap: 24px; text-align: center; } .footer-cols .logo, .social-links-bar { justify-content: center; } .footer-cols button { text-align: center !important; } }
@@ -503,7 +525,7 @@
     </header>
 
     <!-- Main SPA Views -->
-    <main style="flex: 1;">
+    <main style="flex: 1; width: 100%;">
 
         <!-- View 1: Home -->
         <div id="view-home" class="spa-view active">
@@ -1207,7 +1229,7 @@
             const routeChanged = state.route !== route;
             if (!skipLoader && routeChanged) showBrandLoader(380);
             state.route = route;
-            window.location.hash = route;
+            if (!skipLoader) window.location.hash = route;
             document.querySelectorAll('.spa-view').forEach(v => v.classList.remove('active'));
             const targetView = document.getElementById(`view-${route}`);
             if (targetView) targetView.classList.add('active');
@@ -1215,7 +1237,7 @@
                 btn.classList.toggle('active', btn.dataset.route === route);
             });
             if (route === 'shop') applyCatalogFilters();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (!skipLoader) window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function filterAndGoShop(catId, special = 'all') {
