@@ -118,7 +118,7 @@
         .loader-slogan-text span { color: #E53322; }
         @keyframes spinLoader { to { transform: rotate(360deg); } }
 
-        /* Rooster Comb Signature Motifs (Lowered Comb on Taa Marbuta / Haa) */
+        /* Rooster Comb Signature Motifs (Kept untouched as requested) */
         .comb-word-wrap { position: relative; display: inline-block; }
         .comb-dots-svg {
             position: absolute;
@@ -129,25 +129,25 @@
             height: auto;
             pointer-events: none;
         }
-      .comb-e-svg {
-    position: absolute;
-    top: 3px; /* نزّلها أو ارفعها حسب ارتفاع سطر Lalezar */
-    inset-inline-start: auto;
-    inset-inline-end: -4px; /* يضع العرف ناحية نهاية الكلمة فوق حرف e */
-    width: 28px;
-    height: 19px;
-    transform: rotate(10deg); /* نفس زاوية ميل العرف في العربي */
-    pointer-events: none;
-    filter: drop-shadow(0 2px 4px rgba(229, 51, 34, 0.25));
-}
-@media (max-width: 768px) {
-    .comb-e-svg {
-        top: -4px; /* نزلناه شوية صغيرة عن -6px */
-        inset-inline-end: -5px; /* حركناه أكتر لليمين */
-        width: 24px;
-        height: 16px;
-    }
-}
+        .comb-e-svg {
+            position: absolute;
+            top: 3px;
+            inset-inline-start: auto;
+            inset-inline-end: -4px;
+            width: 28px;
+            height: 19px;
+            transform: rotate(10deg);
+            pointer-events: none;
+            filter: drop-shadow(0 2px 4px rgba(229, 51, 34, 0.25));
+        }
+        @media (max-width: 768px) {
+            .comb-e-svg {
+                top: -4px;
+                inset-inline-end: -5px;
+                width: 24px;
+                height: 16px;
+            }
+        }
         .btn-comb-peek { position: relative; overflow: visible; }
         .btn-comb-peek .peek-comb {
             position: absolute; top: -15px; right: 14px; width: 26px; height: auto;
@@ -317,53 +317,444 @@
         .hero-showcase-inner { width: 100%; height: 100%; border-radius: calc(var(--radius-lg) - 8px); background: #FDF6E3; border: 1px solid var(--border-color); overflow: hidden; }
         .hero-showcase-inner img { width: 100%; height: 100%; object-fit: cover; }
 
-        /* 3-Step Freezer to Table Showcase */
-        .steps-section-header { text-align: center; max-width: 640px; margin: 0 auto 34px; }
-        .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-        @media (max-width: 860px) { .steps-grid { grid-template-columns: 1fr; gap: 18px; } }
-        .step-card {
-            position: relative;
+        /* =========================================================
+           NEW 1: INTERACTIVE ANATOMY HOTSPOTS (HOME SIGNATURE SECTION)
+           ========================================================= */
+        .anatomy-section-header { text-align: center; max-width: 680px; margin: 0 auto 36px; }
+        .anatomy-stage {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 34px;
+            align-items: center;
             background: var(--bg-secondary);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-lg);
-            padding: 28px 24px;
+            padding: 28px;
             box-shadow: var(--card-shadow);
-            transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-fast);
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
+            position: relative;
         }
-        @media (max-width: 860px) { .step-card { align-items: center; text-align: center; } }
-        .step-card:hover { transform: translateY(-4px); box-shadow: var(--card-shadow-hover); border-color: rgba(229, 51, 34, 0.35); }
-        .step-top-row {
+        @media (max-width: 920px) {
+            .anatomy-stage {
+                grid-template-columns: 1fr;
+                padding: 20px 16px;
+                gap: 24px;
+            }
+        }
+        .anatomy-visual-box {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            aspect-ratio: 1 / 0.88;
+            background: #FDF6E3;
+            border: 1px solid var(--border-color);
+            box-shadow: inset 0 0 0 1px rgba(20, 39, 68, 0.05);
+        }
+        .anatomy-visual-box img {
             width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .anatomy-visual-box:hover img { transform: scale(1.02); }
+        .anatomy-visual-hint {
+            position: absolute;
+            bottom: 12px;
+            inset-inline-start: 12px;
+            background: rgba(20, 39, 68, 0.86);
+            backdrop-filter: blur(8px);
+            color: #FDF6E3;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 99px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            z-index: 3;
+            border: 1px solid rgba(253, 246, 227, 0.18);
+        }
+        .anatomy-visual-hint i { color: #E53322; }
+
+        .hotspot-pin {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #E53322;
+            color: #FDF6E3;
+            font-weight: 900;
+            font-size: 0.92rem;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            margin-bottom: 18px;
+            justify-content: center;
+            border: 3px solid #FDF6E3;
+            box-shadow: 0 6px 18px rgba(229, 51, 34, 0.45);
+            z-index: 4;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
         }
-        @media (max-width: 860px) { .step-top-row { justify-content: center; gap: 14px; } }
-        .step-icon-badge {
-            width: 50px;
-            height: 50px;
-            border-radius: 14px;
+        .hotspot-pin::before {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            border: 2px solid #E53322;
+            animation: hotspotPulse 2.1s infinite ease-out;
+            pointer-events: none;
+        }
+        .hotspot-pin:hover,
+        .hotspot-pin.active {
+            transform: translate(-50%, -50%) scale(1.18);
+            background: #142744;
+            border-color: #E53322;
+        }
+        .hotspot-pin.active::before {
+            border-color: #142744;
+            animation-duration: 1.4s;
+        }
+        @keyframes hotspotPulse {
+            0% { transform: scale(0.85); opacity: 0.9; }
+            70% { transform: scale(1.45); opacity: 0; }
+            100% { transform: scale(1.45); opacity: 0; }
+        }
+
+        .anatomy-detail-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .hotspot-tabs-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .hotspot-tab-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 14px;
+            border-radius: 99px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            transition: all var(--transition-fast);
+        }
+        .hotspot-tab-pill:hover { border-color: #E53322; color: #E53322; }
+        .hotspot-tab-pill.active {
+            background: #142744;
+            color: #FDF6E3;
+            border-color: #142744;
+            box-shadow: 0 4px 12px var(--accent-glow);
+        }
+        [data-theme="dark"] .hotspot-tab-pill.active {
+            background: #E53322;
+            border-color: #E53322;
+        }
+        .hotspot-tab-num {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(229, 51, 34, 0.16);
+            color: #E53322;
+            font-size: 0.72rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hotspot-tab-pill.active .hotspot-tab-num {
+            background: #E53322;
+            color: #FDF6E3;
+        }
+        [data-theme="dark"] .hotspot-tab-pill.active .hotspot-tab-num {
+            background: #142744;
+        }
+
+        .anatomy-card-live {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-inline-start: 4px solid #E53322;
+            border-radius: 16px;
+            padding: 22px;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .anatomy-card-live.switching {
+            opacity: 0.35;
+            transform: translateY(6px);
+        }
+        .anatomy-card-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .anatomy-card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
             background: var(--accent-secondary-light);
             color: #E53322;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.35rem;
+            font-size: 1.2rem;
+            flex-shrink: 0;
         }
-        .step-num-tag {
-            font-family: 'Lalezar', 'Cairo', sans-serif;
-            font-size: 1.85rem;
-            line-height: 1;
+        .anatomy-card-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+        .anatomy-card-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+            margin-bottom: 14px;
+        }
+        .anatomy-metric-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            font-size: 0.8rem;
+            font-weight: 800;
             color: var(--accent-primary);
-            opacity: 0.22;
         }
-        .step-title { font-size: 1.12rem; font-weight: 800; margin-bottom: 8px; color: var(--text-primary); }
-        .step-desc { font-size: 0.87rem; color: var(--text-secondary); line-height: 1.65; }
-        .steps-cta-wrap { text-align: center; margin-top: 34px; }
+        .anatomy-metric-chip i { color: #E53322; }
+
+        /* =========================================================
+           NEW 2: ANIMATED FARM-TO-TABLE JOURNEY TIMELINE (QUALITY PAGE)
+           ========================================================= */
+        .journey-wrapper {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 32px 28px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 34px;
+            position: relative;
+            overflow: hidden;
+        }
+        @media (max-width: 640px) { .journey-wrapper { padding: 22px 16px; } }
+
+        .journey-top-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+        .journey-auto-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: 99px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            background: var(--accent-secondary-light);
+            color: #E53322;
+            border: 1px solid rgba(229, 51, 34, 0.28);
+            transition: all var(--transition-fast);
+        }
+        .journey-auto-btn:hover,
+        .journey-auto-btn.playing {
+            background: #E53322;
+            color: #FDF6E3;
+        }
+
+        .journey-track-container {
+            position: relative;
+            padding-block: 10px;
+            margin-bottom: 28px;
+        }
+        .journey-track-line {
+            position: absolute;
+            top: 38px;
+            inset-inline: 12.5%;
+            height: 4px;
+            background: var(--border-color);
+            border-radius: 99px;
+            z-index: 1;
+        }
+        .journey-track-fill {
+            position: absolute;
+            top: 0;
+            inset-inline-start: 0;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #142744, #E53322);
+            border-radius: 99px;
+            transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        [data-theme="dark"] .journey-track-fill {
+            background: linear-gradient(90deg, #FDF6E3, #E53322);
+        }
+        [dir="ltr"] .journey-track-fill {
+            background: linear-gradient(90deg, #142744, #E53322);
+        }
+
+        .journey-nodes-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            position: relative;
+            z-index: 2;
+        }
+        @media (max-width: 720px) {
+            .journey-track-line { display: none; }
+            .journey-nodes-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        }
+
+        .journey-node-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+            padding: 8px 6px;
+            border-radius: 14px;
+            transition: transform 0.25s ease;
+        }
+        .journey-node-btn:hover { transform: translateY(-3px); }
+
+        .journey-node-circle {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: var(--bg-primary);
+            border: 3px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 4px 12px rgba(20, 39, 68, 0.06);
+        }
+        .journey-node-btn.passed .journey-node-circle {
+            border-color: #142744;
+            color: #142744;
+            background: var(--bg-secondary);
+        }
+        [data-theme="dark"] .journey-node-btn.passed .journey-node-circle {
+            border-color: #FDF6E3;
+            color: #FDF6E3;
+        }
+        .journey-node-btn.active .journey-node-circle {
+            background: #E53322;
+            border-color: #E53322;
+            color: #FDF6E3;
+            transform: scale(1.14);
+            box-shadow: 0 8px 22px rgba(229, 51, 34, 0.38);
+        }
+        .journey-node-step-badge {
+            position: absolute;
+            top: -5px;
+            inset-inline-end: -5px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #142744;
+            color: #FDF6E3;
+            font-size: 0.68rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--bg-secondary);
+        }
+        .journey-node-label {
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: var(--text-secondary);
+            line-height: 1.35;
+        }
+        .journey-node-btn.active .journey-node-label {
+            color: #E53322;
+        }
+
+        .journey-spotlight-box {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 24px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 20px;
+            align-items: center;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .journey-spotlight-box.switching {
+            opacity: 0.3;
+            transform: translateY(6px);
+        }
+        @media (max-width: 768px) {
+            .journey-spotlight-box { grid-template-columns: 1fr; }
+        }
+        .journey-spotlight-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: #E53322;
+            background: var(--accent-secondary-light);
+            padding: 4px 12px;
+            border-radius: 99px;
+            margin-bottom: 8px;
+        }
+        .journey-spotlight-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+        .journey-spotlight-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+            max-width: 720px;
+        }
+        .journey-nav-arrows {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Editorial Open Delivery Strip (No gray inner boxes) */
+        .editorial-info-list {
+            display: flex;
+            flex-direction: column;
+        }
+        .editorial-info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding-block: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .editorial-info-row:first-child { padding-top: 4px; }
+        .editorial-info-row:last-child { border-bottom: none; padding-bottom: 4px; }
+        .editorial-info-ico {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--accent-light);
+            color: #E53322;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
 
         /* Flash Sale Banner */
         .flash-banner { background: #142744; color: #FDF6E3; border-radius: var(--radius-lg); padding: 30px 34px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 22px; box-shadow: var(--card-shadow-hover); border: 1px solid rgba(253, 246, 227, 0.14); }
@@ -552,7 +943,7 @@
     <!-- Main SPA Views -->
     <main style="flex: 1; width: 100%;">
 
-        <!-- View 1: Home (Pure Hero + Flash Deal + 3-Step Freezer to Table) -->
+        <!-- View 1: Home (Pure Hero + Flash Deal + Interactive Marinade Anatomy Hotspots) -->
         <div id="view-home" class="spa-view active">
             <section class="hero-section">
                 <div class="container hero-grid">
@@ -605,48 +996,52 @@
                 </div>
             </section>
 
-            <!-- From Freezer to Table in 3 Steps -->
+            <!-- NEW: Interactive Marinade Anatomy Hotspots ("بصمة ملذّة: سر التتبيل") -->
             <section class="container section-pad" style="padding-top: 10px;">
-                <div class="steps-section-header">
-                    <span class="eyebrow-label centered" data-i18n="stepsTag">سهولة التحضير</span>
-                    <h2 class="section-title" data-i18n="stepsTitle">من الفريزر للسفرة في 3 خطوات</h2>
+                <div class="anatomy-section-header">
+                    <span class="eyebrow-label centered" data-i18n="anatomyTag">بصمة ملذّة</span>
+                    <h2 class="section-title" data-i18n="anatomyTitle">سر الطعم والتسوية المثالية في كل فرخة</h2>
                 </div>
 
-                <div class="steps-grid">
-                    <div class="step-card">
-                        <div class="step-top-row">
-                            <div class="step-icon-badge"><i class="fa-solid fa-drumstick-bite"></i></div>
-                            <span class="step-num-tag">01</span>
+                <div class="anatomy-stage">
+                    <div class="anatomy-visual-box">
+                        <img src="https://i.ibb.co/N2LRd2W5/Gemini-Generated-Image-iq2625iq2625iq26-1.jpg" alt="بصمة ملذّة - سر التتبيل">
+                        <button type="button" class="hotspot-pin active" data-spot="0" style="top: 46%; left: 49%;" onclick="selectHotspot(0)" aria-label="تقطيعة الفراشة">1</button>
+                        <button type="button" class="hotspot-pin" data-spot="1" style="top: 33%; left: 32%;" onclick="selectHotspot(1)" aria-label="تتبيلة طبيعية 100%">2</button>
+                        <button type="button" class="hotspot-pin" data-spot="2" style="top: 66%; left: 65%;" onclick="selectHotspot(2)" aria-label="تحمير ذهبي وعصارة">3</button>
+                        <div class="anatomy-visual-hint">
+                            <i class="fa-solid fa-hand-pointer"></i>
+                            <span data-i18n="hotspotHint">اضغط على النقاط الحمراء لاكتشاف التفاصيل</span>
                         </div>
-                        <h3 class="step-title" data-i18n="step1Title">متبلة وجاهزة</h3>
-                        <p class="step-desc" data-i18n="step1Desc">فرخة كاملة متقطعة فراشة ومتشربة التتبيلة الطبيعية 100% بعمق من غير أي تحضير مسبق.</p>
                     </div>
 
-                    <div class="step-card">
-                        <div class="step-top-row">
-                            <div class="step-icon-badge"><i class="fa-solid fa-fire-burner"></i></div>
-                            <span class="step-num-tag">02</span>
-                        </div>
-                        <h3 class="step-title" data-i18n="step2Title">طهي مرن وسريع</h3>
-                        <p class="step-desc" data-i18n="step2Desc">تدخل الفرن (40 دقيقة) أو القلاية الهوائية (20 دقيقة) أو الطاسة مباشرة حسب وقتك.</p>
-                    </div>
+                    <div class="anatomy-detail-panel">
+                        <div class="hotspot-tabs-bar" id="hotspotTabsBar"></div>
 
-                    <div class="step-card">
-                        <div class="step-top-row">
-                            <div class="step-icon-badge"><i class="fa-solid fa-utensils"></i></div>
-                            <span class="step-num-tag">03</span>
+                        <div class="anatomy-card-live" id="anatomyCardLive">
+                            <div class="anatomy-card-head">
+                                <div class="anatomy-card-icon"><i id="anatomySpotIcon" class="fa-solid fa-scissors"></i></div>
+                                <h3 class="anatomy-card-title" id="anatomySpotTitle"></h3>
+                            </div>
+                            <p class="anatomy-card-desc" id="anatomySpotDesc"></p>
+                            <div class="anatomy-metric-chip">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span id="anatomySpotBadge"></span>
+                            </div>
                         </div>
-                        <h3 class="step-title" data-i18n="step3Title">طعم مطاعم في البيت</h3>
-                        <p class="step-desc" data-i18n="step3Desc">تحمير ذهبي وطراوة مثالية على سفرتك في دقائق من غير أي مجهود أو مواعين.</p>
-                    </div>
-                </div>
 
-                <div class="steps-cta-wrap">
-                    <button class="btn btn-primary btn-lg btn-comb-peek" onclick="navigateTo('shop')">
-                        <svg class="peek-comb" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>
-                        <span data-i18n="discoverMenuBtn">اكتشف الـ 6 تتبيلات في المنيو</span>
-                        <i class="fa-solid fa-arrow-left"></i>
-                    </button>
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                            <div style="display: flex; gap: 8px;">
+                                <button type="button" class="icon-btn" onclick="stepHotspot(-1)" aria-label="السابق"><i class="fa-solid fa-arrow-right"></i></button>
+                                <button type="button" class="icon-btn" onclick="stepHotspot(1)" aria-label="التالي"><i class="fa-solid fa-arrow-left"></i></button>
+                            </div>
+                            <button class="btn btn-primary btn-comb-peek" onclick="navigateTo('shop')">
+                                <svg class="peek-comb" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>
+                                <span data-i18n="discoverMenuBtn">اكتشف الـ 6 تتبيلات في المنيو</span>
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </section>
         </div>
@@ -707,60 +1102,79 @@
             </section>
         </div>
 
-        <!-- View 3: About, Quality & Contact -->
+        <!-- View 3: About, Quality & Contact (Animated Farm-to-Table Journey + Clean Delivery & WhatsApp) -->
         <div id="view-about" class="spa-view">
             <section class="container section-pad" style="padding-top: 28px;">
                 <div class="section-head">
                     <div>
-                        <span class="eyebrow-label" data-i18n="qualTag">التزامنا بالجودة</span>
-                        <h2 class="section-title" data-i18n="qualTitle">عن ملذّة، معايير الجودة والتواصل</h2>
+                        <span class="eyebrow-label" data-i18n="qualTag">رحلة الجودة</span>
+                        <h2 class="section-title" data-i18n="qualTitle">من مزارعنا إلى سفرتك بأعلى معايير الجودة</h2>
                     </div>
                 </div>
 
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 36px;">
-                    <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px; text-align: center; box-shadow: var(--card-shadow);">
-                        <i class="fa-solid fa-leaf" style="font-size: 2rem; color: var(--accent-primary); margin-bottom: 10px;"></i>
-                        <h4 style="font-size: 0.98rem; margin-bottom: 6px;" data-i18n="cert1Title">خالي تماماً من المواد الحافظة</h4>
-                        <p style="font-size: 0.82rem; color: var(--text-muted);" data-i18n="cert1Desc">تتبيلات طبيعية 100% وخالية من الألوان الصناعية والمواد الحافظة.</p>
+                <!-- Interactive Farm-to-Table Journey Timeline -->
+                <div class="journey-wrapper">
+                    <div class="journey-top-controls">
+                        <div style="font-size: 0.88rem; font-weight: 700; color: var(--text-secondary);" data-i18n="journeySub">اضغط على كل محطة لتتبع خطوات التجهيز والتجميد:</div>
+                        <button type="button" class="journey-auto-btn playing" id="journeyAutoBtn" onclick="toggleJourneyAutoplay()">
+                            <i class="fa-solid fa-pause" id="journeyAutoIcon"></i>
+                            <span id="journeyAutoLabel" data-i18n="journeyPause">إيقاف الجولة التلقائية</span>
+                        </button>
                     </div>
-                    <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px; text-align: center; box-shadow: var(--card-shadow);">
-                        <i class="fa-solid fa-mosque" style="font-size: 2rem; color: #E53322; margin-bottom: 10px;"></i>
-                        <h4 style="font-size: 0.98rem; margin-bottom: 6px;" data-i18n="cert2Title">حلال 100%</h4>
-                        <p style="font-size: 0.82rem; color: var(--text-muted);" data-i18n="cert2Desc">ذبح وفقاً للشريعة الإسلامية من دواجن مزارعنا المغذاة على أعلاف نباتية.</p>
+
+                    <div class="journey-track-container">
+                        <div class="journey-track-line">
+                            <div class="journey-track-fill" id="journeyTrackFill"></div>
+                        </div>
+                        <div class="journey-nodes-grid" id="journeyNodesGrid"></div>
                     </div>
-                    <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px; text-align: center; box-shadow: var(--card-shadow);">
-                        <i class="fa-solid fa-temperature-arrow-down" style="font-size: 2rem; color: var(--accent-primary); margin-bottom: 10px;"></i>
-                        <h4 style="font-size: 0.98rem; margin-bottom: 6px;" data-i18n="cert3Title">توصيل مبرد -18°C</h4>
-                        <p style="font-size: 0.82rem; color: var(--text-muted);" data-i18n="cert3Desc">يحفظ مجمداً عند -18 تحت الصفر ويصلك في سيارة مبردة بالكامل.</p>
-                    </div>
-                    <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px; text-align: center; box-shadow: var(--card-shadow);">
-                        <i class="fa-solid fa-award" style="font-size: 2rem; color: #E53322; margin-bottom: 10px;"></i>
-                        <h4 style="font-size: 0.98rem; margin-bottom: 6px;" data-i18n="cert4Title">المواصفات القياسية المصرية</h4>
-                        <p style="font-size: 0.82rem; color: var(--text-muted);" data-i18n="cert4Desc">مُجهز في مصنع وادي النيل للحوم والدواجن المصنعة طبقاً للمواصفات المصرية.</p>
+
+                    <div class="journey-spotlight-box" id="journeySpotlightBox">
+                        <div>
+                            <div class="journey-spotlight-tag" id="journeySpotTag"></div>
+                            <h3 class="journey-spotlight-title" id="journeySpotTitle"></h3>
+                            <p class="journey-spotlight-desc" id="journeySpotDesc"></p>
+                        </div>
+                        <div class="journey-nav-arrows">
+                            <button type="button" class="icon-btn" onclick="stepJourney(-1)" aria-label="المرحلة السابقة"><i class="fa-solid fa-arrow-right"></i></button>
+                            <button type="button" class="icon-btn" onclick="stepJourney(1)" aria-label="المرحلة التالية"><i class="fa-solid fa-arrow-left"></i></button>
+                        </div>
                     </div>
                 </div>
 
+                <!-- Clean Editorial Delivery & Direct WhatsApp Contact -->
                 <div class="split-grid">
-                    <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--card-shadow);">
-                        <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 16px;" data-i18n="branchesTitle">نطاق التوصيل وخدمة العملاء</h3>
-                        <div style="display: grid; gap: 12px;">
-                            <div style="padding: 14px; background: var(--accent-light); border-radius: 12px;">
-                                <strong style="font-size: 0.9rem;"><i class="fa-solid fa-truck-fast" style="color: #E53322;"></i> <span data-i18n="br1Title">التوصيل المبرد السريع</span></strong>
-                                <div style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 3px;" data-i18n="br1Desc">توصيل مبرد لباب البيت مع الحفاظ على درجة التجميد الكاملة (-18°C).</div>
+                    <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--card-shadow);">
+                        <span class="eyebrow-label" data-i18n="deliveryEyebrow">خدمة التوصيل</span>
+                        <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 14px;" data-i18n="branchesTitle">نطاق التوصيل وخدمة العملاء</h3>
+                        <div class="editorial-info-list">
+                            <div class="editorial-info-row">
+                                <div class="editorial-info-ico"><i class="fa-solid fa-truck-fast"></i></div>
+                                <div>
+                                    <strong style="font-size: 0.94rem; display: block; margin-bottom: 3px;" data-i18n="br1Title">التوصيل المبرد السريع</strong>
+                                    <div style="font-size: 0.84rem; color: var(--text-secondary);" data-i18n="br1Desc">توصيل مبرد لباب البيت مع الحفاظ على درجة التجميد الكاملة (-18°C).</div>
+                                </div>
                             </div>
-                            <div style="padding: 14px; background: var(--accent-light); border-radius: 12px;">
-                                <strong style="font-size: 0.9rem;"><i class="fa-solid fa-clock" style="color: #E53322;"></i> <span data-i18n="br2Title">مواعيد استقبال الطلبات</span></strong>
-                                <div style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 3px;" data-i18n="br2Desc">يومياً من الساعة 10 صباحاً حتى 11 مساءً طوال أيام الأسبوع.</div>
+                            <div class="editorial-info-row">
+                                <div class="editorial-info-ico"><i class="fa-solid fa-clock"></i></div>
+                                <div>
+                                    <strong style="font-size: 0.94rem; display: block; margin-bottom: 3px;" data-i18n="br2Title">مواعيد استقبال الطلبات</strong>
+                                    <div style="font-size: 0.84rem; color: var(--text-secondary);" data-i18n="br2Desc">يومياً من الساعة 10 صباحاً حتى 11 مساءً طوال أيام الأسبوع.</div>
+                                </div>
                             </div>
-                            <div style="padding: 14px; background: var(--accent-light); border-radius: 12px;">
-                                <strong style="font-size: 0.9rem;"><i class="fa-brands fa-whatsapp" style="color: #16A34A;"></i> <span data-i18n="br3Title">التواصل المباشر عبر واتساب</span></strong>
-                                <div style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 3px;" data-i18n="br3Desc">فريقنا جاهز للرد على استفساراتكم وتأكيد الطلبات فوراً.</div>
+                            <div class="editorial-info-row">
+                                <div class="editorial-info-ico" style="color: #16A34A;"><i class="fa-brands fa-whatsapp"></i></div>
+                                <div>
+                                    <strong style="font-size: 0.94rem; display: block; margin-bottom: 3px;" data-i18n="br3Title">التواصل المباشر عبر واتساب</strong>
+                                    <div style="font-size: 0.84rem; color: var(--text-secondary);" data-i18n="br3Desc">فريقنا جاهز للرد على استفساراتكم وتأكيد الطلبات فوراً.</div>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <form id="contactUsForm" style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--card-shadow);">
-                        <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 16px;" data-i18n="contactFormTitle">أرسل استفسارك على واتساب</h3>
+                    <form id="contactUsForm" style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--card-shadow);">
+                        <span class="eyebrow-label" data-i18n="contactEyebrow">تواصل معنا</span>
+                        <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 16px;" data-i18n="contactFormTitle">أرسل استفسارك على واتساب</h3>
                         <div class="form-group">
                             <label class="form-label" data-i18n="fullName">الاسم بالكامل *</label>
                             <input type="text" id="contactName" class="form-control" required>
@@ -960,6 +1374,91 @@
         const COMB_DOTS_SVG_HTML = `<svg class="comb-dots-svg" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>`;
         const COMB_E_SVG_HTML = `<svg class="comb-e-svg" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>`;
 
+        /* Interactive Anatomy Hotspots Data */
+        const anatomySpotsData = [
+            {
+                icon: 'fa-scissors',
+                tabAr: 'تقطيعة الفراشة',
+                tabEn: 'Butterfly Cut',
+                titleAr: 'تقطيعة الفراشة المتساوية لتسوية أسرع',
+                titleEn: 'Even Butterfly Cut for Faster Cooking',
+                descAr: 'الفرخة مفتوحة ومسطحة بالكامل بحيث تتوزع الحرارة بالتساوي على الصدر والأوراك في نفس الوقت، فتستوي في القلاية الهوائية خلال 20 دقيقة فقط من غير ما الصدر ينشف.',
+                descEn: 'Opened and flattened completely so heat distributes evenly across breast and thighs simultaneously—ready in just 20 minutes in the air fryer without drying out.',
+                badgeAr: 'تسوية أسرع 40% • عصارة محفوظة',
+                badgeEn: '40% Faster Cook • Juiciness Locked'
+            },
+            {
+                icon: 'fa-mortar-pestle',
+                tabAr: 'تتبيل طبيعي 100%',
+                tabEn: '100% Natural Spices',
+                titleAr: 'تتبيل عميق بخامات طازجة بدون أي مواد حافظة',
+                titleEn: 'Deep Marination with Fresh Natural Ingredients',
+                descAr: 'خلطات متوازنة من الثوم والزنجبيل الطازج، دبس الرمان، عسل النحل الطبيعي، والزبادي تتغلغل جوه كل نسيج في الفرخة، خالية تماماً من الألوان الصناعية أو المواد الحافظة.',
+                descEn: 'Balanced blends of fresh garlic, ginger, pomegranate molasses, pure honey, and yogurt infused deep into every fiber—100% free from artificial colors or preservatives.',
+                badgeAr: 'خالي تماماً من المواد الحافظة والألوان الصناعية',
+                badgeEn: 'Zero Preservatives & Artificial Colors'
+            },
+            {
+                icon: 'fa-fire-flame-curved',
+                tabAr: 'تحمير ذهبي',
+                tabEn: 'Golden Sear',
+                titleAr: 'لون شوي المطاعم وقرمشة ذهبية في مطبخك',
+                titleEn: 'Restaurant Grill Color & Golden Crisp at Home',
+                descAr: 'توازن الزيوت الطبيعية والتوابل بيمنحك تحمير ذهبي شهي من بره وطراوة مثالية من جوه سواء دخلتها الفرن أو القلاية الهوائية أو الطاسة من الفريزر مباشرة.',
+                descEn: 'Balanced natural oils and spices deliver a golden restaurant-grade crust outside while keeping meat tender inside—whether baked, air-fried, or pan-seared.',
+                badgeAr: 'جاهزة للفرن أو القلاية الهوائية أو الطاسة',
+                badgeEn: 'Oven, Air Fryer & Skillet Ready'
+            }
+        ];
+
+        /* Farm-to-Table Journey Timeline Data */
+        const journeyStagesData = [
+            {
+                icon: 'fa-mosque',
+                shortAr: 'مزارعنا وحلال 100%',
+                shortEn: '100% Halal Farms',
+                tagAr: 'المرحلة 01 • المنشأ والتغذية',
+                tagEn: 'Stage 01 • Origin & Feed',
+                titleAr: 'دواجن مزارعنا المغذاة على أعلاف نباتية 100%',
+                titleEn: 'Farm-Raised Poultry Fed on 100% Vegetarian Feed',
+                descAr: 'نبدأ من المصدر باختيار أجود الدواجن من مزارعنا المغذاة على أعلاف نباتية طبيعية 100%، ومذبوحة وفقاً لأحكام الشريعة الإسلامية لضمان أعلى نقاء وجودة للحم.',
+                descEn: 'We start at the source with select poultry from our farms fed on 100% natural vegetarian feed and slaughtered according to Islamic Sharia for pure, tender meat.'
+            },
+            {
+                icon: 'fa-leaf',
+                shortAr: 'تتبيل طبيعي طازج',
+                shortEn: 'Fresh Natural Marinade',
+                tagAr: 'المرحلة 02 • الخلطات الطبيعية',
+                tagEn: 'Stage 02 • Natural Blends',
+                titleAr: '6 تتبيلات طبيعية 100% بدون أي مواد حافظة',
+                titleEn: '6 Natural Marinades Free from Preservatives',
+                descAr: 'تُقطع الدجاجة فراشة وتُتبل بخلطاتنا الطازجة من الثوم والزنجبيل وعسل النحل ودبس الرمان والزبادي والبهارات الطبيعية، بدون أي ألوان صناعية أو إضافات كيميائية.',
+                descEn: 'Each chicken is butterfly-cut and infused with fresh garlic, ginger, pure honey, pomegranate molasses, yogurt, and natural spices—completely free from preservatives or artificial dyes.'
+            },
+            {
+                icon: 'fa-snowflake',
+                shortAr: 'تجميد سريع -18°C',
+                shortEn: 'Flash-Frozen -18°C',
+                tagAr: 'المرحلة 03 • التصنيع والمواصفات',
+                tagEn: 'Stage 03 • Processing Standards',
+                titleAr: 'تجهيز وتجميد فوري عند -18°C طبقاً للمواصفات المصرية',
+                titleEn: 'Flash-Frozen at -18°C to Egyptian Standard Specs',
+                descAr: 'تُجهز وتُغلف في مصنع وادي النيل للحوم والدواجن المصنعة طبقاً للمواصفات القياسية المصرية، وتُجمد فوراً عند درجة -18 تحت الصفر لحفظ الطزاجة والنكهة 100%.',
+                descEn: 'Prepared and sealed at Wadi El Nile Meat & Processed Poultry Factory to Egyptian standards, then immediately flash-frozen at -18°C to lock in 100% freshness.'
+            },
+            {
+                icon: 'fa-truck-fast',
+                shortAr: 'توصيل مبرد لبابك',
+                shortEn: 'Cold Doorstep Delivery',
+                tagAr: 'المرحلة 04 • سلسلة التبريد',
+                tagEn: 'Stage 04 • Cold Chain Delivery',
+                titleAr: 'توصيل مبرد متكامل يحافظ على التجميد حتى سفرتك',
+                titleEn: 'Unbroken Cold-Chain Delivery Straight to Your Door',
+                descAr: 'تخرج طلباتك في حافظات وسيارات مبردة تحافظ على درجة التجميد الكاملة (-18°C) من المصنع وحتى باب بيتك، لتكون جاهزة للطهي وقتما تحب.',
+                descEn: 'Your order travels in insulated cold transport maintaining -18°C from facility to your doorstep, arriving solidly frozen and ready whenever you are.'
+            }
+        ];
+
         let loaderTimeout = null;
         function showBrandLoader(durationMs = 450) {
             const loader = document.getElementById('malazzaLoader');
@@ -1073,10 +1572,9 @@
                 flashTag: 'عروض نهاية الأسبوع', flashTitle: 'توصيل مبرد مجاني على الطلبات فوق 500 ج.م',
                 flashSub: 'اطلب الآن واستخدم كود MALAZZA10 لخصم 10% أو FREE50 للشحن المجاني',
                 hours: 'ساعة', mins: 'دقيقة', secs: 'ثانية', grabDeal: 'اطلب الآن',
-                stepsTag: 'سهولة التحضير', stepsTitle: 'من الفريزر للسفرة في 3 خطوات',
-                step1Title: 'متبلة وجاهزة', step1Desc: 'فرخة كاملة متقطعة فراشة ومتشربة التتبيلة الطبيعية 100% بعمق من غير أي تحضير مسبق.',
-                step2Title: 'طهي مرن وسريع', step2Desc: 'تدخل الفرن (40 دقيقة) أو القلاية الهوائية (20 دقيقة) أو الطاسة مباشرة حسب وقتك.',
-                step3Title: 'طعم مطاعم في البيت', step3Desc: 'تحمير ذهبي وطراوة مثالية على سفرتك في دقائق من غير أي مجهود أو مواعين.',
+                anatomyTag: 'بصمة ملذّة',
+                anatomyTitle: 'سر الطعم والتسوية المثالية في كل فرخة',
+                hotspotHint: 'اضغط على النقاط الحمراء لاكتشاف التفاصيل',
                 discoverMenuBtn: 'اكتشف الـ 6 تتبيلات في المنيو',
                 shopTag: 'المنيو الكامل', shopTitle: 'تسوق تتبيلات دجاج ملذّة الكامل',
                 sortDef: 'الترتيب: المميز', sortLow: 'السعر: الأقل للأعلى', sortHigh: 'السعر: الأعلى للأقل',
@@ -1084,15 +1582,15 @@
                 filterMaxPrice: 'الحد الأقصى للسعر', filterSpice: 'درجة الحرارة والنكهة',
                 spiceReg: 'نكهة متوازنة وعطرية', spiceHot: 'نكهة حارة / سويت تشيللي',
                 filterPrep: 'طريقة التسوية', prepAir: 'فرن / طاسة / قلاية هوائية',
-                qualTag: 'التزامنا بالجودة', qualTitle: 'عن ملذّة، معايير الجودة والتواصل',
-                cert1Title: 'خالي تماماً من المواد الحافظة', cert1Desc: 'تتبيلات طبيعية 100% وخالية من الألوان الصناعية والمواد الحافظة.',
-                cert2Title: 'حلال 100%', cert2Desc: 'ذبح وفقاً للشريعة الإسلامية من دواجن مزارعنا المغذاة على أعلاف نباتية.',
-                cert3Title: 'توصيل مبرد -18°C', cert3Desc: 'يحفظ مجمداً عند -18 تحت الصفر ويصلك في سيارة مبردة بالكامل.',
-                cert4Title: 'المواصفات القياسية المصرية', cert4Desc: 'مُجهز في مصنع وادي النيل للحوم والدواجن المصنعة طبقاً للمواصفات المصرية.',
+                qualTag: 'رحلة الجودة', qualTitle: 'من مزارعنا إلى سفرتك بأعلى معايير الجودة',
+                journeySub: 'اضغط على كل محطة لتتبع خطوات التجهيز والتجميد:',
+                journeyPause: 'إيقاف الجولة التلقائية', journeyPlay: 'تشغيل الجولة التلقائية',
+                deliveryEyebrow: 'خدمة التوصيل',
                 branchesTitle: 'نطاق التوصيل وخدمة العملاء',
                 br1Title: 'التوصيل المبرد السريع', br1Desc: 'توصيل مبرد لباب البيت مع الحفاظ على درجة التجميد الكاملة (-18°C).',
                 br2Title: 'مواعيد استقبال الطلبات', br2Desc: 'يومياً من الساعة 10 صباحاً حتى 11 مساءً طوال أيام الأسبوع.',
                 br3Title: 'التواصل المباشر عبر واتساب', br3Desc: 'فريقنا جاهز للرد على استفساراتكم وتأكيد الطلبات فوراً.',
+                contactEyebrow: 'تواصل معنا',
                 contactFormTitle: 'أرسل استفسارك على واتساب', fullName: 'الاسم بالكامل *',
                 emailAddr: 'رقم الهاتف أو البريد الإلكتروني *', msgBody: 'الرسالة *', sendBtn: 'أرسل استفسارك على واتساب',
                 footerBio: 'كل ما لذ وطاب — دجاج كامل متبل جاهز للطهي بـ 6 تتبيلات طبيعية 100% بدون مواد حافظة أو ألوان صناعية.',
@@ -1120,10 +1618,9 @@
                 flashTag: 'Weekend Flash Deals', flashTitle: 'Free Cold Delivery on Orders Over 500 EGP',
                 flashSub: 'Order now and use promo code MALAZZA10 for 10% OFF or FREE50 for free shipping',
                 hours: 'Hours', mins: 'Mins', secs: 'Secs', grabDeal: 'Order Now',
-                stepsTag: 'Effortless Cooking', stepsTitle: 'From Freezer to Table in 3 Steps',
-                step1Title: 'Marinated & Ready', step1Desc: 'Whole butterfly-cut chicken deeply infused with 100% natural spices — zero prep needed.',
-                step2Title: 'Fast, Flexible Cooking', step2Desc: 'Straight into your oven (40 mins), air fryer (20 mins), or skillet whenever you are ready.',
-                step3Title: 'Restaurant Taste at Home', step3Desc: 'Golden sear and juicy tenderness served in minutes with minimal dishes to clean.',
+                anatomyTag: 'Malazza Signature',
+                anatomyTitle: 'The Secret Behind Every Juicy, Golden Bite',
+                hotspotHint: 'Tap the red pins to explore each detail',
                 discoverMenuBtn: 'Explore All 6 Marinades in Menu',
                 shopTag: 'Full Menu', shopTitle: 'Shop Malazza Marinated Whole Chicken',
                 sortDef: 'Sort: Featured', sortLow: 'Price: Low to High', sortHigh: 'Price: High to Low',
@@ -1131,15 +1628,15 @@
                 filterMaxPrice: 'Max Price', filterSpice: 'Flavor Profile',
                 spiceReg: 'Balanced & Aromatic', spiceHot: 'Spicy / Sweet Chili',
                 filterPrep: 'Cooking Method', prepAir: 'Oven / Pan / Air Fryer',
-                qualTag: 'Our Quality Promise', qualTitle: 'About Malazza, Quality & Contact',
-                cert1Title: '100% Preservative-Free', cert1Desc: 'Natural marinades completely free from artificial colors and preservatives.',
-                cert2Title: '100% Halal', cert2Desc: 'Slaughtered according to Islamic Sharia from farm-raised vegetarian-fed poultry.',
-                cert3Title: '-18°C Cold Delivery', cert3Desc: 'Kept frozen at -18°C and delivered in insulated cold transport.',
-                cert4Title: 'Egyptian Standard Specs', cert4Desc: 'Prepared at Wadi El Nile Meat & Processed Poultry Factory to Egyptian standards.',
+                qualTag: 'Quality Journey', qualTitle: 'From Our Farms to Your Table with Strict Standards',
+                journeySub: 'Click any stage to trace our preparation & freezing process:',
+                journeyPause: 'Pause Auto Tour', journeyPlay: 'Play Auto Tour',
+                deliveryEyebrow: 'Delivery Service',
                 branchesTitle: 'Delivery Coverage & Customer Care',
                 br1Title: 'Fast Cold-Chain Delivery', br1Desc: 'Doorstep cold delivery maintaining optimal -18°C freezing temperature.',
                 br2Title: 'Order Reception Hours', br2Desc: 'Daily from 10:00 AM to 11:00 PM, 7 days a week.',
                 br3Title: 'Direct WhatsApp Support', br3Desc: 'Our team is ready to answer inquiries and confirm orders instantly.',
+                contactEyebrow: 'Get in Touch',
                 contactFormTitle: 'Send Your Inquiry via WhatsApp', fullName: 'Full Name *',
                 emailAddr: 'Phone or Email Address *', msgBody: 'Message *', sendBtn: 'Send Inquiry via WhatsApp',
                 footerBio: 'All that is delicious — Marinated whole butterfly chicken ready to cook in 6 natural recipes, 100% free from preservatives and artificial colors.',
@@ -1166,8 +1663,141 @@
             cart: JSON.parse(localStorage.getItem('malazza_cart_v3')) || [],
             wishlist: JSON.parse(localStorage.getItem('malazza_wishlist_v3')) || [],
             coupon: null, selectedCategory: 'all', specialFilter: 'all', viewMode: 'grid',
-            customerMapLink: savedCustomerInfo.mapLink || ''
+            customerMapLink: savedCustomerInfo.mapLink || '',
+            activeHotspot: 0,
+            activeJourneyStep: 0,
+            journeyPlaying: true
         };
+
+        /* Interactive Anatomy Hotspots Logic */
+        function renderAnatomyHotspots() {
+            const isAr = state.lang === 'ar';
+            const idx = state.activeHotspot;
+            const spot = anatomySpotsData[idx];
+
+            const tabsBar = document.getElementById('hotspotTabsBar');
+            if (tabsBar) {
+                tabsBar.innerHTML = anatomySpotsData.map((item, i) => `
+                    <button type="button" class="hotspot-tab-pill ${i === idx ? 'active' : ''}" onclick="selectHotspot(${i})">
+                        <span class="hotspot-tab-num">${i + 1}</span>
+                        <span>${isAr ? item.tabAr : item.tabEn}</span>
+                    </button>
+                `).join('');
+            }
+
+            document.querySelectorAll('.hotspot-pin').forEach((pin, i) => {
+                pin.classList.toggle('active', i === idx);
+            });
+
+            const card = document.getElementById('anatomyCardLive');
+            if (card && spot) {
+                card.classList.add('switching');
+                setTimeout(() => {
+                    document.getElementById('anatomySpotIcon').className = `fa-solid ${spot.icon}`;
+                    document.getElementById('anatomySpotTitle').textContent = isAr ? spot.titleAr : spot.titleEn;
+                    document.getElementById('anatomySpotDesc').textContent = isAr ? spot.descAr : spot.descEn;
+                    document.getElementById('anatomySpotBadge').textContent = isAr ? spot.badgeAr : spot.badgeEn;
+                    card.classList.remove('switching');
+                }, 130);
+            }
+        }
+
+        function selectHotspot(index) {
+            state.activeHotspot = index;
+            renderAnatomyHotspots();
+        }
+
+        function stepHotspot(delta) {
+            const total = anatomySpotsData.length;
+            state.activeHotspot = (state.activeHotspot + delta + total) % total;
+            renderAnatomyHotspots();
+        }
+
+        /* Animated Farm-to-Table Journey Timeline Logic */
+        let journeyInterval = null;
+
+        function renderJourneyTimeline() {
+            const isAr = state.lang === 'ar';
+            const idx = state.activeJourneyStep;
+            const stage = journeyStagesData[idx];
+
+            const fillEl = document.getElementById('journeyTrackFill');
+            if (fillEl) {
+                const pct = (idx / (journeyStagesData.length - 1)) * 100;
+                fillEl.style.width = pct + '%';
+            }
+
+            const nodesGrid = document.getElementById('journeyNodesGrid');
+            if (nodesGrid) {
+                nodesGrid.innerHTML = journeyStagesData.map((item, i) => `
+                    <button type="button" class="journey-node-btn ${i < idx ? 'passed' : ''} ${i === idx ? 'active' : ''}" onclick="selectJourneyStep(${i}, true)">
+                        <div class="journey-node-circle">
+                            <span class="journey-node-step-badge">0${i + 1}</span>
+                            <i class="fa-solid ${item.icon}"></i>
+                        </div>
+                        <span class="journey-node-label">${isAr ? item.shortAr : item.shortEn}</span>
+                    </button>
+                `).join('');
+            }
+
+            const spotBox = document.getElementById('journeySpotlightBox');
+            if (spotBox && stage) {
+                spotBox.classList.add('switching');
+                setTimeout(() => {
+                    document.getElementById('journeySpotTag').innerHTML = `<i class="fa-solid ${stage.icon}"></i> ${isAr ? stage.tagAr : stage.tagEn}`;
+                    document.getElementById('journeySpotTitle').textContent = isAr ? stage.titleAr : stage.titleEn;
+                    document.getElementById('journeySpotDesc').textContent = isAr ? stage.descAr : stage.descEn;
+                    spotBox.classList.remove('switching');
+                }, 140);
+            }
+
+            const autoBtn = document.getElementById('journeyAutoBtn');
+            const autoIcon = document.getElementById('journeyAutoIcon');
+            const autoLabel = document.getElementById('journeyAutoLabel');
+            if (autoBtn && autoIcon && autoLabel) {
+                autoBtn.classList.toggle('playing', state.journeyPlaying);
+                autoIcon.className = state.journeyPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+                autoLabel.textContent = state.journeyPlaying
+                    ? (isAr ? 'إيقاف الجولة التلقائية' : 'Pause Auto Tour')
+                    : (isAr ? 'تشغيل الجولة التلقائية' : 'Play Auto Tour');
+            }
+        }
+
+        function selectJourneyStep(index, pauseAuto = false) {
+            if (pauseAuto && state.journeyPlaying) {
+                state.journeyPlaying = false;
+                clearInterval(journeyInterval);
+            }
+            state.activeJourneyStep = index;
+            renderJourneyTimeline();
+        }
+
+        function stepJourney(delta) {
+            if (state.journeyPlaying) {
+                state.journeyPlaying = false;
+                clearInterval(journeyInterval);
+            }
+            const total = journeyStagesData.length;
+            state.activeJourneyStep = (state.activeJourneyStep + delta + total) % total;
+            renderJourneyTimeline();
+        }
+
+        function startJourneyAutoplay() {
+            clearInterval(journeyInterval);
+            journeyInterval = setInterval(() => {
+                if (state.journeyPlaying && state.route === 'about') {
+                    state.activeJourneyStep = (state.activeJourneyStep + 1) % journeyStagesData.length;
+                    renderJourneyTimeline();
+                }
+            }, 4200);
+        }
+
+        function toggleJourneyAutoplay() {
+            state.journeyPlaying = !state.journeyPlaying;
+            if (state.journeyPlaying) startJourneyAutoplay();
+            else clearInterval(journeyInterval);
+            renderJourneyTimeline();
+        }
 
         function formatMoney(num) {
             return num.toLocaleString(state.lang === 'ar' ? 'ar-EG' : 'en-US') + (state.lang === 'ar' ? ' ج.م' : ' EGP');
@@ -1275,6 +1905,7 @@
                 btn.classList.toggle('active', btn.dataset.route === route);
             });
             if (route === 'shop') applyCatalogFilters();
+            if (route === 'about') { renderJourneyTimeline(); startJourneyAutoplay(); }
             if (!skipLoader) window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -1660,6 +2291,8 @@
                     <div class="mega-flavor-thumb"><img src="${p.image}" alt="${lang === 'ar' ? p.shortNameAr : p.shortNameEn}"></div>
                     <div style="min-width: 0;"><div style="font-weight: 800; font-size: 0.85rem; color: var(--text-primary);">${lang === 'ar' ? p.shortNameAr : p.shortNameEn}</div><div style="font-size: 0.76rem; color: #E53322; font-weight: 700;">${formatMoney(p.price)}</div></div>
                 </button>`).join('');
+            renderAnatomyHotspots();
+            renderJourneyTimeline();
             updatePriceRangeLabel(); renderSidebarFilters(); syncCart(); navigateTo(state.route, true);
         }
         document.getElementById('langSwitchBtn').addEventListener('click', () => applyLanguage(state.lang === 'ar' ? 'en' : 'ar'));
@@ -1700,6 +2333,7 @@
             const initialHash = window.location.hash.replace('#', '');
             if (['home', 'shop', 'about'].includes(initialHash)) state.route = initialHash;
             applyLanguage(state.lang);
+            startJourneyAutoplay();
             document.getElementById('wishlistBadge').textContent = state.wishlist.length;
         });
 
