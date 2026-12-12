@@ -19,7 +19,7 @@
             --bg-primary: #FDF6E3;
             --bg-secondary: #FFFFFF;
             --bg-tertiary: #F5ECD5;
-            --header-bg: rgba(255, 255, 255, 0.9);
+            --header-bg: rgba(255, 255, 255, 0.92);
             --text-primary: #142744;
             --text-secondary: #334663;
             --text-muted: #64748B;
@@ -44,7 +44,7 @@
             --bg-primary: #0B1526;
             --bg-secondary: #13223B;
             --bg-tertiary: #1B2E4D;
-            --header-bg: rgba(19, 34, 59, 0.92);
+            --header-bg: rgba(19, 34, 59, 0.94);
             --text-primary: #FDF6E3;
             --text-secondary: #E6DEC8;
             --text-muted: #A3B1C6;
@@ -150,8 +150,8 @@
         a { color: inherit; text-decoration: none; }
         button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
         img { max-width: 100%; display: block; }
-        .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 22px; }
-        @media (max-width: 480px) { .container { padding: 0 15px; } }
+        .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        @media (max-width: 640px) { .container { padding: 0 20px; } }
 
         .hero-h1,
         .promo-display {
@@ -234,7 +234,7 @@
         }
         .utility-link:hover { background: rgba(253, 246, 227, 0.14); }
 
-        /* 2. Main Header & Mega Menu */
+        /* 2. Main Header & Refined Brand Navigation */
         .main-header {
             position: sticky;
             top: 0;
@@ -249,7 +249,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 14px;
+            gap: 16px;
             height: 76px;
         }
         .logo {
@@ -270,95 +270,122 @@
             background: var(--bg-tertiary);
         }
 
-        .primary-nav { display: flex; align-items: center; gap: 4px; }
-        .nav-item { position: relative; }
+        /* Clean Brand Nav (No pill boxes, no cluttered icons, sleek red active indicator) */
+        .primary-nav { display: flex; align-items: center; gap: 26px; }
+        .nav-item { position: relative; height: 76px; display: flex; align-items: center; }
         .nav-btn {
+            position: relative;
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            padding: 9px 14px;
-            border-radius: var(--radius-sm);
-            font-weight: 600;
-            font-size: 0.88rem;
+            gap: 6px;
+            padding: 8px 2px;
+            font-weight: 700;
+            font-size: 0.94rem;
             color: var(--text-secondary);
-            transition: all var(--transition-fast);
+            transition: color var(--transition-fast);
         }
-        .nav-btn:hover, .nav-btn.active { background: var(--accent-light); color: var(--accent-primary); font-weight: 700; }
-        .nav-btn.active i:first-child { color: #E53322; }
+        .nav-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            border-radius: 99px;
+            background: #E53322;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .nav-btn:hover { color: var(--accent-primary); }
+        .nav-btn.active { color: var(--accent-primary); font-weight: 800; }
+        .nav-btn.active::after,
+        .nav-item:hover .nav-btn::after {
+            transform: scaleX(1);
+        }
+        .nav-chevron {
+            font-size: 0.68rem;
+            opacity: 0.75;
+            transition: transform 0.25s ease;
+        }
+        .nav-item:hover .nav-chevron { transform: rotate(180deg); color: #E53322; }
 
+        /* Sleek 6-Marinade Menu Dropdown */
         .mega-menu {
             position: absolute;
-            top: calc(100% + 12px);
-            right: 0;
-            width: 680px;
+            top: calc(100% + 4px);
+            right: -40px;
+            width: 540px;
             background: var(--bg-secondary);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-lg);
             box-shadow: var(--card-shadow-hover);
-            padding: 22px;
-            display: grid;
-            grid-template-columns: 1.35fr 0.85fr;
-            gap: 20px;
+            padding: 18px;
             opacity: 0;
             visibility: hidden;
-            transform: translateY(8px);
-            transition: all var(--transition-fast);
+            transform: translateY(10px);
+            transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
             z-index: 1050;
         }
-        [dir="ltr"] .mega-menu { right: auto; left: 0; }
+        [dir="ltr"] .mega-menu { right: auto; left: -40px; }
         .nav-item:hover .mega-menu { opacity: 1; visibility: visible; transform: translateY(0); }
-        .mega-cats-grid { display: grid; gap: 10px; }
-        .mega-cat-item {
+
+        .mega-flavors-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .mega-flavor-item {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 10px 12px;
-            border-radius: var(--radius-sm);
-            background: var(--bg-tertiary);
+            gap: 11px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            background: var(--bg-primary);
+            border: 1px solid transparent;
             text-align: start;
             transition: all var(--transition-fast);
         }
-        .mega-cat-item:hover { background: var(--accent-light); transform: translateX(-3px); }
-        [dir="ltr"] .mega-cat-item:hover { transform: translateX(3px); }
-        .mega-cat-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .mega-flavor-item:hover {
+            border-color: rgba(229, 51, 34, 0.35);
+            background: var(--bg-tertiary);
+            transform: translateY(-2px);
+        }
+        .mega-flavor-thumb {
+            width: 46px;
+            height: 44px;
+            border-radius: 10px;
+            overflow: hidden;
             flex-shrink: 0;
-            padding: 7px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-color);
+            background: #FDF6E3;
         }
-        .mega-cat-icon.comb-spicy {
-            background: rgba(229, 51, 34, 0.14);
-            border: 1.5px solid rgba(229, 51, 34, 0.35);
+        .mega-flavor-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
         }
-        .mega-cat-icon.comb-oriental {
-            background: rgba(217, 119, 6, 0.14);
-            border: 1.5px solid rgba(217, 119, 6, 0.35);
-        }
-        .mega-cat-icon.comb-asian {
-            background: rgba(20, 39, 68, 0.12);
-            border: 1.5px solid rgba(20, 39, 68, 0.3);
-        }
-        [data-theme="dark"] .mega-cat-icon.comb-asian {
-            background: rgba(253, 246, 227, 0.12);
-            border: 1.5px solid rgba(253, 246, 227, 0.28);
-        }
-        .mega-promo-card {
-            background: #142744;
-            color: #FDF6E3;
-            border-radius: var(--radius-md);
-            padding: 20px;
+        .mega-menu-footer {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
             display: flex;
-            flex-direction: column;
             justify-content: space-between;
-            border-top: 4px solid #E53322;
+            align-items: center;
         }
+        .mega-all-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: #E53322;
+            transition: gap var(--transition-fast);
+        }
+        .mega-all-link:hover { gap: 11px; }
 
-        .header-search { position: relative; flex: 1; max-width: 270px; }
+        .header-search { position: relative; flex: 1; max-width: 260px; }
         .header-search input {
             width: 100%;
             padding: 9px 38px 9px 14px;
@@ -656,7 +683,26 @@
             font-weight: 700;
             margin-bottom: 10px;
         }
-        .section-title { font-size: clamp(1.45rem, 2.8vw, 2.05rem); font-weight: 800; line-height: 1.3; letter-spacing: -0.3px; }
+        .section-title { font-size: clamp(1.32rem, 4.6vw, 2.05rem); font-weight: 800; line-height: 1.35; letter-spacing: -0.2px; }
+
+        /* Mobile-centered headings & controls so nothing gets clipped at screen edges */
+        @media (max-width: 768px) {
+            .section-head {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .section-head > div {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .shop-toolbar-controls {
+                justify-content: center !important;
+                width: 100% !important;
+            }
+        }
 
         .spa-view { display: none; animation: viewFadeIn 0.35s ease; }
         .spa-view.active { display: block; }
@@ -674,10 +720,10 @@
         @media (max-width: 768px) { .hero-section { padding: 32px 0 40px; } }
         .hero-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 44px; align-items: center; }
         @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 30px; } }
-        .hero-h1 { font-size: clamp(2.3rem, 4.8vw, 3.75rem); line-height: 1.24; margin-bottom: 16px; }
+        .hero-h1 { font-size: clamp(2.15rem, 6.2vw, 3.75rem); line-height: 1.24; margin-bottom: 16px; }
         .hero-h1 .highlight-red { color: #E53322; }
         .hero-p { font-size: 1rem; color: var(--text-secondary); margin-bottom: 26px; max-width: 530px; font-weight: 500; }
-        @media (max-width: 960px) { .hero-p { margin-inline: auto; font-size: 0.95rem; } }
+        @media (max-width: 960px) { .hero-p { margin-inline: auto; font-size: 0.94rem; padding-inline: 6px; } }
         .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
         @media (max-width: 960px) { .hero-btns { justify-content: center; } }
 
@@ -880,6 +926,7 @@
             margin: 0 auto;
             box-shadow: var(--card-shadow);
         }
+        @media (max-width: 480px) { .timer-card { padding: 22px 16px; } }
         .timer-display { font-size: clamp(2.6rem, 8vw, 3.4rem); font-weight: 900; font-variant-numeric: tabular-nums; color: #E53322; text-align: center; margin: 16px 0; }
         .timer-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
         .timer-actions .btn { flex: 1; min-width: 120px; }
@@ -983,8 +1030,8 @@
         .site-footer { background: var(--bg-secondary); border-top: 3px solid #E53322; padding: 48px 0 28px; margin-top: auto; }
         .footer-cols { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 32px; margin-bottom: 32px; }
         @media (max-width: 900px) { .footer-cols { grid-template-columns: 1fr 1fr; } }
-        @media (max-width: 560px) { .footer-cols { grid-template-columns: 1fr; gap: 24px; } }
-        .footer-legal-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        @media (max-width: 560px) { .footer-cols { grid-template-columns: 1fr; gap: 24px; text-align: center; } .footer-cols .logo { justify-content: center; } .footer-cols button { text-align: center !important; } .social-links-bar { justify-content: center; } }
+        .footer-legal-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
         .footer-legal-btn {
             color: var(--text-secondary);
             font-weight: 700;
@@ -1056,7 +1103,7 @@
         </div>
     </div>
 
-    <!-- 2. Main Header & Mega Menu -->
+    <!-- 2. Main Header & Refined Brand Navigation -->
     <header class="main-header">
         <div class="container header-inner">
             <a href="#home" class="logo" onclick="navigateTo('home'); return false;">
@@ -1066,35 +1113,22 @@
             <nav class="primary-nav" aria-label="القائمة الرئيسية">
                 <div class="nav-item">
                     <button class="nav-btn active" data-route="home" onclick="navigateTo('home')">
-                        <i class="fa-solid fa-house"></i>
                         <span data-i18n="navHome">الرئيسية</span>
                     </button>
                 </div>
 
                 <div class="nav-item" id="megaMenuItem">
                     <button class="nav-btn" data-route="shop" onclick="navigateTo('shop')">
-                        <i class="fa-solid fa-store"></i>
-                        <span data-i18n="navShop">المتجر والمنتجات</span>
-                        <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i>
+                        <span data-i18n="navShop">المنيو</span>
+                        <i class="fa-solid fa-chevron-down nav-chevron"></i>
                     </button>
                     <div class="mega-menu">
-                        <div>
-                            <div style="font-weight: 800; font-size: 0.84rem; color: var(--accent-primary); margin-bottom: 12px;" data-i18n="megaCatsTitle">تصفح حسب طابع التتبيلة</div>
-                            <div class="mega-cats-grid" id="megaCatsList"></div>
-                            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-color); display: flex; gap: 10px;">
-                                <button class="btn btn-sm btn-secondary" onclick="filterAndGoShop('all', 'bestseller')">
-                                    <i class="fa-solid fa-star" style="color: #E53322;"></i> <span data-i18n="bestSellers">الأكثر طلباً</span>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="mega-promo-card">
-                            <div>
-                                <span style="background: #E53322; color: #FDF6E3; padding: 4px 11px; border-radius: 99px; font-size: 0.7rem; font-weight: 700;" data-i18n="megaOfferTag">تشكيلة الـ 6 تتبيلات</span>
-                                <h4 class="promo-display" style="font-size: 1.65rem; margin: 12px 0 6px; line-height: 1.2;" data-i18n="megaOfferTitle">دجاجة كاملة متبلة</h4>
-                                <p style="font-size: 0.82rem; color: #E8DEC8;" data-i18n="megaOfferDesc">دجاج كامل متبل بخلطات طبيعية 100% وجاهز للطهي مباشرة.</p>
-                            </div>
-                            <button class="btn btn-sm" style="background: #FDF6E3; color: #142744; width: 100%; margin-top: 16px;" onclick="filterAndGoShop('all', 'all')">
-                                <span data-i18n="shopPacks">اكتشف التتبيلات الستة</span>
+                        <div class="mega-flavors-grid" id="megaFlavorsList"></div>
+                        <div class="mega-menu-footer">
+                            <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;" data-i18n="megaNote">دجاج كامل متبل جاهز للطهي</span>
+                            <button class="mega-all-link" onclick="filterAndGoShop('all', 'all')">
+                                <span data-i18n="viewFullMenu">عرض المنيو الكامل</span>
+                                <i class="fa-solid fa-arrow-left-long"></i>
                             </button>
                         </div>
                     </div>
@@ -1102,14 +1136,12 @@
 
                 <div class="nav-item">
                     <button class="nav-btn" data-route="recipes" onclick="navigateTo('recipes')">
-                        <i class="fa-solid fa-fire-burner"></i>
-                        <span data-i18n="navRecipes">الوصفات ومؤقت الطهي</span>
+                        <span data-i18n="navRecipes">مؤقت الطهي</span>
                     </button>
                 </div>
 
                 <div class="nav-item">
                     <button class="nav-btn" data-route="about" onclick="navigateTo('about')">
-                        <i class="fa-solid fa-award"></i>
                         <span data-i18n="navAbout">الجودة وتواصل</span>
                     </button>
                 </div>
@@ -1242,7 +1274,7 @@
                         <span class="section-tag"><i class="fa-solid fa-store"></i> <span data-i18n="shopTag">المنيو الكامل</span></span>
                         <h2 class="section-title" data-i18n="shopTitle">تسوق تتبيلات دجاج ملذّة الكامل</h2>
                     </div>
-                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; width: auto;">
+                    <div class="shop-toolbar-controls" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; width: auto;">
                         <select id="shopSortSelect" class="form-control" style="width: auto; min-width: 175px;" onchange="applyCatalogFilters()">
                             <option value="default" data-i18n="sortDef">الترتيب: المميز</option>
                             <option value="price-asc" data-i18n="sortLow">السعر: الأقل للأعلى</option>
@@ -1432,8 +1464,8 @@
                     <h4 style="margin-bottom: 12px; color: var(--accent-primary); font-size: 0.95rem;" data-i18n="footerPages">صفحات الموقع</h4>
                     <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; color: var(--text-secondary);">
                         <button style="text-align: start;" onclick="navigateTo('home')" data-i18n="navHome">الرئيسية</button>
-                        <button style="text-align: start;" onclick="navigateTo('shop')" data-i18n="navShop">المتجر والمنتجات</button>
-                        <button style="text-align: start;" onclick="navigateTo('recipes')" data-i18n="navRecipes">الوصفات ومؤقت الطهي</button>
+                        <button style="text-align: start;" onclick="navigateTo('shop')" data-i18n="navShop">المنيو</button>
+                        <button style="text-align: start;" onclick="navigateTo('recipes')" data-i18n="navRecipes">مؤقت الطهي</button>
                     </div>
                 </div>
                 <div>
@@ -1482,11 +1514,11 @@
         </button>
         <button class="bottom-nav-item" data-route="shop" onclick="navigateTo('shop')">
             <i class="fa-solid fa-store"></i>
-            <span data-i18n="navShopShort">المتجر</span>
+            <span data-i18n="navShop">المنيو</span>
         </button>
         <button class="bottom-nav-item" data-route="recipes" onclick="navigateTo('recipes')">
             <i class="fa-solid fa-fire-burner"></i>
-            <span data-i18n="recipesShort">الوصفات</span>
+            <span data-i18n="recipesShort">المؤقت</span>
         </button>
         <button class="bottom-nav-item" data-route="about" onclick="navigateTo('about')">
             <i class="fa-solid fa-award"></i>
@@ -1507,8 +1539,8 @@
         </div>
         <div style="display: flex; flex-direction: column; gap: 6px;">
             <button class="dropdown-item" onclick="navigateTo('home'); closeMobileDrawer();"><i class="fa-solid fa-house"></i> <span data-i18n="navHome">الرئيسية</span></button>
-            <button class="dropdown-item" onclick="navigateTo('shop'); closeMobileDrawer();"><i class="fa-solid fa-store"></i> <span data-i18n="navShop">المتجر والمنتجات</span></button>
-            <button class="dropdown-item" onclick="navigateTo('recipes'); closeMobileDrawer();"><i class="fa-solid fa-utensils"></i> <span data-i18n="navRecipes">الوصفات ومؤقت الطهي</span></button>
+            <button class="dropdown-item" onclick="navigateTo('shop'); closeMobileDrawer();"><i class="fa-solid fa-store"></i> <span data-i18n="navShop">المنيو</span></button>
+            <button class="dropdown-item" onclick="navigateTo('recipes'); closeMobileDrawer();"><i class="fa-solid fa-utensils"></i> <span data-i18n="navRecipes">مؤقت الطهي</span></button>
             <button class="dropdown-item" onclick="navigateTo('about'); closeMobileDrawer();"><i class="fa-solid fa-award"></i> <span data-i18n="navAbout">الجودة وتواصل</span></button>
             <div style="height: 1px; background: var(--border-color); margin: 6px 0;"></div>
             <button class="dropdown-item" onclick="openLegalModal('privacy'); closeMobileDrawer();"><i class="fa-solid fa-user-shield"></i> <span data-i18n="privacyPolicy">سياسة الخصوصية</span></button>
@@ -1630,10 +1662,6 @@
         const COMB_DOTS_SVG_HTML = `<svg class="comb-dots-svg" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>`;
         const COMB_E_SVG_HTML = `<svg class="comb-e-svg" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>`;
 
-        function getCategoryCombSvg(colorHex) {
-            return `<svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 24px; height: 17px;"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="${colorHex}"/></svg>`;
-        }
-
         /* Brand Loader Controller */
         let loaderTimeout = null;
         function showBrandLoader(durationMs = 450) {
@@ -1651,9 +1679,9 @@
         }
 
         const categoriesData = [
-            { id: 'spicy', nameAr: 'تتبيلات حارة ومدخنة (بري بري وعسل حار)', nameEn: 'Spicy & Bold (Peri Peri & Hot Honey)', badgeClass: 'comb-spicy', combColor: '#E53322', count: 2 },
-            { id: 'oriental', nameAr: 'تتبيلات شرقية وهندية (عربية وتندوري)', nameEn: 'Oriental & Indian (Arabic & Tandoori)', badgeClass: 'comb-oriental', combColor: '#D97706', count: 2 },
-            { id: 'asian', nameAr: 'تتبيلات آسيوية واستوائية (آسيوية وكوكو تشيللي)', nameEn: 'Asian & Tropical (Asian & Coco Chilli)', badgeClass: 'comb-asian', combColor: 'currentColor', count: 2 }
+            { id: 'spicy', nameAr: 'تتبيلات حارة ومدخنة (بري بري وعسل حار)', nameEn: 'Spicy & Bold (Peri Peri & Hot Honey)', count: 2 },
+            { id: 'oriental', nameAr: 'تتبيلات شرقية وهندية (عربية وتندوري)', nameEn: 'Oriental & Indian (Arabic & Tandoori)', count: 2 },
+            { id: 'asian', nameAr: 'تتبيلات آسيوية واستوائية (آسيوية وكوكو تشيللي)', nameEn: 'Asian & Tropical (Asian & Coco Chilli)', count: 2 }
         ];
 
         const productsData = [
@@ -1664,6 +1692,8 @@
                 airfryer: true,
                 bestseller: true,
                 image: 'https://i.ibb.co/N2LRd2W5/Gemini-Generated-Image-iq2625iq2625iq26-1.jpg',
+                shortNameAr: 'تتبيلة البري بري',
+                shortNameEn: 'Peri Peri Marinade',
                 weightAr: 'دجاجة كاملة متبلة (فراشة)',
                 weightEn: 'Marinated Butterfly Whole Chicken',
                 energy: '180',
@@ -1688,6 +1718,8 @@
                 airfryer: true,
                 bestseller: true,
                 image: 'https://i.ibb.co/vFLmSLm/Gemini-Generated-Image-iq2625iq2625iq26-3.jpg',
+                shortNameAr: 'التتبيلة الآسيوية',
+                shortNameEn: 'Asian Style',
                 weightAr: 'دجاجة كاملة متبلة (فراشة)',
                 weightEn: 'Marinated Butterfly Whole Chicken',
                 energy: '180',
@@ -1712,6 +1744,8 @@
                 airfryer: true,
                 bestseller: true,
                 image: 'https://i.ibb.co/ZzzGgW6Z/Gemini-Generated-Image-iq2625iq2625iq26-2.jpg',
+                shortNameAr: 'تتبيلة التندوري',
+                shortNameEn: 'Tandoori Style',
                 weightAr: 'دجاجة كاملة متبلة (فراشة)',
                 weightEn: 'Marinated Butterfly Whole Chicken',
                 energy: '180',
@@ -1736,6 +1770,8 @@
                 airfryer: true,
                 bestseller: false,
                 image: 'https://i.ibb.co/KxYDVYtV/Gemini-Generated-Image-iq2625iq2625iq26.jpg',
+                shortNameAr: 'تتبيلة الكوكو تشيللي',
+                shortNameEn: 'Coco Chilli',
                 weightAr: 'دجاجة كاملة متبلة (فراشة)',
                 weightEn: 'Marinated Butterfly Whole Chicken',
                 energy: '180',
@@ -1760,6 +1796,8 @@
                 airfryer: true,
                 bestseller: true,
                 image: 'https://i.ibb.co/BVFP5mDQ/Gemini-Generated-Image-iq2625iq2625iq26-5.jpg',
+                shortNameAr: 'التتبيلة العربية',
+                shortNameEn: 'Arabic Style',
                 weightAr: 'دجاجة كاملة متبلة (فراشة)',
                 weightEn: 'Marinated Butterfly Whole Chicken',
                 energy: '180',
@@ -1784,6 +1822,8 @@
                 airfryer: true,
                 bestseller: true,
                 image: 'https://i.ibb.co/4ZHXShK4/Gemini-Generated-Image-iq2625iq2625iq26-4.jpg',
+                shortNameAr: 'تتبيلة العسل الحار',
+                shortNameEn: 'Hot Honey',
                 weightAr: 'دجاجة كاملة متبلة (فراشة)',
                 weightEn: 'Marinated Butterfly Whole Chicken',
                 energy: '180',
@@ -1806,12 +1846,10 @@
         const i18n = {
             ar: {
                 brand: 'ملذّة', brandTag: 'MALAZZA',
-                navHome: 'الرئيسية', navShop: 'المتجر والمنتجات', navShopShort: 'المتجر',
-                navRecipes: 'الوصفات ومؤقت الطهي', recipesShort: 'الوصفات',
+                navHome: 'الرئيسية', navShop: 'المنيو',
+                navRecipes: 'مؤقت الطهي', recipesShort: 'المؤقت',
                 navAbout: 'الجودة وتواصل', navAboutShort: 'الجودة', moreMenu: 'المزيد', drawerMenuTitle: 'قائمة ملذّة',
-                megaCatsTitle: 'تصفح حسب طابع التتبيلة', bestSellers: 'الأكثر طلباً',
-                megaOfferTag: 'تشكيلة الـ 6 تتبيلات', megaOfferTitle: 'دجاجة كاملة متبلة',
-                megaOfferDesc: 'دجاج كامل متبل بخلطات طبيعية 100% وجاهز للطهي مباشرة.', shopPacks: 'اكتشف التتبيلات الستة',
+                megaNote: 'دجاج كامل متبل جاهز للطهي', viewFullMenu: 'عرض المنيو الكامل',
                 searchHint: 'ابحث بالتتبيلة أو المكونات...',
                 guestWelcome: 'مرحباً بك في ملذّة', memberTier: 'توصيل مبرد حتى باب البيت',
                 myWishlist: 'قائمة المفضلة', supportCenter: 'خدمة العملاء والتواصل',
@@ -1869,12 +1907,10 @@
             },
             en: {
                 brand: 'Malazza', brandTag: 'MALAZZA',
-                navHome: 'Home', navShop: 'Shop & Menu', navShopShort: 'Shop',
-                navRecipes: 'Recipes & Timer', recipesShort: 'Recipes',
+                navHome: 'Home', navShop: 'Menu',
+                navRecipes: 'Cooking Timer', recipesShort: 'Timer',
                 navAbout: 'Quality & Contact', navAboutShort: 'Quality', moreMenu: 'More', drawerMenuTitle: 'Malazza Menu',
-                megaCatsTitle: 'Browse by Marinade Style', bestSellers: 'Most Popular',
-                megaOfferTag: '6 Signature Marinades', megaOfferTitle: 'Marinated Whole Chicken',
-                megaOfferDesc: 'Whole butterfly chicken marinated with 100% natural herbs and spices, ready to cook.', shopPacks: 'Explore All 6 Marinades',
+                megaNote: 'Whole marinated chicken ready to cook', viewFullMenu: 'View Full Menu',
                 searchHint: 'Search by marinade or ingredient...',
                 guestWelcome: 'Welcome to Malazza', memberTier: 'Cold Delivery to Your Doorstep',
                 myWishlist: 'My Wishlist', supportCenter: 'Customer Support & Contact',
@@ -2679,12 +2715,15 @@ ${discount > 0 ? `الخصم (${state.coupon}): -${discount} ج.م\n` : ''}ال�
                 if (i18n[lang][k]) el.placeholder = i18n[lang][k];
             });
 
-            document.getElementById('megaCatsList').innerHTML = categoriesData.map(c => `
-                <button class="mega-cat-item" onclick="filterAndGoShop('${c.id}', 'all')">
-                    <div class="mega-cat-icon ${c.badgeClass}">${getCategoryCombSvg(c.combColor)}</div>
-                    <div>
-                        <div style="font-weight: 700; font-size: 0.86rem;">${lang === 'ar' ? c.nameAr : c.nameEn}</div>
-                        <div style="font-size: 0.74rem; color: var(--text-muted);">${c.count} ${lang === 'ar' ? 'تتبيلات' : 'marinades'}</div>
+            /* Populate sleek 6-flavor dropdown under "المنيو" */
+            document.getElementById('megaFlavorsList').innerHTML = productsData.map(p => `
+                <button class="mega-flavor-item" onclick="openQuickView(${p.id})">
+                    <div class="mega-flavor-thumb">
+                        <img src="${p.image}" alt="${lang === 'ar' ? p.shortNameAr : p.shortNameEn}">
+                    </div>
+                    <div style="min-width: 0;">
+                        <div style="font-weight: 800; font-size: 0.85rem; color: var(--text-primary);">${lang === 'ar' ? p.shortNameAr : p.shortNameEn}</div>
+                        <div style="font-size: 0.76rem; color: #E53322; font-weight: 700;">${formatMoney(p.price)}</div>
                     </div>
                 </button>
             `).join('');
