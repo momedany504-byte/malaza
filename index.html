@@ -326,7 +326,7 @@
         }
         .location-status-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
-        /* Clean Editorial Eyebrow Labels (Replaces AI pill badges) */
+        /* Clean Editorial Eyebrow Labels (No AI pill badges) */
         .section-pad { padding: 54px 0; }
         @media (max-width: 768px) { .section-pad { padding: 36px 0; } }
         .section-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 30px; }
@@ -488,6 +488,29 @@
         .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid var(--border-color); }
         .price-box .now { font-size: 1.15rem; font-weight: 900; color: var(--accent-primary); }
 
+        /* Standardized Cooking Methods Box in QuickView */
+        .cooking-methods-list {
+            display: grid;
+            gap: 8px;
+            margin-top: 6px;
+        }
+        .cooking-method-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            font-size: 0.8rem;
+            line-height: 1.55;
+        }
+        .cooking-method-row i {
+            color: #E53322;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
         /* Grids & Timer */
         .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
         .quickview-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; align-items: center; }
@@ -497,7 +520,7 @@
 
         .timer-card {
             background: var(--bg-secondary); border: 1px solid var(--border-color); border-top: 5px solid #E53322;
-            border-radius: var(--radius-lg); padding: 30px; max-width: 620px; margin: 0 auto; box-shadow: var(--card-shadow);
+            border-radius: var(--radius-lg); padding: 30px; max-width: 640px; margin: 0 auto; box-shadow: var(--card-shadow);
         }
         @media (max-width: 480px) { .timer-card { padding: 22px 16px; } }
         .timer-display { font-size: clamp(2.6rem, 8vw, 3.4rem); font-weight: 900; font-variant-numeric: tabular-nums; color: #E53322; text-align: center; margin: 16px 0; }
@@ -527,7 +550,7 @@
         .side-drawer.open { left: 0; }
         [dir="ltr"] .side-drawer.open { right: 0; }
 
-        .modal-box { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); max-width: 740px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 24px; position: relative; }
+        .modal-box { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); max-width: 780px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px; position: relative; }
         .legal-section-item { background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; margin-bottom: 12px; }
         .legal-section-item h4 { color: var(--accent-primary); margin-bottom: 6px; font-size: 0.96rem; }
         .legal-section-item p { color: var(--text-secondary); font-size: 0.86rem; }
@@ -798,7 +821,7 @@
 
                         <div class="filter-block">
                             <div class="filter-title" data-i18n="filterPrep">طريقة التسوية</div>
-                            <label class="filter-option"><input type="checkbox" class="prep-chk" value="airfryer" onchange="applyCatalogFilters()"> <span data-i18n="prepAir">فرن / شواية / إير فراير</span></label>
+                            <label class="filter-option"><input type="checkbox" class="prep-chk" value="airfryer" onchange="applyCatalogFilters()"> <span data-i18n="prepAir">فرن / طاسة / قلاية هوائية</span></label>
                         </div>
                     </aside>
 
@@ -816,24 +839,21 @@
                 <div class="section-head" style="justify-content: center; text-align: center;">
                     <div style="display: flex; flex-direction: column; align-items: center;">
                         <span class="eyebrow-label centered" data-i18n="recTag">مطبخ ملذّة</span>
-                        <h2 class="section-title" data-i18n="recTitle">دليل التسوية ومؤقت الطهي للتتبيلات الستة</h2>
+                        <h2 class="section-title" data-i18n="recTitle">دليل التسوية ومؤقت الطهي لجميع التتبيلات</h2>
                     </div>
                 </div>
 
                 <div class="timer-card">
-                    <h3 style="margin-bottom: 10px; font-size: 1.25rem; font-weight: 800; text-align: center;" data-i18n="timerTitle">مؤقت التسوية المثالية</h3>
-                    <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px; text-align: center;" data-i18n="timerDesc">اختر الوصفة وجهاز الطهي وسنضبط لك درجة الحرارة والوقت بدقة (يُفك التجميد في الثلاجة قبل الطهي):</p>
+                    <h3 style="margin-bottom: 10px; font-size: 1.25rem; font-weight: 800; text-align: center;" data-i18n="timerTitle">مؤقت التسوية الموحد</h3>
+                    <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px; text-align: center;" data-i18n="timerDesc">طريقة التسوية ثابتة لجميع تتبيلات ملذّة الستة — اختر وسيلة الطهي لضبط المؤقت:</p>
                     <div class="form-group">
                         <select id="timerPresetSelect" class="form-control" style="white-space: normal; height: auto; line-height: 1.5;" onchange="setTimerPreset()">
-                            <option value="2700|200°C" data-i18n="preset1">1. دجاجة بتتبيلة البري بري • الفرن الساخن (45 دقيقة • 200°C)</option>
-                            <option value="2400|190°C" data-i18n="preset2">2. دجاجة بالتتبيلة الآسيوية • القلاية الهوائية (40 دقيقة • 190°C)</option>
-                            <option value="2700|210°C" data-i18n="preset3">3. دجاجة بتتبيلة التندوري • شواية الفرن / الجريل (45 دقيقة • 210°C)</option>
-                            <option value="2520|185°C" data-i18n="preset4">4. دجاجة بتتبيلة الكوكو تشيللي • الفرن مغطاة ثم تحمير (42 دقيقة • 185°C)</option>
-                            <option value="3000|200°C" data-i18n="preset5">5. دجاجة بالتتبيلة العربية • الفرن الساخن (50 دقيقة • 200°C)</option>
-                            <option value="2400|185°C" data-i18n="preset6">6. دجاجة بتتبيلة العسل الحار • إير فراير / فرن (40 دقيقة • 185°C)</option>
+                            <option value="2700|180°C|40 - 55 دقيقة" data-i18n="presetOven">الفرن • درجة حرارة 180°C لمدة من 40 إلى 55 دقيقة</option>
+                            <option value="1320|190°C (نار متوسطة)|20 - 25 دقيقة مع التقليب على الوجهين" data-i18n="presetPan">الطاسة • درجة حرارة 190°C على نار متوسطة لمدة من 20 إلى 25 دقيقة مع التقليب</option>
+                            <option value="1440|200°C|20 - 28 دقيقة حسب نوع القلاية ثم القلب على الوجهين" data-i18n="presetAir">القلاية الهوائية • درجة حرارة 200°C لمدة من 20 إلى 28 دقيقة ثم القلب على الوجهين</option>
                         </select>
                     </div>
-                    <div style="text-align: center; font-weight: 700; color: var(--accent-primary); font-size: 0.9rem;" id="timerTempLabel"></div>
+                    <div style="text-align: center; font-weight: 700; color: var(--accent-primary); font-size: 0.88rem; line-height: 1.6;" id="timerTempLabel"></div>
                     <div class="timer-display" id="timerClock">45:00</div>
                     <div class="timer-actions">
                         <button class="btn btn-accent btn-comb-peek" id="timerStartBtn" onclick="toggleCookTimer()">
@@ -1189,7 +1209,6 @@
                 energy: '180', protein: '22.5g', fat: '2.6g',
                 ingredientsAr: 'فرخة كاملة - صويا صوص - زيت سمسم - زنجبيل طازج - ثوم طازج - ملح طعام - أعشاب - توابل طبيعية',
                 ingredientsEn: 'Whole Chicken - Soy Sauce - Sesame Oil - Fresh Ginger - Fresh Garlic - Table Salt - Herbs - Natural Spices',
-                cookTimeAr: '45 دقيقة في الفرن (200°C)', cookTimeEn: '45 mins in Oven (200°C)',
                 nameAr: 'دجاجة كاملة بتتبيلة البري بري', nameEn: 'Peri Peri Marinated Whole Chicken',
                 descAr: 'دجاجة كاملة بتقطيعة الفراشة متبلة بخلطة البري بري الغنية بالثوم والزنجبيل الطازج والأعشاب الطبيعية.',
                 descEn: 'Whole butterfly-cut chicken marinated in Peri Peri style with fresh garlic, ginger, and natural herbs.',
@@ -1203,7 +1222,6 @@
                 energy: '180', protein: '22.5g', fat: '2.6g',
                 ingredientsAr: 'فرخة كاملة - صويا صوص - زيت سمسم - زنجبيل طازج - ثوم طازج - ملح طعام - أعشاب - توابل طبيعية',
                 ingredientsEn: 'Whole Chicken - Soy Sauce - Sesame Oil - Fresh Ginger - Fresh Garlic - Table Salt - Herbs - Natural Spices',
-                cookTimeAr: '40 دقيقة في القلاية الهوائية (190°C)', cookTimeEn: '40 mins in Air Fryer (190°C)',
                 nameAr: 'دجاجة كاملة بالتتبيلة الآسيوية', nameEn: 'Asian Style Marinated Whole Chicken',
                 descAr: 'دجاجة كاملة متبلة على الطريقة الآسيوية الأصيلة بالصويا صوص وزيت السمسم والزنجبيل والثوم الطازج.',
                 descEn: 'Whole chicken marinated in authentic Asian style with soy sauce, sesame oil, fresh ginger, and garlic.',
@@ -1217,7 +1235,6 @@
                 energy: '180', protein: '22.5g', fat: '2.6g',
                 ingredientsAr: 'فرخة كاملة - زبادي - زنجبيل طازج - ثوم طازج - زيت - ليمون - ملح طعام - توابل طبيعية',
                 ingredientsEn: 'Whole Chicken - Yogurt - Fresh Ginger - Fresh Garlic - Oil - Lemon - Table Salt - Natural Spices',
-                cookTimeAr: '45 دقيقة على الشواية / الفرن (210°C)', cookTimeEn: '45 mins on Grill / Oven (210°C)',
                 nameAr: 'دجاجة كاملة بتتبيلة التندوري', nameEn: 'Tandoori Style Marinated Whole Chicken',
                 descAr: 'دجاجة كاملة بتتبيلة التندوري المميزة بالزبادي الطازج والليمون والزنجبيل والتوابل الطبيعية لشوي مثالي.',
                 descEn: 'Whole chicken in rich Tandoori yogurt marinade with fresh lemon, ginger, garlic, and natural spices.',
@@ -1231,7 +1248,6 @@
                 energy: '180', protein: '22.5g', fat: '2.6g',
                 ingredientsAr: 'فرخة كاملة - حليب جوز هند - سويت تشيللي - زيت عباد الشمس - زنجبيل طازج - ملح طعام - توابل طبيعية',
                 ingredientsEn: 'Whole Chicken - Coconut Milk - Sweet Chili Sauce - Sunflower Oil - Fresh Ginger - Salt - Natural Spices',
-                cookTimeAr: '42 دقيقة في الفرن (185°C)', cookTimeEn: '42 mins in Oven (185°C)',
                 nameAr: 'دجاجة كاملة بتتبيلة الكوكو تشيللي', nameEn: 'Coco Chilli Marinated Whole Chicken',
                 descAr: 'مزيج استوائي فريد يجمع بين نعومة حليب جوز الهند ونكهة السويت تشيللي مع الزنجبيل الطازج.',
                 descEn: 'Unique tropical blend combining creamy coconut milk and sweet chili sauce with fresh ginger.',
@@ -1245,7 +1261,6 @@
                 energy: '180', protein: '22.5g', fat: '2.6g',
                 ingredientsAr: 'فرخة كاملة - زيت عباد الشمس - دبس رمان - ليمون - ثوم طازج - ملح طعام - توابل طبيعية',
                 ingredientsEn: 'Whole Chicken - Sunflower Oil - Pomegranate Molasses - Lemon - Fresh Garlic - Table Salt - Natural Spices',
-                cookTimeAr: '50 دقيقة في الفرن (200°C)', cookTimeEn: '50 mins in Oven (200°C)',
                 nameAr: 'دجاجة كاملة بالتتبيلة العربية', nameEn: 'Arabic Style Marinated Whole Chicken',
                 descAr: 'تتبيلة شرقية أصيلة بدبس الرمان والليمون والثوم الطازج تمنح الدجاج طراوة ومذاقاً عربياً غنياً.',
                 descEn: 'Authentic Oriental marinade with pomegranate molasses, lemon, and fresh garlic for rich tenderness.',
@@ -1259,7 +1274,6 @@
                 energy: '180', protein: '22.5g', fat: '2.6g',
                 ingredientsAr: 'فرخة كاملة - عسل - زيت عباد الشمس - هريسة شطة - ملح طعام - توابل طبيعية',
                 ingredientsEn: 'Whole Chicken - Honey - Sunflower Oil - Hot Chili Harissa - Salt - Natural Spices',
-                cookTimeAr: '40 دقيقة في الفرن / الإير فراير (185°C)', cookTimeEn: '40 mins in Oven / Air Fryer (185°C)',
                 nameAr: 'دجاجة كاملة بتتبيلة العسل الحار', nameEn: 'Hot Honey Marinated Whole Chicken',
                 descAr: 'توازن شهي بين حلاوة العسل الطبيعي وحرارة هريسة الشطة والتوابل لتحمير ذهبي رائع في الفرن.',
                 descEn: 'Delicious balance of natural honey sweetness and hot chili harissa spice for a caramelized glaze.',
@@ -1291,15 +1305,12 @@
                 filtersTitle: 'تصفية التتبيلات', resetFilters: 'إعادة ضبط', filterCat: 'نوع التتبيلة',
                 filterMaxPrice: 'الحد الأقصى للسعر', filterSpice: 'درجة الحرارة والنكهة',
                 spiceReg: 'نكهة متوازنة وعطرية', spiceHot: 'نكهة حارة / سويت تشيللي',
-                filterPrep: 'طريقة التسوية', prepAir: 'فرن / شواية / إير فراير',
-                recTag: 'مطبخ ملذّة', recTitle: 'دليل التسوية ومؤقت الطهي للتتبيلات الستة',
-                timerTitle: 'مؤقت التسوية المثالية', timerDesc: 'اختر الوصفة وجهاز الطهي وسنضبط لك درجة الحرارة والوقت بدقة (يُفك التجميد في الثلاجة قبل الطهي):',
-                preset1: '1. دجاجة بتتبيلة البري بري • الفرن الساخن (45 دقيقة • 200°C)',
-                preset2: '2. دجاجة بالتتبيلة الآسيوية • القلاية الهوائية (40 دقيقة • 190°C)',
-                preset3: '3. دجاجة بتتبيلة التندوري • شواية الفرن / الجريل (45 دقيقة • 210°C)',
-                preset4: '4. دجاجة بتتبيلة الكوكو تشيللي • الفرن مغطاة ثم تحمير (42 دقيقة • 185°C)',
-                preset5: '5. دجاجة بالتتبيلة العربية • الفرن الساخن (50 دقيقة • 200°C)',
-                preset6: '6. دجاجة بتتبيلة العسل الحار • إير فراير / فرن (40 دقيقة • 185°C)',
+                filterPrep: 'طريقة التسوية', prepAir: 'فرن / طاسة / قلاية هوائية',
+                recTag: 'مطبخ ملذّة', recTitle: 'دليل التسوية ومؤقت الطهي لجميع التتبيلات',
+                timerTitle: 'مؤقت التسوية الموحد', timerDesc: 'طريقة التسوية ثابتة لجميع تتبيلات ملذّة الستة — اختر وسيلة الطهي لضبط المؤقت:',
+                presetOven: 'الفرن • درجة حرارة 180°C لمدة من 40 إلى 55 دقيقة',
+                presetPan: 'الطاسة • درجة حرارة 190°C على نار متوسطة لمدة من 20 إلى 25 دقيقة مع التقليب',
+                presetAir: 'القلاية الهوائية • درجة حرارة 200°C لمدة من 20 إلى 28 دقيقة ثم القلب على الوجهين',
                 startTimer: 'ابدأ المؤقت', resetTimer: 'إعادة',
                 qualTag: 'التزامنا بالجودة', qualTitle: 'عن ملذّة، معايير الجودة والتواصل',
                 cert1Title: 'خالي تماماً من المواد الحافظة', cert1Desc: 'تتبيلات طبيعية 100% وخالية من الألوان الصناعية والمواد الحافظة.',
@@ -1351,15 +1362,12 @@
                 filtersTitle: 'Filter Marinades', resetFilters: 'Reset', filterCat: 'Marinade Style',
                 filterMaxPrice: 'Max Price', filterSpice: 'Flavor Profile',
                 spiceReg: 'Balanced & Aromatic', spiceHot: 'Spicy / Sweet Chili',
-                filterPrep: 'Cooking Method', prepAir: 'Oven / Grill / Air Fryer',
-                recTag: 'Malazza Kitchen', recTitle: 'Cooking Guide & Timer for All 6 Recipes',
-                timerTitle: 'Perfect Roast & Grill Timer', timerDesc: 'Select your marinade and appliance for exact temperature and cooking duration (thaw in fridge before cooking):',
-                preset1: '1. Peri Peri Whole Chicken • Hot Oven (45 mins • 200°C)',
-                preset2: '2. Asian Style Whole Chicken • Air Fryer (40 mins • 190°C)',
-                preset3: '3. Tandoori Whole Chicken • Grill / Oven Broil (45 mins • 210°C)',
-                preset4: '4. Coco Chilli Whole Chicken • Covered Oven Roast (42 mins • 185°C)',
-                preset5: '5. Arabic Style Whole Chicken • Hot Oven (50 mins • 200°C)',
-                preset6: '6. Hot Honey Whole Chicken • Air Fryer / Oven (40 mins • 185°C)',
+                filterPrep: 'Cooking Method', prepAir: 'Oven / Pan / Air Fryer',
+                recTag: 'Malazza Kitchen', recTitle: 'Cooking Guide & Timer for All Marinades',
+                timerTitle: 'Standard Cooking Timer', timerDesc: 'Cooking instructions are identical for all 6 Malazza marinades — select your appliance to start the timer:',
+                presetOven: 'Oven • 180°C for 40 to 55 minutes',
+                presetPan: 'Pan • 190°C over medium heat for 20 to 25 minutes, flipping both sides',
+                presetAir: 'Air Fryer • 200°C for 20 to 28 minutes depending on fryer, flipping halfway',
                 startTimer: 'Start Timer', resetTimer: 'Reset',
                 qualTag: 'Our Quality Promise', qualTitle: 'About Malazza, Quality & Contact',
                 cert1Title: '100% Preservative-Free', cert1Desc: 'Natural marinades completely free from artificial colors and preservatives.',
@@ -1705,6 +1713,45 @@
             if (!p) return;
             const isAr = state.lang === 'ar';
             const name = isAr ? p.nameAr : p.nameEn;
+
+            const cookingHTML = isAr ? `
+                <div>
+                    <strong><i class="fa-solid fa-clock" style="color: var(--accent-primary);"></i> طريقة التسوية:</strong>
+                    <div class="cooking-methods-list">
+                        <div class="cooking-method-row">
+                            <i class="fa-solid fa-fire-burner"></i>
+                            <div><strong>الفرن:</strong> درجة حرارة 180 درجة مئوية لمدة من 40 إلى 55 دقيقة.</div>
+                        </div>
+                        <div class="cooking-method-row">
+                            <i class="fa-solid fa-kitchen-set"></i>
+                            <div><strong>الطاسة:</strong> درجة حرارة 190 درجة مئوية على نار متوسطة لمدة من 20 إلى 25 دقيقة مع التقليب على الوجهين.</div>
+                        </div>
+                        <div class="cooking-method-row">
+                            <i class="fa-solid fa-wind"></i>
+                            <div><strong>القلاية الهوائية:</strong> درجة حرارة 200 درجة مئوية لمدة من 20 إلى 28 دقيقة حسب نوع القلاية ثم القلب على الوجهين.</div>
+                        </div>
+                    </div>
+                </div>
+            ` : `
+                <div>
+                    <strong><i class="fa-solid fa-clock" style="color: var(--accent-primary);"></i> Cooking Instructions:</strong>
+                    <div class="cooking-methods-list">
+                        <div class="cooking-method-row">
+                            <i class="fa-solid fa-fire-burner"></i>
+                            <div><strong>Oven:</strong> 180°C for 40 to 55 minutes.</div>
+                        </div>
+                        <div class="cooking-method-row">
+                            <i class="fa-solid fa-kitchen-set"></i>
+                            <div><strong>Pan:</strong> 190°C over medium heat for 20 to 25 minutes, flipping both sides.</div>
+                        </div>
+                        <div class="cooking-method-row">
+                            <i class="fa-solid fa-wind"></i>
+                            <div><strong>Air Fryer:</strong> 200°C for 20 to 28 minutes depending on fryer model, flipping halfway.</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
             document.getElementById('quickViewContent').innerHTML = `
                 <button class="icon-btn" onclick="closeQuickView()" style="position: absolute; top: 16px; ${isAr ? 'left: 16px;' : 'right: 16px;'} z-index: 5;"><i class="fa-solid fa-xmark"></i></button>
                 <div class="quickview-grid">
@@ -1715,10 +1762,10 @@
                         <span class="eyebrow-label">${isAr ? p.weightAr : p.weightEn}</span>
                         <h3 style="font-size: 1.25rem; font-weight: 800; margin: 6px 0 10px;">${name}</h3>
                         <p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 14px;">${isAr ? p.descAr : p.descEn}</p>
-                        <div style="background: var(--accent-light); padding: 14px; border-radius: 12px; margin-bottom: 16px; font-size: 0.83rem; display: grid; gap: 8px;">
+                        <div style="background: var(--accent-light); padding: 14px; border-radius: 12px; margin-bottom: 16px; font-size: 0.83rem; display: grid; gap: 10px;">
                             <div><strong><i class="fa-solid fa-fire-flame-curved" style="color: #E53322;"></i> ${isAr ? 'القيمة الغذائية لكل 100 جم:' : 'Nutrition per 100g:'}</strong> ${isAr ? `طاقة ${p.energy} سعرة • بروتين ${p.protein} • دهون ${p.fat}` : `Energy ${p.energy} kcal • Protein ${p.protein} • Fat ${p.fat}`}</div>
                             <div><strong><i class="fa-solid fa-seedling" style="color: #16A34A;"></i> ${isAr ? 'المكونات:' : 'Ingredients:'}</strong> ${isAr ? p.ingredientsAr : p.ingredientsEn}</div>
-                            <div><strong><i class="fa-solid fa-clock" style="color: var(--accent-primary);"></i> ${isAr ? 'طريقة التسوية:' : 'Cooking:'}</strong> ${isAr ? p.cookTimeAr : p.cookTimeEn}</div>
+                            ${cookingHTML}
                         </div>
                         <div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;">
                             <div style="font-size: 1.35rem; font-weight: 900; color: var(--accent-primary);">${formatMoney(p.price)}</div>
@@ -2016,10 +2063,13 @@ ${discount > 0 ? `الخصم (${state.coupon}): -${discount} ج.م\n` : ''}ال�
         function setTimerPreset() {
             clearInterval(timerInterval);
             timerInterval = null;
-            const [secs, temp] = document.getElementById('timerPresetSelect').value.split('|');
-            timerSeconds = parseInt(secs);
-            const labelPrefix = state.lang === 'ar' ? 'درجة الحرارة المقترحة:' : 'Recommended Temp:';
-            document.getElementById('timerTempLabel').textContent = `${labelPrefix} ${temp}`;
+            const parts = document.getElementById('timerPresetSelect').value.split('|');
+            const secs = parseInt(parts[0]);
+            const temp = parts[1];
+            const note = parts[2] || '';
+            timerSeconds = secs;
+            const labelPrefix = state.lang === 'ar' ? 'درجة الحرارة:' : 'Temperature:';
+            document.getElementById('timerTempLabel').textContent = `${labelPrefix} ${temp}${note ? ' • ' + note : ''}`;
             updateTimerDisplay();
         }
         function updateTimerDisplay() {
