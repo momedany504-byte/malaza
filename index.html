@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>ملذّة | Malazza - كل ما لذ وطاب</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cpath d='M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z' fill='%23E53322'/%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="https://i.ibb.co/zWChwfND/935564284-4258107327828191-106496407505356425-n.jpg">
+    <link rel="apple-touch-icon" href="./images/logo.jpg.jpeg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Lalezar&display=swap" rel="stylesheet">
@@ -99,7 +99,7 @@
             justify-content: center;
             gap: 18px;
             text-align: center;
-            transition: opacity 0.4s ease, visibility 0.4s ease;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
         }
         .malazza-loader-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
         .loader-circle-wrap { position: relative; width: 112px; height: 112px; display: flex; align-items: center; justify-content: center; margin: 0 auto; }
@@ -112,6 +112,7 @@
         .loader-logo-circle {
             width: 88px; height: 88px; border-radius: 50%; overflow: hidden;
             border: 3px solid #FDF6E3; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+            background: #142744;
         }
         .loader-logo-circle img { width: 100%; height: 100%; object-fit: cover; }
         .loader-slogan-text { font-family: 'Lalezar', 'Cairo', sans-serif; font-size: 1.65rem; letter-spacing: 0.5px; color: #FDF6E3; }
@@ -720,7 +721,7 @@
         <div class="loader-circle-wrap">
             <div class="loader-spinner-ring"></div>
             <div class="loader-logo-circle">
-                <img src="https://i.ibb.co/zWChwfND/935564284-4258107327828191-106496407505356425-n.jpg" alt="ملذّة - Malazza">
+                <img src="./images/logo.jpg.jpeg" alt="ملذّة - Malazza">
             </div>
         </div>
         <div class="loader-slogan-text">كل ما <span>لذ</span> وطاب</div>
@@ -745,7 +746,7 @@
     <header class="main-header">
         <div class="container header-inner">
             <a href="#home" class="logo" onclick="navigateTo('home'); return false;">
-                <img src="https://i.ibb.co/zWChwfND/935564284-4258107327828191-106496407505356425-n.jpg" alt="ملذّة - Malazza" class="brand-logo-img">
+                <img src="./images/logo.jpg.jpeg" alt="ملذّة - Malazza" class="brand-logo-img">
             </a>
 
             <nav class="primary-nav" aria-label="القائمة الرئيسية">
@@ -809,7 +810,7 @@
                     <div class="hero-visual">
                         <div class="hero-showcase-frame">
                             <div class="hero-showcase-inner">
-                                <img src="https://i.ibb.co/BVFP5mDQ/Gemini-Generated-Image-iq2625iq2625iq26-5.jpg" alt="دجاجة كاملة بالتتبيلة العربية - ملذّة">
+                                <img src="./images/arabic.jpg.jpeg" alt="دجاجة كاملة بالتتبيلة العربية - ملذّة">
                             </div>
                         </div>
                     </div>
@@ -997,7 +998,7 @@
             <div class="footer-cols">
                 <div>
                     <a href="#home" class="logo" onclick="navigateTo('home'); return false;" style="margin-bottom: 14px;">
-                        <img src="https://i.ibb.co/zWChwfND/935564284-4258107327828191-106496407505356425-n.jpg" alt="ملذّة - Malazza" class="brand-logo-img" style="height: 64px; width: 64px;">
+                        <img src="./images/logo.jpg.jpeg" alt="ملذّة - Malazza" class="brand-logo-img" style="height: 64px; width: 64px;">
                     </a>
                     <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;" data-i18n="footerBio">كل ما لذ وطاب — دجاج كامل متبل جاهز للطهي بـ 6 تتبيلات طبيعية 100% بدون مواد حافظة أو ألوان صناعية.</p>
                     <div class="social-links-bar" aria-label="حسابات التواصل الاجتماعي">
@@ -1071,7 +1072,7 @@
         const COMB_E_SVG_HTML = `<svg class="comb-e-svg" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>`;
 
         let loaderTimeout = null;
-        function showBrandLoader(durationMs = 450) {
+        function showBrandLoader(durationMs = 350) {
             const loader = document.getElementById('malazzaLoader');
             if (!loader) return;
             clearTimeout(loaderTimeout);
@@ -1092,7 +1093,7 @@
         const productsData = [
             {
                 id: 1, category: 'spicy', spice: 'spicy', airfryer: true, bestseller: true,
-                image: 'https://i.ibb.co/N2LRd2W5/Gemini-Generated-Image-iq2625iq2625iq26-1.jpg',
+                image: './images/peri-peri.jpg.jpeg',
                 shortNameAr: 'البري بري', shortNameEn: 'Peri Peri',
                 weightAr: 'دجاجة كاملة متبلة (فراشة)', weightEn: 'Marinated Butterfly Whole Chicken',
                 energy: '180', protein: '22.5g', fat: '2.6g',
@@ -1105,7 +1106,7 @@
             },
             {
                 id: 2, category: 'asian', spice: 'balanced', airfryer: true, bestseller: true,
-                image: 'https://i.ibb.co/vFLmSLm/Gemini-Generated-Image-iq2625iq2625iq26-3.jpg',
+                image: './images/asian.jpg.jpeg',
                 shortNameAr: 'الآسيوية', shortNameEn: 'Asian Style',
                 weightAr: 'دجاجة كاملة متبلة (فراشة)', weightEn: 'Marinated Butterfly Whole Chicken',
                 energy: '180', protein: '22.5g', fat: '2.6g',
@@ -1118,7 +1119,7 @@
             },
             {
                 id: 3, category: 'oriental', spice: 'balanced', airfryer: true, bestseller: true,
-                image: 'https://i.ibb.co/ZzzGgW6Z/Gemini-Generated-Image-iq2625iq2625iq26-2.jpg',
+                image: './images/tandoori.jpg.jpeg',
                 shortNameAr: 'التندوري', shortNameEn: 'Tandoori',
                 weightAr: 'دجاجة كاملة متبلة (فراشة)', weightEn: 'Marinated Butterfly Whole Chicken',
                 energy: '180', protein: '22.5g', fat: '2.6g',
@@ -1131,7 +1132,7 @@
             },
             {
                 id: 4, category: 'asian', spice: 'spicy', airfryer: true, bestseller: false,
-                image: 'https://i.ibb.co/KxYDVYtV/Gemini-Generated-Image-iq2625iq2625iq26.jpg',
+                image: './images/coco-chilli.jpg.jpeg',
                 shortNameAr: 'الكوكو تشيللي', shortNameEn: 'Coco Chilli',
                 weightAr: 'دجاجة كاملة متبلة (فراشة)', weightEn: 'Marinated Butterfly Whole Chicken',
                 energy: '180', protein: '22.5g', fat: '2.6g',
@@ -1144,7 +1145,7 @@
             },
             {
                 id: 5, category: 'oriental', spice: 'balanced', airfryer: true, bestseller: true,
-                image: 'https://i.ibb.co/BVFP5mDQ/Gemini-Generated-Image-iq2625iq2625iq26-5.jpg',
+                image: './images/arabic.jpg.jpeg',
                 shortNameAr: 'العربية', shortNameEn: 'Arabic Style',
                 weightAr: 'دجاجة كاملة متبلة (فراشة)', weightEn: 'Marinated Butterfly Whole Chicken',
                 energy: '180', protein: '22.5g', fat: '2.6g',
@@ -1157,7 +1158,7 @@
             },
             {
                 id: 6, category: 'spicy', spice: 'spicy', airfryer: true, bestseller: true,
-                image: 'https://i.ibb.co/4ZHXShK4/Gemini-Generated-Image-iq2625iq2625iq26-4.jpg',
+                image: './images/hot-honey.jpg.jpeg',
                 shortNameAr: 'العسل الحار', shortNameEn: 'Hot Honey',
                 weightAr: 'دجاجة كاملة متبلة (فراشة)', weightEn: 'Marinated Butterfly Whole Chicken',
                 energy: '180', protein: '22.5g', fat: '2.6g',
@@ -1309,7 +1310,7 @@
         function navigateTo(route, skipLoader = false) {
             if (!['home', 'shop', 'about'].includes(route)) route = 'home';
             const routeChanged = state.route !== route;
-            if (!skipLoader && routeChanged) showBrandLoader(380);
+            if (!skipLoader && routeChanged) showBrandLoader(280);
             state.route = route;
             if (!skipLoader) window.location.hash = route;
             document.querySelectorAll('.spa-view').forEach(v => v.classList.remove('active'));
@@ -1515,9 +1516,8 @@
             const initialHash = window.location.hash.replace('#', '');
             if (['home', 'shop', 'about'].includes(initialHash)) state.route = initialHash;
             applyLanguage(state.lang);
+            setTimeout(() => { hideBrandLoader(); }, 350);
         });
-
-        window.addEventListener('load', () => { setTimeout(() => { hideBrandLoader(); }, 550); });
     </script>
 </body>
 </html>
