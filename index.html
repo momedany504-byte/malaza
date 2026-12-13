@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>ملذّة | Malazza - كل ما لذ وطاب</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cpath d='M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z' fill='%23E53322'/%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="./images/logo.jpg.jpeg">
+    <link rel="apple-touch-icon" href="./images/brand-logo.jpeg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Lalezar&display=swap" rel="stylesheet">
@@ -170,7 +170,7 @@
         .main-header { position: sticky; top: 0; z-index: 1000; width: 100%; background: var(--header-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-color); box-shadow: 0 2px 18px rgba(20, 39, 68, 0.04); }
         .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 68px; }
         .logo { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
-        .brand-logo-img { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; border: 2px solid #E53322; background: var(--bg-tertiary); }
+        .brand-logo-img { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; border: 2px solid #E53322; background: var(--bg-tertiary); }
 
         .primary-nav { display: flex; align-items: center; gap: 26px; }
         .nav-item { position: relative; height: 68px; display: flex; align-items: center; }
@@ -194,7 +194,7 @@
                 position: absolute;
                 inset-inline-start: 12px;
             }
-            .brand-logo-img { width: 36px; height: 36px; border-radius: 10px; }
+            .brand-logo-img { width: 38px; height: 38px; border-radius: 10px; }
             .primary-nav {
                 display: flex;
                 justify-content: center;
@@ -294,10 +294,7 @@
         .hero-showcase-inner { width: 100%; height: 100%; border-radius: calc(var(--radius-lg) - 8px); background: #FDF6E3; border: 1px solid var(--border-color); overflow: hidden; }
         .hero-showcase-inner img { width: 100%; height: 100%; object-fit: cover; }
 
-        /* =====================================================================
-           QUALITY & CONTACT VIEW
-           Open headline + route line + CTA banner + kitchen ticket
-           ===================================================================== */
+        /* QUALITY & CONTACT VIEW */
         @media (max-width: 768px) {
             #view-about > .container {
                 padding-inline: 28px;
@@ -369,7 +366,7 @@
             .mz-opener { grid-template-columns: 1fr; gap: 26px; padding-bottom: 26px; margin-bottom: 34px; }
         }
 
-        /* The route: one dashed line, three stops */
+        /* The route */
         .mz-journey { margin-bottom: 52px; }
         .mz-journey-head {
             font-family: 'Lalezar', 'Cairo', sans-serif;
@@ -417,7 +414,7 @@
             .mz-stop h4 { align-self: end; }
         }
 
-        /* Clean CTA Strip before Contact Counter */
+        /* Clean CTA Strip */
         .mz-cta-strip {
             display: flex;
             align-items: center;
@@ -562,7 +559,7 @@
             .mz-sentence { line-height: 2.2; }
         }
 
-        /* Home: the route band under the hero */
+        /* Home: the route band */
         .mz-home-band {
             --route-bg: #142744;
             --route-ink: #FDF6E3;
@@ -721,7 +718,7 @@
         <div class="loader-circle-wrap">
             <div class="loader-spinner-ring"></div>
             <div class="loader-logo-circle">
-                <img src="./images/logo.jpg.jpeg" alt="ملذّة - Malazza">
+                <img src="./images/brand-logo.jpeg" alt="ملذّة - Malazza">
             </div>
         </div>
         <div class="loader-slogan-text">كل ما <span>لذ</span> وطاب</div>
@@ -746,7 +743,7 @@
     <header class="main-header">
         <div class="container header-inner">
             <a href="#home" class="logo" onclick="navigateTo('home'); return false;">
-                <img src="./images/logo.jpg.jpeg" alt="ملذّة - Malazza" class="brand-logo-img">
+                <img src="./images/brand-logo.jpeg" alt="ملذّة - Malazza" class="brand-logo-img">
             </a>
 
             <nav class="primary-nav" aria-label="القائمة الرئيسية">
@@ -998,7 +995,7 @@
             <div class="footer-cols">
                 <div>
                     <a href="#home" class="logo" onclick="navigateTo('home'); return false;" style="margin-bottom: 14px;">
-                        <img src="./images/logo.jpg.jpeg" alt="ملذّة - Malazza" class="brand-logo-img" style="height: 64px; width: 64px;">
+                        <img src="./images/brand-logo.jpeg" alt="ملذّة - Malazza" class="brand-logo-img" style="height: 64px; width: 64px;">
                     </a>
                     <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;" data-i18n="footerBio">كل ما لذ وطاب — دجاج كامل متبل جاهز للطهي بـ 6 تتبيلات طبيعية 100% بدون مواد حافظة أو ألوان صناعية.</p>
                     <div class="social-links-bar" aria-label="حسابات التواصل الاجتماعي">
