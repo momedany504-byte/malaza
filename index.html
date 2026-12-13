@@ -158,34 +158,6 @@
         .btn-comb-peek:hover .peek-comb { opacity: 1; transform: translateY(0) rotate(8deg) scale(1); }
         [dir="ltr"] .btn-comb-peek:hover .peek-comb { transform: translateY(0) scaleX(-1) rotate(8deg) scale(1); }
 
-        /* Decorative Section Divider with Red Rooster Comb */
-        .comb-section-divider {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-            margin: 4px auto 34px;
-            max-width: 540px;
-            padding: 0 20px;
-        }
-        .comb-section-divider::before,
-        .comb-section-divider::after {
-            content: '';
-            flex: 1;
-            height: 1.5px;
-            background: linear-gradient(90deg, transparent, rgba(20, 39, 68, 0.16), rgba(229, 51, 34, 0.4), rgba(20, 39, 68, 0.16), transparent);
-        }
-        [data-theme="dark"] .comb-section-divider::before,
-        [data-theme="dark"] .comb-section-divider::after {
-            background: linear-gradient(90deg, transparent, rgba(253, 246, 227, 0.15), rgba(229, 51, 34, 0.55), rgba(253, 246, 227, 0.15), transparent);
-        }
-        .comb-section-divider svg {
-            width: 28px;
-            height: auto;
-            flex-shrink: 0;
-            transform: rotate(-6deg);
-        }
-
         /* Top Utility Bar */
         .top-utility-bar { background: #142744; color: #FDF6E3; font-size: 0.78rem; padding: 6px 0; border-bottom: 2px solid #E53322; width: 100%; }
         .utility-inner { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
@@ -323,7 +295,7 @@
 
         /* =====================================================================
            QUALITY & CONTACT VIEW
-           Open headline + route line + pack-back label + kitchen ticket
+           Open headline + route line + CTA banner + kitchen ticket
            ===================================================================== */
         @media (max-width: 768px) {
             #view-about > .container {
@@ -397,7 +369,7 @@
         }
 
         /* The route: one dashed line, three stops */
-        .mz-journey { margin-bottom: 56px; }
+        .mz-journey { margin-bottom: 52px; }
         .mz-journey-head {
             font-family: 'Lalezar', 'Cairo', sans-serif;
             font-weight: 400;
@@ -444,66 +416,31 @@
             .mz-stop h4 { align-self: end; }
         }
 
-        /* Pack-back label (printed paper: same colours in light and dark) */
-        .mz-label-row {
-            display: grid;
-            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-            gap: 48px;
-            align-items: center;
-            margin-bottom: 70px;
-        }
-        .mz-pack-label {
-            position: relative;
-            background: #FFFDF7;
-            color: #142744;
-            border: 3px solid #142744;
-            padding: 22px 24px 16px;
-            transform: rotate(-1.1deg);
-            box-shadow: 6px 8px 0 rgba(20, 39, 68, 0.12);
-        }
-        [data-theme="dark"] .mz-pack-label { box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.35); }
-        .mz-pack-title { font-size: 1.5rem; font-weight: 900; line-height: 1.25; padding-inline-end: 96px; }
-        .mz-pack-sub { font-size: 0.8rem; font-weight: 600; color: #3B4D6B; margin-top: 2px; padding-bottom: 12px; border-bottom: 8px solid #142744; }
-        .mz-pack-rows > div {
+        /* Clean CTA Strip before Contact Counter */
+        .mz-cta-strip {
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: baseline;
-            gap: 18px;
-            padding: 10px 0;
-            border-bottom: 1px solid #142744;
-            font-size: 0.9rem;
-        }
-        .mz-pack-rows > div:last-child { border-bottom: 4px solid #142744; }
-        .mz-pack-rows dt { font-weight: 600; color: #3B4D6B; flex-shrink: 0; }
-        .mz-pack-rows dd { font-weight: 900; text-align: end; min-width: 0; }
-        .mz-stamp {
-            position: absolute;
-            top: 14px;
-            inset-inline-end: 16px;
-            transform: rotate(-9deg);
-            font-family: 'Lalezar', 'Cairo', sans-serif;
-            font-size: 1.25rem;
-            line-height: 1.3;
-            color: #E53322;
-            border: 2.5px solid #E53322;
-            border-radius: 5px;
-            padding: 1px 14px;
-            outline: 1px solid #E53322;
-            outline-offset: 2px;
-            opacity: 0.88;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 28px 0 46px;
+            border-top: 1px dashed var(--border-color);
         }
         .mz-aside-q {
             font-family: 'Lalezar', 'Cairo', sans-serif;
-            font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+            font-size: clamp(1.7rem, 3.4vw, 2.4rem);
             line-height: 1.25;
             color: var(--text-primary);
-            margin-bottom: 20px;
+            margin-bottom: 0;
             text-wrap: balance;
         }
-        @media (max-width: 860px) {
-            .mz-label-row { grid-template-columns: 1fr; gap: 34px; margin-bottom: 60px; }
-            .mz-pack-rows > div { flex-direction: column; gap: 2px; }
-            .mz-pack-rows dd { text-align: start; }
+        @media (max-width: 768px) {
+            .mz-cta-strip {
+                flex-direction: column;
+                text-align: center;
+                justify-content: center;
+                padding: 24px 0 42px;
+            }
         }
 
         /* Counter + kitchen ticket */
@@ -961,9 +898,9 @@
                 <!-- 1. Open headline + pack temperature -->
                 <header class="mz-opener">
                     <div style="min-width: 0;">
-                        <p class="mz-opener-over" data-i18n="qualTag">ميثاق ملذّة للجودة والطزاجة</p>
+                        <p class="mz-opener-over" data-i18n="qualTag">ميثاق ملذّة للجودة</p>
                         <h2 class="mz-opener-title" data-i18n="qualHeroTitle">من المزرعة للتتبيل الطبيعي.. ثم التجميد الفوري</h2>
-                        <p class="mz-opener-lead" data-i18n="qualHeroDesc">في ملذّة، نؤمن أن الطعم الأصيل لا يحتاج لمواد حافظة أو مكسبات صناعية. نختار دواجن طازجة مغذاة على أعلاف نباتية 100%، ونجهزها بخلطاتنا الطبيعية في مصنع وادي النيل وفق المواصفات القياسية المصرية.</p>
+                        <p class="mz-opener-lead" data-i18n="qualHeroDesc">في ملذّة، نؤمن أن الطعم الأصيل لا يحتاج لمواد حافظة أو مكسبات صناعية. نختار دواجن طازجة مغذاة على أعلاف نباتية 100%، ونجهزها بخلطاتنا الطبيعية في مصنعنا وفق المواصفات القياسية المصرية.</p>
                     </div>
                     <div class="mz-temp">
                         <div class="mz-temp-num" dir="ltr">-18<b>°</b></div>
@@ -994,26 +931,13 @@
                     </ol>
                 </div>
 
-                <!-- 3. Pack-back label -->
-                <div class="mz-label-row">
-                    <div class="mz-pack-label">
-                        <span class="mz-stamp" data-i18n="verifiedTag">معتمد</span>
-                        <div class="mz-pack-title" data-i18n="originTitle">بطاقة المنشأ والتصنيع</div>
-                        <div class="mz-pack-sub" data-i18n="originSub">بيانات الجودة المعتمدة على العبوة</div>
-                        <dl class="mz-pack-rows">
-                            <div><dt data-i18n="fact1Lbl">جهة التصنيع</dt><dd data-i18n="fact1Val">مصنع وادي النيل للحوم والدواجن المصنعة - بيلا - كفر الشيخ</dd></div>
-                            <div><dt data-i18n="fact2Lbl">المواصفات القياسية</dt><dd data-i18n="fact2Val">مطابق للمواصفات القياسية المصرية (3493/2021)</dd></div>
-                            <div><dt data-i18n="fact3Lbl">التقطيع والتجهيز</dt><dd data-i18n="fact3Val">دجاجة كاملة تقطيعة فراشة متبلة</dd></div>
-                            <div><dt data-i18n="fact4Lbl">درجة الحفظ والصلاحية</dt><dd dir="ltr">-18°C Frozen • 3 Months</dd></div>
-                        </dl>
-                    </div>
-                    <div>
-                        <p class="mz-aside-q" data-i18n="readyTastePrompt">جاهز تجرب تتبيلاتنا في مطبخك؟</p>
-                        <button class="btn btn-accent btn-lg btn-comb-peek" onclick="navigateTo('shop')">
-                            <svg class="peek-comb" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>
-                            <span data-i18n="browse6Btn">تصفح الـ 6 تتبيلات</span>
-                        </button>
-                    </div>
+                <!-- 3. Clean CTA Strip -->
+                <div class="mz-cta-strip">
+                    <p class="mz-aside-q" data-i18n="readyTastePrompt">جاهز تجرب تتبيلاتنا في مطبخك؟</p>
+                    <button class="btn btn-accent btn-lg btn-comb-peek" onclick="navigateTo('shop')">
+                        <svg class="peek-comb" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 68 C8 38, 28 16, 48 26 C55 30, 58 36, 60 38 C60 18, 76 4, 90 12 C100 18, 98 34, 94 40 C104 34, 116 40, 113 52 C110 63, 94 64, 84 62 C62 66, 32 70, 10 68 Z" fill="#E53322"/></svg>
+                        <span data-i18n="browse6Btn">تصفح الـ 6 تتبيلات</span>
+                    </button>
                 </div>
 
                 <!-- 4. Counter + kitchen ticket -->
@@ -1261,20 +1185,15 @@
                 filterSpice: 'درجة الحرارة والنكهة',
                 spiceReg: 'نكهة متوازنة وعطرية', spiceHot: 'نكهة حارة / سويت تشيللي',
                 filterPrep: 'طريقة التسوية', prepAir: 'فرن / طاسة / قلاية هوائية',
-                qualTag: 'ميثاق ملذّة للجودة والطزاجة',
+                qualTag: 'ميثاق ملذّة للجودة',
                 qualHeroTitle: 'من المزرعة للتتبيل الطبيعي.. ثم التجميد الفوري',
-                qualHeroDesc: 'في ملذّة، نؤمن أن الطعم الأصيل لا يحتاج لمواد حافظة أو مكسبات صناعية. نختار دواجن طازجة مغذاة على أعلاف نباتية 100%، ونجهزها بخلطاتنا الطبيعية في مصنع وادي النيل وفق المواصفات القياسية المصرية.',
+                qualHeroDesc: 'في ملذّة، نؤمن أن الطعم الأصيل لا يحتاج لمواد حافظة أو مكسبات صناعية. نختار دواجن طازجة مغذاة على أعلاف نباتية 100%، ونجهزها بخلطاتنا الطبيعية في مصنعنا وفق المواصفات القياسية المصرية.',
                 sealTop: 'سلسلة تبريد متكاملة',
                 sealBot: 'حلال 100% • بدون إضافات',
                 ledgerHeading: 'معايير التجهيز والتعبئة',
                 cert1Title: 'تتبيلات طبيعية 100% بلا مواد حافظة', cert1Desc: 'نستخدم الثوم والزنجبيل الطازج، دبس الرمان، العسل الطبيعي، والتوابل الكاملة دون أي ألوان صناعية أو مواد حافظة.',
                 cert2Title: 'ذبح حلال 100% وأعلاف نباتية', cert2Desc: 'دواجن مختارة بعناية من مزارعنا، مذبوحة وفق الشريعة الإسلامية ومغذاة على أعلاف نباتية خالصة.',
                 cert3Title: 'تجميد سريع يحفظ العصارة والألياف', cert3Desc: 'تُحفظ كل دجاجة متبلة عند درجة -18 تحت الصفر وتصلك في سيارة مبردة لتحافظ على طراوتها عند الطهي.',
-                originTitle: 'بطاقة المنشأ والتصنيع', originSub: 'بيانات الجودة المعتمدة على العبوة', verifiedTag: 'معتمد',
-                fact1Lbl: 'جهة التصنيع', fact1Val: 'مصنع وادي النيل للحوم والدواجن المصنعة - بيلا - كفر الشيخ',
-                fact2Lbl: 'المواصفات القياسية', fact2Val: 'مطابق للمواصفات القياسية المصرية (3493/2021)',
-                fact3Lbl: 'التقطيع والتجهيز', fact3Val: 'دجاجة كاملة تقطيعة فراشة متبلة',
-                fact4Lbl: 'درجة الحفظ والصلاحية',
                 readyTastePrompt: 'جاهز تجرب تتبيلاتنا في مطبخك؟', browse6Btn: 'تصفح الـ 6 تتبيلات',
                 deskKicker: 'مكتب خدمة عملاء ملذّة',
                 branchesTitle: 'تواصل معنا مباشرة',
@@ -1311,20 +1230,15 @@
                 filterSpice: 'Flavor Profile',
                 spiceReg: 'Balanced & Aromatic', spiceHot: 'Spicy / Sweet Chili',
                 filterPrep: 'Cooking Method', prepAir: 'Oven / Pan / Air Fryer',
-                qualTag: 'Malazza Quality & Freshness Charter',
+                qualTag: 'Malazza Quality Charter',
                 qualHeroTitle: 'From Farm to Natural Marinade.. Then Flash-Frozen',
-                qualHeroDesc: 'At Malazza, we believe authentic flavor needs zero preservatives or artificial enhancers. We select vegetarian-fed poultry and marinate them with 100% natural ingredients at Wadi El Nile Factory to Egyptian standards.',
+                qualHeroDesc: 'At Malazza, we believe authentic flavor needs zero preservatives or artificial enhancers. We select vegetarian-fed poultry and marinate them with 100% natural ingredients at our factory to Egyptian standards.',
                 sealTop: 'Full Cold-Chain',
                 sealBot: '100% Halal • Zero Additives',
                 ledgerHeading: 'Preparation & Packaging Standards',
                 cert1Title: '100% Natural Marinades, Zero Preservatives', cert1Desc: 'Crafted with fresh garlic, ginger, pomegranate molasses, pure honey, and whole spices — no artificial colors or preservatives.',
                 cert2Title: '100% Halal & Vegetarian-Fed Poultry', cert2Desc: 'Carefully selected farm-raised poultry slaughtered according to Islamic Sharia on pure vegetarian feed.',
                 cert3Title: 'Flash-Freezing Locks in Juiciness', cert3Desc: 'Stored at -18°C and transported in refrigerated containers so every bird cooks tender and juicy.',
-                originTitle: 'Origin & Manufacturing Sheet', originSub: 'Certified pack specifications', verifiedTag: 'Verified',
-                fact1Lbl: 'Manufacturer', fact1Val: 'Wadi El Nile Meat & Processed Poultry Factory - Biyala - Kafr El Sheikh',
-                fact2Lbl: 'Standards', fact2Val: 'Compliant with Egyptian Standard Specs (3493/2021)',
-                fact3Lbl: 'Cut & Prep', fact3Val: 'Marinated Whole Butterfly Chicken',
-                fact4Lbl: 'Storage & Shelf Life',
                 readyTastePrompt: 'Ready to bring restaurant marinades home?', browse6Btn: 'Browse All 6 Marinades',
                 deskKicker: 'Malazza Customer Concierge',
                 branchesTitle: 'Reach Out Directly',
@@ -1383,7 +1297,7 @@
                     <button class="icon-btn" onclick="closeLegalModal()" style="position: absolute; top: 18px; ${isAr ? 'left: 18px;' : 'right: 18px;'}"><i class="fa-solid fa-xmark"></i></button>
                     <div style="margin-bottom: 18px;"><span class="eyebrow-label">${isAr ? 'اتفاقية الاستخدام' : 'Service Agreement'}</span><h3 style="font-size: 1.3rem;">${isAr ? 'الشروط والأحكام - ملذّة (Malazza)' : 'Terms & Conditions - Malazza'}</h3></div>
                     <div class="legal-section-item"><h4>${isAr ? '1. طبيعة الموقع والخدمات المعروضة' : '1. Nature of the Website'}</h4><p>${isAr ? 'موقع ملذّة (Malazza) هو كتالوج تعريفي لعرض أصناف الدجاج الكامل المتبل، مكوناتها الطبيعية، قيمها الغذائية، وطرق تحضيرها، ولا يمثل منصة دفع إلكتروني مباشر. الصور المعروضة للمنتجات هي لأغراض التوضيح والتقديم.' : 'The Malazza website serves as an informational catalog showcasing marinated whole chicken varieties, natural ingredients, nutrition facts, and cooking methods, and does not process online payments. Product images are for illustrative and serving presentation purposes.'}</p></div>
-                    <div class="legal-section-item"><h4>${isAr ? '2. معايير التصنيع والتراخيص المعتمدة' : '2. Manufacturing Standards & Licensing'}</h4><p>${isAr ? 'تُجهز جميع منتجات دجاج ملذّة في مصنع وادي النيل للحوم والدواجن المصنعة (بيلا - كفر الشيخ) طبقاً للمواصفات القياسية المصرية (3493/2021)، ومن دواجن مزارعنا المغذاة على أعلاف نباتية والمذبوحة وفقاً للشريعة الإسلامية (حلال 100%) وخالية تماماً من المواد الحافظة والألوان الصناعية.' : 'All Malazza chicken products are prepared at Wadi El Nile Meat & Processed Poultry Factory (Biyala - Kafr El Sheikh) in compliance with Egyptian Standard Specifications (3493/2021), sourced from our vegetarian-fed farms, slaughtered according to Islamic Sharia (100% Halal), and completely free from preservatives and artificial colors.'}</p></div>
+                    <div class="legal-section-item"><h4>${isAr ? '2. معايير التصنيع والجودة المعتمدة' : '2. Manufacturing Standards & Quality'}</h4><p>${isAr ? 'تُجهز جميع منتجات دجاج ملذّة في مصنعنا طبقاً للمواصفات القياسية المصرية (3493/2021)، ومن دواجن مزارعنا المغذاة على أعلاف نباتية والمذبوحة وفقاً للشريعة الإسلامية (حلال 100%) وخالية تماماً من المواد الحافظة والألوان الصناعية.' : 'All Malazza chicken products are prepared at our factory in compliance with Egyptian Standard Specifications (3493/2021), sourced from our vegetarian-fed farms, slaughtered according to Islamic Sharia (100% Halal), and completely free from preservatives and artificial colors.'}</p></div>
                     <div class="legal-section-item"><h4>${isAr ? '3. شروط الحفظ والتخزين وإخلاء المسؤولية' : '3. Storage Conditions & Liability Disclaimer'}</h4><p>${isAr ? 'المنتج صالح لمدة 3 شهور من تاريخ الإنتاج المدون على العبوة بشرط الحفظ مجمداً باستمرار عند درجة حرارة -18 درجة مئوية تحت الصفر. يُحظر تماماً إعادة تجميد المنتج بعد إذابته، وتُخلي الشركة مسؤوليتها القانونية عن أي تلف أو تغير في الجودة ناتج عن سوء التخزين أو التداول بعد الشراء.' : 'The product is valid for 3 months from the production date printed on the pack provided it is kept continuously frozen at -18°C. Refreezing after thawing is strictly prohibited, and the company disclaims any liability for spoilage or quality changes resulting from improper storage or handling after purchase.'}</p></div>
                     <div class="legal-section-item"><h4>${isAr ? '4. تنويه مسببات الحساسية والقيم الغذائية' : '4. Allergens & Nutrition Disclaimer'}</h4><p>${isAr ? 'القيم الغذائية الموضحة لكل 100 جرام هي قيم استرشادية. قد تحتوي بعض التتبيلات على مكونات طبيعية (مثل الزبادي، الصويا، زيت السمسم، أو حليب جوز الهند) قد تسبب الحساسية لبعض الأفراد؛ لذا يُرجى مراجعة قائمة المكونات الخاصة بكل تتبيلة قبل الطهي والاستهلاك.' : 'Nutrition values listed per 100g are indicative guidelines. Certain marinades contain natural ingredients (such as yogurt, soy, sesame oil, or coconut milk) that may cause allergic reactions in sensitive individuals; please review each marinade’s ingredient list prior to cooking and consumption.'}</p></div>
                     <div class="legal-section-item"><h4>${isAr ? '5. حقوق الملكية الفكرية' : '5. Intellectual Property Rights'}</h4><p>${isAr ? 'جميع العلامات التجارية، الشعارات، التصميمات، النصوص، والصور الخاصة بعلامة "ملذّة - Malazza" هي ملكية فكرية حصرية محفوظة للشركة المالكة، ويُحظر نسخها أو إعادة نشرها أو استخدامها لأغراض تجارية دون موافقة كتابية مسبقة.' : 'All trademarks, logos, packaging designs, texts, and images associated with "Malazza" are the exclusive intellectual property of the owning company. Copying, republishing, or commercial use without prior written consent is strictly prohibited.'}</p></div>`;
