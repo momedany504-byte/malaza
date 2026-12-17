@@ -114,7 +114,7 @@
             border: 3px solid #FDF6E3; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
             background: #142744;
         }
-        .loader-logo-circle img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.25); }
+        .loader-logo-circle img { width: 100%; height: 100%; object-fit: cover; }
         .loader-slogan-text { font-family: 'Lalezar', 'Cairo', sans-serif; font-size: 1.65rem; letter-spacing: 0.5px; color: #FDF6E3; }
         .loader-slogan-text span { color: #E53322; }
         @keyframes spinLoader { to { transform: rotate(360deg); } }
@@ -168,41 +168,12 @@
 
         /* Main Header */
         .main-header { position: sticky; top: 0; z-index: 1000; width: 100%; background: var(--header-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-color); box-shadow: 0 2px 18px rgba(20, 39, 68, 0.04); }
-        .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 72px; }
-
-        /* Wide Cropped Logo (Header & Footer) */
-        .logo {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            overflow: hidden;
-            border-radius: 10px;
-            background: #0F1A2C;
-            width: 112px;
-            height: 50px;
-            box-shadow: 0 2px 10px rgba(20, 39, 68, 0.14);
-        }
-        .brand-logo-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 48%;
-            transform: scale(1.68);
-            display: block;
-        }
-        .logo.footer-logo {
-            width: 165px;
-            height: 76px;
-            border-radius: 14px;
-            margin-bottom: 16px;
-        }
-        .logo.footer-logo .brand-logo-img {
-            transform: scale(1.65);
-        }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 68px; }
+        .logo { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+        .brand-logo-img { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; border: 2px solid #E53322; background: var(--bg-tertiary); }
 
         .primary-nav { display: flex; align-items: center; gap: 26px; }
-        .nav-item { position: relative; height: 72px; display: flex; align-items: center; }
+        .nav-item { position: relative; height: 68px; display: flex; align-items: center; }
         .nav-btn { position: relative; display: inline-flex; align-items: center; gap: 5px; padding: 8px 2px; font-weight: 700; font-size: 0.94rem; color: var(--text-secondary); white-space: nowrap; transition: color var(--transition-fast); }
         .nav-btn::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 3px; border-radius: 99px; background: #E53322; transform: scaleX(0); transform-origin: center; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
         .nav-btn:hover, .nav-btn.active { color: var(--accent-primary); }
@@ -217,32 +188,29 @@
                 position: relative;
                 justify-content: center;
                 height: 62px;
-                padding-inline: 94px 12px;
+                padding-inline: 52px 14px;
             }
             .header-inner .logo {
                 position: absolute;
-                inset-inline-start: 10px;
-                width: 80px;
-                height: 38px;
-                border-radius: 8px;
+                inset-inline-start: 12px;
             }
+            .brand-logo-img { width: 38px; height: 38px; border-radius: 10px; }
             .primary-nav {
                 display: flex;
                 justify-content: center;
                 align-items: center;
                 width: 100%;
-                gap: 12px;
+                gap: 14px;
                 margin-inline-start: 0;
             }
             .nav-item { height: 62px; }
-            .nav-btn { font-size: 0.79rem; }
+            .nav-btn { font-size: 0.8rem; }
             .nav-chevron { display: none; }
         }
         @media (max-width: 390px) {
-            .header-inner { padding-inline: 80px 8px; }
-            .header-inner .logo { width: 70px; height: 34px; }
-            .primary-nav { gap: 8px; }
-            .nav-btn { font-size: 0.74rem; }
+            .header-inner { padding-inline: 48px 10px; }
+            .primary-nav { gap: 9px; }
+            .nav-btn { font-size: 0.75rem; }
         }
 
         /* Mega Menu (Desktop Hover) */
@@ -730,7 +698,7 @@
         .site-footer { background: var(--bg-secondary); border-top: 3px solid #E53322; padding: 48px 0 28px; margin-top: auto; width: 100%; }
         .footer-cols { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 32px; margin-bottom: 32px; }
         @media (max-width: 900px) { .footer-cols { grid-template-columns: 1fr 1fr; } }
-        @media (max-width: 560px) { .footer-cols { grid-template-columns: 1fr; gap: 24px; text-align: center; } .footer-cols .logo, .social-links-bar { justify-content: center; margin-inline: auto; } .footer-cols button { text-align: center !important; } }
+        @media (max-width: 560px) { .footer-cols { grid-template-columns: 1fr; gap: 24px; text-align: center; } .footer-cols .logo, .social-links-bar { justify-content: center; } .footer-cols button { text-align: center !important; } }
         .footer-legal-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
         .footer-legal-btn { color: var(--text-secondary); font-weight: 700; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 5px; }
         .footer-legal-btn:hover { color: #E53322; text-decoration: underline; }
@@ -1027,8 +995,8 @@
         <div class="container">
             <div class="footer-cols">
                 <div>
-                    <a href="#home" class="logo footer-logo" onclick="navigateTo('home'); return false;">
-                        <img src="./images/brand-logo.jpeg" alt="ملذّة - Malazza" class="brand-logo-img">
+                    <a href="#home" class="logo" onclick="navigateTo('home'); return false;" style="margin-bottom: 14px;">
+                        <img src="./images/brand-logo.jpeg" alt="ملذّة - Malazza" class="brand-logo-img" style="height: 64px; width: 64px;">
                     </a>
                     <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px;" data-i18n="footerBio">كل ما لذ وطاب — دجاج كامل متبل جاهز للطهي بـ 6 تتبيلات طبيعية 100% بدون مواد حافظة أو ألوان صناعية.</p>
                     <div class="social-links-bar" aria-label="حسابات التواصل الاجتماعي">
